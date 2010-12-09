@@ -1,4 +1,4 @@
-### Size/Speed
+## Size/Speed
 
       $ git log -1 --format=oneline
       fa53a4c057324a3488e4f2e96d9cf4ed747fed65 CoffeeScript 0.9.6
@@ -34,7 +34,7 @@
       Compile :  140[ms] (113997 chars)
       TOTAL   : 1315[ms]
 
-### Temporary Variables
+## Temporary Variables
 Coco uses them more wisely than Coffee, making generated code cleaner and faster.
       $ coffee -bpe '[i for i in a, j for j in b]'
       var i, j, _i, _j, _len, _len2, _results, _results2;
