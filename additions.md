@@ -144,41 +144,37 @@ The constructor can be _bound_ using `=>` to be `new`-free, just like native `Ar
     Bound = class then =>
 
 
-    var Bound, C, __extends = function(child, parent){
-      function ctor(){ this.constructor = child; }
-      ctor.prototype = parent.prototype;
-      child.prototype = new ctor;
-      child.superclass = parent;
-      return child;
+    var C, Bound, __extends = function(sub, sup){
+      function ctor(){} ctor.prototype = (sub.superclass = sup).prototype;
+      return (sub.prototype = new ctor).constructor = sub;
     };
-    exports.C = C = (function(){
-      var private, _ref;
-      __extends(C, P);
+    exports.C = C = (function(_super){
       /* constructor */
+      var private, _proto = __extends(C, _super).prototype;
       function C(){
         C.superclass.apply(this, arguments);
-      } C.name = "C";
+      } C.name = 'C';
       /* any code */
       private = 42;
       C.static = function(){
         return private;
       };
-      _ref = C.prototype;
       /* properties */
-      _ref.member = 'U';
-      _ref.method = function(){
-        return C.superclass.prototype.method.call(this, this.member, B.static());
+      _proto.member = 'U';
+      _proto.method = function(){
+        return C.superclass.prototype.method(this.member, B.static());
       };
       return C;
-    }());
+    }(P));
     Bound = (function(){
-      function _ctor(){} _ctor.prototype = Bound.prototype;
+      var _proto = Bound.prototype;
+      function _ctor(){} _ctor.prototype = _proto;
       function Bound(){
         var _this = new _ctor;
         return _this;
-      } Bound.name = "Bound";
+      } Bound.name = 'Bound';
       return Bound;
-    }())
+    }());
 
 ### plucking `delete`
 If used in an expression, `delete` returns the original value as opposed to the useless
