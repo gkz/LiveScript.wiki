@@ -270,6 +270,14 @@ Mixes an object's properties into the created object.
     };
     O = (_obj = {}, __import(_obj, o), __import(_obj, o.o), _obj.o = o, _obj);
 
+## flagging shorthand `{+x}`
+
+    $ coco -bpe '{+T, -F}'
+    ({
+      T: true,
+      F: false
+    });
+
 ## switching `switch` `case` `default`
 `switch` (as in JS) with multiple conditions and auto `break` insertion per `case`.
 
