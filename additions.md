@@ -61,6 +61,11 @@ An asterisk at the beginning of an indexer represents the length of the indexee.
     var mid;
     mid = a[a.length >> 1];
 
+## bracketless indexing `x.0`
+
+    $ coco -bpe 'x.0."0"."#{0}".(0)'
+    x[0]["0"]["" + 0][0];
+
 ## argument shorthands `@0`
 
     $ coco -bpe '@0 @1'
