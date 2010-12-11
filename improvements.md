@@ -19,20 +19,20 @@
       $ cd ../coco
 
       $ git log -1 --format=oneline
-      c8cb785105748e3cf00a46fce54d6c915163b4f9 0.1.3
+      e87194395fdf143542b87daa1693dca5e9141caa 0.1.4
 
       $ ls -s extras/coco.js
       112 extras/coco.js
 
       $ coke loc
-      1961
+      1957
 
       $ coke bench
-      Lex     :  916[ms] (17708 tokens)
-      Rewrite :  121[ms] (20115 tokens)
-      Parse   :  138[ms]
-      Compile :  140[ms] (113997 chars)
-      TOTAL   : 1315[ms]
+      Lex     :  936[ms] (17692 tokens)
+      Rewrite :  120[ms] (20069 tokens)
+      Parse   :  115[ms]
+      Compile :  136[ms] (112913 chars)
+      TOTAL   : 1307[ms]
 
 ## Temporary Variables
 Coco uses them more wisely than Coffee, making generated code cleaner and faster.
