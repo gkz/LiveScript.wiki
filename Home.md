@@ -1,1 +1,2 @@
-Welcome to the coco wiki!
+- [[additions]]
+- [[improvements]]
