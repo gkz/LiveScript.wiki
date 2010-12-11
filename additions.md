@@ -26,7 +26,7 @@ Any assignment operator can be conditional when prefixed with `&&`, `||` or `?`.
     a.b || (a.b |= (_ref = c.d) != null ? _ref : c.d = e);
 
 ## modifying access `.=` `[=]`
-Compound assigments for accessor and indexer.
+Compound assignments for accessor and indexer.
 
     $ coco -bpe 'location.href.=replace /^http:/, "https:"'
     location.href = location.href.replace(/^http:/, "https:");
@@ -115,6 +115,19 @@ Optimized to a series of assignments if the right operand of `import` is an obje
     $ coco -bpe 'w = x import {y, (z)}'
     var w;
     w = (x.y = y, x[z] = z, x);
+
+## cloning `o{k: v}`
+An object literal placed immediately after a value creates a prototypal child of that value and imports the properties specified in the object into it.
+
+    $ coco -e 'a = [0]; console.log [o = a{1}, o.0, o.concat 2]'
+    [ [ 1 ], 0, [ [Circular], 2 ] ]
+    
+    $ coco -bpe 'child = parent{key: val, +flag}'
+    var child, _ref, __clone = function(it){
+      function fn(){ if (this.__proto__ !== it) this.__proto__ = it }
+      return fn.prototype = it, new fn;
+    };
+    child = (_ref = __clone(parent), _ref.key = val, _ref.flag = true, _ref);
 
 ## class block
 Unlike CoffeScript, our `class` defines the constructor as a bare function and properties (prototype members) as bare objects, both on top level under the class block.
