@@ -291,7 +291,7 @@ Mixes an object's properties into the created object.
       F: false
     });
 
-https://github.com/jashkenas/coffee-script/issues/885
+<https://github.com/jashkenas/coffee-script/issues/885>
 
 ## switching `switch` `case` `default`
 `switch` (as in JS) with multiple conditions and auto `break` insertion per `case`.
