@@ -66,6 +66,16 @@ An asterisk at the beginning of an indexer represents the length of the indexee.
     $ coco -bpe 'x.0."0"."#{0}".(0)'
     x[0]["0"]["" + 0][0];
 
+## implicit argument `it`
+Represents the first argument of the current function, like in [Groovy](http://groovy.codehaus.org)'s closure.
+Available only when the function omits argument declarations.
+
+    $ coco -bpe 'I = -> it'
+    var I;
+    I = function(it){
+      return it;
+    };
+
 ## argument shorthands `@0`
 
     $ coco -bpe '@0 @1'
@@ -116,7 +126,7 @@ Optimized to a series of assignments if the right operand of `import` is an obje
     var w;
     w = (x.y = y, x[z] = z, x);
 
-## cloning `o{k: v}`
+## cloning `o{}`
 An object literal placed immediately after a value creates a prototypal child of that value and imports the properties specified in the object into it.
 
     $ coco -e 'a = [0]; console.log [o = a{1}, o.0, o.concat 2]'
@@ -255,16 +265,6 @@ A bare array to the right of `instanceof` is expanded into `or` chains.
     $ coco -bpe 'o instanceof [C, K]'
     o instanceof C || o instanceof K;
 
-## implicit argument `it`
-Represents the first argument of the current function, like in [Groovy](http://groovy.codehaus.org)'s closure.
-Available only when the function omits argument declarations.
-
-    $ coco -bpe 'I = -> it'
-    var I;
-    I = function(it){
-      return it;
-    };
-
 ## dynamic key `{(a+b): c}` `{"#{key}": val}`
 Property names within object literals can be dynamically set using parentheses or interpolated strings.
 
@@ -290,6 +290,8 @@ Mixes an object's properties into the created object.
       T: true,
       F: false
     });
+
+https://github.com/jashkenas/coffee-script/issues/885
 
 ## switching `switch` `case` `default`
 `switch` (as in JS) with multiple conditions and auto `break` insertion per `case`.
@@ -323,6 +325,29 @@ Basically the same as switch-when-else in original, except ours:
 - supports falling through:
   If the last expression of `case` block is `fallthrough`,
   inserts `/* fallthrough */` instead of `break`.
+
+## anaphoric if/while/switch-case `that`
+Each `that` in those blocks implicitly refers to the condition value.
+
+    $ coco -bsp
+    that if a
+    
+    that while b
+    
+    switch c case d then that
+
+    
+    var that;
+    if (that = a) {
+      that;
+    }
+    while (that = b) {
+      that;
+    }
+    switch (that = c) {
+    case d:
+      that;
+    }
 
 ## quoted words `<[ q w ]>`
 A literal that represents an array of strings or a function call with string arguments.
