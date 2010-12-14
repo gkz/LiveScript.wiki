@@ -349,6 +349,16 @@ Each `that` in those blocks implicitly refers to the condition value.
       that;
     }
 
+## word literal `\plus` `\+`
+Simple strings without whitespace can be written by prefixing a backslash rather than enclosing with single quotes.
+
+    $ coco -bpe '\\ + \" + \word + \"'
+    '\' + '"' + 'word' + '"';
+
+Note that some closing symbols (`)` `]` `}` `,` `;`) are disallowed after the first character, so that you can naturally write:
+
+    say \YES, \NO;
+
 ## quoted words `<[ q w ]>`
 A literal that represents an array of strings or a function call with string arguments.
 
