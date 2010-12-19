@@ -25,7 +25,15 @@ Any assignment operator can be conditional when prefixed with `&&`, `||` or `?`.
     var _ref;
     a.b || (a.b |= (_ref = c.d) != null ? _ref : c.d = e);
 
-## modifying access `.=` `[=]`
+## destructuring into properties `x[a, b]= y` `x{a, b} = y`
+
+    $ coco -bpe 'x[a, b] = y'
+    x[a] = y[0], x[b] = y[1];
+    
+    $ coco -bpe 'x{a, b} = y'
+    x.a = y.a, x.b = y.b;
+
+## modifying access `.=`
 Compound assignments for accessor and indexer.
 
     $ coco -bpe 'location.href.=replace /^http:/, "https:"'
@@ -34,10 +42,10 @@ Compound assignments for accessor and indexer.
     $ coco -bpe 'a[=0]'
     a = a[0];
 
-- Is at same precedence as `.`/`[]`.
+- Is at same precedence as `.`.
 - Consumes all property/call chains to the right.
 
-## binding access `&.` `&[]`
+## binding access `&.`
 Retrieves an object's method as _bound_ to that object.
 
     $ coco -e 'm = "abc"&.toString; console.log m()'
@@ -46,6 +54,12 @@ Retrieves an object's method as _bound_ to that object.
     $ coco -bpe 'o&.m'
     var _ref, __bind = function(me, fn){ return function(){ return fn.apply(me, arguments) } };
     __bind(o.m, o);
+
+## multi-access `x[a, b]`
+Postfix brackets can take multiple arguments, in which case they collect retrieved values into an array.
+
+    $ coco -bpe 'x[a, b]'
+    [x[a], x[b]];
 
 ## index star `[*]`
 An asterisk at the beginning of an indexer represents the length of the indexee.
