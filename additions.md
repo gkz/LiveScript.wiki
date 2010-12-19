@@ -82,13 +82,20 @@ Available only when the function omits argument declarations.
     arguments[0](arguments[1]);
 
 ## parenless call `do`
-A unary operator that simply calls a function, helping you write less parentheses.
+A unary operator that simply calls a function or marks a series of indented lines as arguments, helping you write less parentheses.
 
     $ coco -bpe 'do ->'
     (function(){}());
 
     $ coco -bpe 'do f'
     f();
+
+    $ coco -bsp
+    f do
+      0
+      1
+    
+    f(0, 1);
 
 ## function declaration `function f ->`
 Creates a named function using JS's function statement, without touching the nasty [JScript bug](http://kangax.github.com/nfe/).
@@ -265,7 +272,7 @@ A bare array to the right of `instanceof` is expanded into `or` chains.
     $ coco -bpe 'o instanceof [C, K]'
     o instanceof C || o instanceof K;
 
-## dynamic key `{(a+b): c}` `{"#{key}": val}`
+## dynakey `{(a+b): c}` `{"#{key}": val}`
 Property names within object literals can be dynamically set using parentheses or interpolated strings.
 
     $ coco -bpe 'o = {(paren): 1, "#{string}": 2, (shorthand = 3)}'
@@ -273,7 +280,7 @@ Property names within object literals can be dynamically set using parentheses o
     o = (_obj = {}, _obj[(paren)] = 1, _obj["" + string] = 2, _obj[_ref = shorthand = 3] = _ref, _obj);
 
 ## object splat `{...o}`
-Mixes an object's properties into the created object.
+Mixes an object's own properties into the created object.
 
     $ coco -bpe 'O = {...o, ...(o.o), o}'
     var O, _obj, __import = function(obj, src){
@@ -283,12 +290,12 @@ Mixes an object's properties into the created object.
     };
     O = (_obj = {}, __import(_obj, o), __import(_obj, o.o), _obj.o = o, _obj);
 
-## flagging shorthand `{+x}`
+## flagging shorthand `{+x, -y}`
 
-    $ coco -bpe '{+T, -F}'
+    $ coco -bpe '{+x, -y}'
     ({
-      T: true,
-      F: false
+      x: true,
+      y: false
     });
 
 <https://github.com/jashkenas/coffee-script/issues/885>
