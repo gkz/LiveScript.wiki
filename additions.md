@@ -315,28 +315,28 @@ Mixes an object's own properties into the created object.
 <https://github.com/jashkenas/coffee-script/issues/885>
 
 ## switching `switch` `case` `default`
-`switch` (as in JS) with multiple conditions and auto `break` insertion per `case`.
+`switch` (as in JS) with multiple conditions and auto `break` insertions.
 
     $ coco -bsp
     switch x
-    case 1, 2 then 3
-    case 4    then 5
-    case 7    then 8; fallthrough
-    default 6
+    case 1      then 2
+    case [3, 4] then 5
+    case 6      then 7; fallthrough
+    default 8
 
     switch (x) {
     case 1:
-    case 2:
-      3;
+      2;
       break;
+    case 3:
     case 4:
       5;
       break;
-    case 7:
-      8;
+    case 6:
+      7;
       /* fallthrough */
     default:
-      6;
+      8;
     }
 
 Basically the same as switch-when-else in original, except ours:
