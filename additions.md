@@ -381,14 +381,13 @@ Note that some closing symbols (`)` `]` `}` `,` `;`) are disallowed after the fi
     say \YES, \NO;
 
 ## quoted words `<[ q w ]>`
-A literal that represents an array of strings or a function call with string arguments.
+Syntax sugar for a bracketted list of strings, either as an array or indexer.
 
     $ coco -bpe 'f <[ array of strings ]>'
     f(["array", "of", "strings"]);
 
-    $ coco -bpe 'f<[ argument of strings ]>'
-    f("argument", "of", "strings");
-
+    $ coco -bpe 'o<[ property names ]>'
+    [o['property'], o['names']];
 
 ## thisplat `f(...)`
 A shorthand to delegate the current context to a function.
