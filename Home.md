@@ -1,2 +1,3 @@
 - [[additions]]
 - [[improvements]]
+- [[incompatibilities]]
