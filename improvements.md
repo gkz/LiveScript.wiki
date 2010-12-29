@@ -63,6 +63,7 @@ Coco uses them more wisely than Coffee, making generated code cleaner and/or fas
       }())
     ];
 
+
     $ coffee -bpe 'a < b() < c; d > e() > f'
     var _ref, _ref2;
     (a < (_ref = b()) && _ref < c);
@@ -72,3 +73,17 @@ Coco uses them more wisely than Coffee, making generated code cleaner and/or fas
     var _ref;
     a < (_ref = b()) && _ref < c;
     d > (_ref = e()) && _ref > f;
+
+
+    $ coffee -bpe '=> this'
+    var __bind = function(fn, me){ return function(){ return fn.apply(me, arguments)
+    ; }; };
+    __bind(function() {
+      return this;
+    }, this);
+    
+    $ coco -bpe '=> this'
+    var _this = this;
+    (function(){
+      return _this;
+    });
