@@ -87,3 +87,25 @@ Coco uses them more wisely than Coffee, making generated code cleaner and/or fas
     (function(){
       return _this;
     });
+
+
+    $ coffee -bpe 'r = for k of o then arguments'
+    var k, r;
+    r = (function() {
+      var _results;
+      _results = [];
+      for (k in o) {
+        _results.push(arguments);
+      }
+      return _results;
+    }).apply(this, arguments);
+    
+    $ coco -bpe 'r = for k in o then arguments'
+    var k, r;
+    r = (function(_args){
+      var _results = [];
+      for (k in o) {
+        _results.push(_args);
+      }
+      return _results;
+    }(arguments));
