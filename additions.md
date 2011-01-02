@@ -253,8 +253,13 @@ A generic way to loop within certain numeric ranges.
     var i, _step, _to;
     for (i = x, _to = y, _step = z; _step < 0 ? i >= _to : i <= _to; i += _step) {}
 
+    $ coco -bpe 'for i from x then'
+    var i, _to;
+    for (i = 0, _to = x; i < _to; ++i) {}
+
 - `to` for inclusive, `til` for exclusive.
 - `by` optionally specifies the step value.
+- `from x` is a shorthand for `from 0 til x`.
 
 ## loop away `for ever`
 An empty version of `for` that loops forever.
