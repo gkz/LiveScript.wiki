@@ -378,6 +378,18 @@ Each `that` in those blocks implicitly refers to the condition value.
       that;
     }
 
+## assignment defaults `(o || {}) ->` `[a ? b] = c`
+You can specify a default value to each formal argument or destructuring target, using one of logical operators (`?` `||` `&&`).
+
+    $ coco -bpe '(o || {}) -> [@a ? b] = c'
+    (function(o){
+      var _ref;
+      o || (o = {});
+      return this.a = (_ref = c[0]) != null ? _ref : b, c;
+    });
+
+- `=` can be used for function parameters instead of `?`.
+
 ## word literal `\plus` `\+`
 Simple strings without whitespace can be written by prefixing a backslash rather than enclosing with single quotes.
 
