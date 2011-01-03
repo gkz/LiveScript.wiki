@@ -362,7 +362,9 @@ Each `that` in those blocks implicitly refers to the condition value.
     
     switch c case d then that
 
-    
+    switch case e then that
+
+
     var that;
     if (that = a) {
       that;
@@ -372,6 +374,10 @@ Each `that` in those blocks implicitly refers to the condition value.
     }
     switch (that = c) {
     case d:
+      that;
+    }
+    switch (false) {
+    case !(that = e):
       that;
     }
 
