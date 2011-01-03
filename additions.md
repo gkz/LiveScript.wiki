@@ -1,22 +1,17 @@
-## declaring assign `=`
-A normal assignment with implicit `var` to the current scope.
-
-    $ coco -bpe 'a = 1'
-    var a;
-    a = 1;
-
 ## nondeclaring assign `:=`
 Assigns to an existing variable without declaring a new one.
 
-    $ coco -bpe 'a = 1; -> a := 1'
+    $ coco -bpe 'a = 1; -> a := 1; b = 2'
     var a;
     a = 1;
     (function(){
-      return a = 1;
+      var b
+      a = 1;
+      return b = 1;
     });
 
-    $ coco -bpe 'a = a := 1'
-    SyntaxError: assignment to undeclared variable "a"
+    $ coco -bpe 'a := 1'
+    SyntaxError: assignment to undeclared variable: a
 
 ## conditional assignments `&& +=`
 Any assignment operator can be conditional when prefixed with `&&`, `||` or `?`.
