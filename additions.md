@@ -142,6 +142,8 @@ Optimized to a series of assignments if the right operand of `import` is an obje
     var w;
     w = (x.y = y, x[z] = z, x);
 
+- `<<<` and `<<<<` are also available as their aliases.
+
 ## cloning `o{}`
 An object literal placed immediately after a value creates a prototypal child of that value and imports the properties specified in the object into it.
 
