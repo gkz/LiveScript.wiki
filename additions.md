@@ -91,13 +91,16 @@ Available only when the function omits argument declarations.
     arguments[0](arguments[1]);
 
 ## parenless call `do`
-A unary operator that simply calls a function or marks a series of indented lines as arguments, helping you write less parentheses.
+A unary operator that calls a function, helping you write less parentheses.
 
-    $ coco -bpe 'do ->'
+    $ coco -bpe 'do f; do ->'
+    f();
     (function(){}());
 
-    $ coco -bpe 'do f'
-    f();
+    $ coco -bpe 'do (a = 1, b) ->'
+    (function(a, b){}(1, b));
+
+Can also mark a series of indented lines as arguments when placed right before them.
 
     $ coco -bsp
     f do
