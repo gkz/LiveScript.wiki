@@ -15,6 +15,10 @@
 - `switch`-`case`-`default` replaces `switch`-_when_-`else`.
 - `for ever` replaces _loop_.
 - _when_ is removed. Write `a if b while c` instead of `a while c when b`.
+- _isnt_ is removed. Use `is not` instead.
+
+## grammar
+- `()` is always a call, thus `a() ->` means `a()(->)` (compile error in Coffee).
 
 ## other
 - The binaries are named __coco__ and __coke__ (to coexist with _coffee_ and _cake_).
