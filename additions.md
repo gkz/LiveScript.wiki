@@ -85,10 +85,10 @@ Available only when the function omits argument declarations.
       return it;
     };
 
-## argument shorthands `@0`
+## arguments shorthand `@@`
 
-    $ coco -bpe '@0 @1'
-    arguments[0](arguments[1]);
+    $ coco -bpe '@@0 @@'
+    arguments[0](arguments);
 
 ## parenless call `do`
 A unary operator that calls a function, helping you write less parentheses.
