@@ -427,6 +427,12 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
     $ coco -bpe '[2r101010, 8r52, 36r16]'
     [42, 42, 42];
 
+## primitive sequences `0 1`
+Commas between primitive values are optional.
+
+      $ coco -bpe '[null true 1 "2"]'
+      [null, true, 1, "2"];
+
 ## yada yada yada
     $ coco -e '...'
     Error: stub code executed
