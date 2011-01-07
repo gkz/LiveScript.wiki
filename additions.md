@@ -160,22 +160,25 @@ An object literal placed immediately after a value creates a prototypal child of
     };
     child = (_ref = __clone(parent), _ref.key = val, _ref.flag = true, _ref);
 
-## class block
-Unlike CoffeScript, our `class` defines the constructor as a bare function and properties (prototype members) as bare objects, both on top level under the class block.
+## simple class
+Our `class` defines the constructor as a bare function and properties (prototype members) as bare objects, both on top level under the class block.
 
 In short,
     class C
       -> ### constructor ###
-      {'property'}
+      {\property}
       other code
 is a syntax sugar for
     do ->
       function C -> ### constructor ###
-      C:: import {'property'}
+      C.displayName = 'C'
+      C.prototype import {'property'}
       other(code)
       C
 
-The constructor can be _bound_ using `=>` to be `new`-free, just like native `Array` which works with or without `new`.
+The constructor:
+- receives `displayName` property, which is useful for debugging and such.
+- can be _bound_ using `=>` to be `new`-free, just like native `Array` which works with or without `new`.
 
     $ coco -bsp
     class exports.C extends P
@@ -202,7 +205,7 @@ The constructor can be _bound_ using `=>` to be `new`-free, just like native `Ar
       var private, _proto = __extends(C, _super).prototype;
       function C(){
         C.superclass.apply(this, arguments);
-      } C.name = 'C';
+      } C.displayName = 'C';
       /* any code */
       private = 42;
       C.static = function(){
@@ -221,7 +224,7 @@ The constructor can be _bound_ using `=>` to be `new`-free, just like native `Ar
       function Bound(){
         var _this = new _ctor;
         return _this;
-      } Bound.name = 'Bound';
+      } Bound.displayName = 'Bound';
       return Bound;
     }());
 
