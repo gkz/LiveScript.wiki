@@ -285,7 +285,7 @@ Direct calls (such as `do ->`) within `for` body act like `[].map`, capturing lo
       return _results;
     }());
 
-## instance of any `instanceof []`
+## any-instanceof `instanceof []`
 A bare array to the right of `instanceof` is expanded into `or` chains.
 
     $ coco -bpe 'o instanceof [C, K]'
