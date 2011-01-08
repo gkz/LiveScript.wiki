@@ -70,10 +70,12 @@ An asterisk at the beginning of an indexer represents the length of the indexee.
     var mid;
     mid = a[a.length >> 1];
 
-## bracketless indexing `x.0`
+## bracketless indexing `x.0` `y'+'`
 
-    $ coco -bpe 'x.0."0"."#{0}".(0)'
-    x[0]["0"]["" + 0][0];
+    $ coco -bpe 'x.0."1"."#{2}".(3)4;  y'+';  z"<#{@}>"'
+    x[0]["1"]["" + 2][3][4];
+    y['+'];
+    z["<" + this + ">"];
 
 ## implicit argument `it`
 Represents the first argument of the current function, like in [Groovy](http://groovy.codehaus.org)'s closure.
