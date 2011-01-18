@@ -1,8 +1,8 @@
 ## behavior
 - Assigning to a variable with `=` declares it on the _current_ scope. Use `:=` to modify variables declared on upper scopes.
 - `===`/`!==`/`==`/`!=` each compiles as is.
-- `super` represents the direct reference to the parent function rather than being a call. Use `super ...` (just `super` in Coffee) for a simple delegation.
-- Nested comprehensions returns flattened results.
+- `super` represents the direct reference to the parent function rather than being a call. Use `super ...` (just `super` in Coffee) for full delegation.
+- Nested comprehensions return flattened results.
 
 ## keyword
 - The roles of `in` and `of` have been swapped to keep the JS semantics.
