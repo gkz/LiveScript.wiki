@@ -433,10 +433,10 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
     [42, 42, 42];
 
 ## primitive sequences `0 1`
-Commas between primitive values are optional.
+Commas between and after primitive values are optional.
 
-      $ coco -bpe '[null true 1 "2"]'
-      [null, true, 1, "2"];
+    $ coco -bpe '[null true 1 "2" [3]]'
+    [null, true, 1, "2", [3]];
 
 ## yada yada yada
     $ coco -e '...'
