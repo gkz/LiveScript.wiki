@@ -7,17 +7,17 @@
 ## keyword
 - The roles of `in` and `of` have been swapped to keep the JS semantics.
 - _yes_/_no_/_on_/_off_ are not reserved. Define your own or just use `true`/`false`.
-- _undefined_ is not reserved.
 - `switch`-`case`-`default` replaces `switch`-_when_-`else`.
 - `for ever` replaces _loop_.
-- _when_ is removed. Write `a if b while c` instead of `a while c when b`.
-- _isnt_ is removed. Use `is not` instead.
+- `is not` replaces _isnt_.
+- _undefined_ is unreserved. Use `void` instead.
+- _when_ is removed. Use `a if b while c` instead of `a while c when b`.
 - `it`/`that`/`fallthrough` are semi-reserved. They get special meanings depending on context.
 
 ## grammar
-- `()` is always a call. `a() ->` means `a()(->)` (compile error in Coffee).
+- `()` is always a call. `f () ->` means `f()(->)` (compile error in Coffee).
 - `...` is prefix as per [harmony:spread](http://wiki.ecmascript.org/doku.php?id=harmony:spread).
-- `and`/`or` close implicit calls.
+- `and`/`or` close implicit calls. `f a or f b` means `f(a) || f(b)`.
 - The range syntax (_x..y_) is removed.
 
 ## other
