@@ -28,17 +28,17 @@ Any assignment operator can be conditional when prefixed with `&&`, `||` or `?`.
     $ coco -bpe 'x{a, b} = y'
     x.a = y.a, x.b = y.b;
 
-## modifying access `.=`
-Compound assignments for accessor and indexer.
+## accessign `.=` `.+=`
+Compound assignments for dots.
 
     $ coco -bpe 'location.href.=replace /^http:/, "https:"'
     location.href = location.href.replace(/^http:/, "https:");
 
-    $ coco -bpe 'a[=0]'
-    a = a[0];
+    $ coco -bpe 'a.+=0'
+    a += a[0];
 
 - Is at same precedence as `.`.
-- Consumes all property/call chains to the right.
+- Consumes all dot/call chains to the right.
 
 ## binding access `&.`
 Retrieves an object's method as _bound_ to that object.
