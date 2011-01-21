@@ -145,6 +145,29 @@ A shorthand to delegate the current context to a function.
     $ coco -bpe 'f ...'
     f.apply(this, arguments);
 
+### backcall `<- f`
+Syntax sugar for flattening nested callbacks.
+
+    $ coco -bsp
+    <~ f
+    e <- it this
+    return if e
+    (x, y) <- g ..., z
+
+    var _this = this;
+    f(function(it){
+      return it(_this, function(e){
+        if (e) {
+          return;
+        }
+        return g(function(x, y){}, z);
+      });
+    });
+
+- Can only appear on the top level of a block.
+- Consumes all consecutive lines of that block as the function body.
+- `<-` for plain, `<~` for bound.
+- `...` can be used to specify the callback position when there are other arguments after it.
 
 ## Construction
 
@@ -364,7 +387,7 @@ Optimized to a series of assignments if the right operand of `import` is an obje
     var w;
     w = (x.y = y, x[z] = z, x);
 
-- `<<<` and `<<<<` are also available as their aliases.
+- `<<<` and `<<<<` are also available as aliases.
 
 ### cloning `o{}`
 An object literal placed immediately after a value creates a prototypal child of that value and imports the properties specified in the object into it.
@@ -462,6 +485,12 @@ Commas between and after literals can be omitted.
 
     $ coco -bpe '[null true 1 "2" [3] ->]'
     [null, true, 1, "2", [3], function(){}];
+
+### auto dot insertion `@0\!`
+Dots before numbers or strings can be omitted.
+
+    $ coco -bpe '@0\!'
+    this[0]['!'];
 
 ### yada yada yada
     $ coco -e '...'
