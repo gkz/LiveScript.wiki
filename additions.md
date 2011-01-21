@@ -1,4 +1,6 @@
-## nondeclaring assign `:=`
+## Assignment
+
+### nondeclaring assign `:=`
 Assigns to an existing variable without declaring a new one.
 
     $ coco -bpe 'a = 1; -> a := 1; b = 2'
@@ -13,14 +15,14 @@ Assigns to an existing variable without declaring a new one.
     $ coco -bpe 'a := 1'
     SyntaxError: assignment to undeclared variable: a
 
-## conditional assignments `&& +=`
+### conditional assignments `&& +=`
 Any assignment operator can be conditional when prefixed with `&&`, `||` or `?`.
 
     $ coco -bpe 'a.b |||= c.d ?= e'
     var _ref;
     a.b || (a.b |= (_ref = c.d) != null ? _ref : c.d = e);
 
-## destructuring into properties `x[a, b]= y` `x{a, b} = y`
+### destructuring into properties `x[a, b]= y` `x{a, b} = y`
 
     $ coco -bpe 'x[a, b] = y'
     x[a] = y[0], x[b] = y[1];
@@ -28,7 +30,22 @@ Any assignment operator can be conditional when prefixed with `&&`, `||` or `?`.
     $ coco -bpe 'x{a, b} = y'
     x.a = y.a, x.b = y.b;
 
-## accessign `.=` `.+=`
+### assignment defaults `(o || {}) ->` `[a ? b] = c`
+You can specify a default value to each formal argument or destructuring target, using one of logical operators (`?` `||` `&&`).
+
+    $ coco -bpe '(o || {}) -> [@a ? b] = c'
+    (function(o){
+      var _ref;
+      o || (o = {});
+      return this.a = (_ref = c[0]) != null ? _ref : b, c;
+    });
+
+- `=` can be used for function parameters instead of `?`.
+
+
+## Property Access
+
+### accessign `.=` `.+=`
 Compound assignments for dots.
 
     $ coco -bpe 'location.href.=replace /^http:/, "https:"'
@@ -40,7 +57,7 @@ Compound assignments for dots.
 - Is at same precedence as `.`.
 - Consumes all dot/call chains to the right.
 
-## binding access `&.`
+### binding access `&.`
 Retrieves an object's method as _bound_ to that object.
 
     $ coco -e 'm = "abc"&.toString; console.log m()'
@@ -50,13 +67,13 @@ Retrieves an object's method as _bound_ to that object.
     var _ref, __bind = function(me, fn){ return function(){ return fn.apply(me, arguments) } };
     __bind(o.m, o);
 
-## multi-access `x[a, b]`
+### multi-access `x[a, b]`
 Postfix brackets can take multiple arguments, in which case they collect retrieved values into an array.
 
     $ coco -bpe 'x[a, b]'
     [x[a], x[b]];
 
-## index star `[*]`
+### index star `[*]`
 An asterisk at the beginning of an indexer represents the length of the indexee.
 
     $ coco -bpe 'a[*] = b'
@@ -70,48 +87,17 @@ An asterisk at the beginning of an indexer represents the length of the indexee.
     var mid;
     mid = a[a.length >> 1];
 
-## bracketless indexing `x.0` `y'+'`
+### bracketless indexing `x.0` `y'+'`
 
     $ coco -bpe 'x.0."1"."#{2}".(3)4;  y'+';  z"<#{@}>"'
     x[0]["1"]["" + 2][3][4];
     y['+'];
     z["<" + this + ">"];
 
-## implicit argument `it`
-Represents the first argument of the current function, like in [Groovy](http://groovy.codehaus.org)'s closure.
-Available only when the function omits argument declarations.
 
-    $ coco -bpe 'I = -> it'
-    var I;
-    I = function(it){
-      return it;
-    };
+## Function
 
-## arguments shorthand `@@`
-
-    $ coco -bpe '@@0 @@'
-    arguments[0](arguments);
-
-## parenless call `do`
-A unary operator that calls a function, helping you write less parentheses.
-
-    $ coco -bpe 'do f; do ->'
-    f();
-    (function(){}());
-
-    $ coco -bpe 'do (a = 1, b) ->'
-    (function(a, b){}(1, b));
-
-Can also mark a series of indented lines as arguments when placed right before them.
-
-    $ coco -bsp
-    f do
-      0
-      1
-    
-    f(0, 1);
-
-## function declaration `function f ->`
+### function declaration `function f ->`
 Creates a named function using JS's function statement, without touching the nasty [JScript bug](http://kangax.github.com/nfe/).
 
     $ coco -bpe 'function f -> it'
@@ -128,41 +114,54 @@ Creates a named function using JS's function statement, without touching the nas
       return f;
     }());
 
-## property importing `import` `import all`
-Infix operators that copy properties from left to right and return the right operand.
-Optimized to a series of assignments if the right operand of `import` is an object literal.
+### implicit argument `it`
+Represents the first argument of the current function, like in [Groovy](http://groovy.codehaus.org)'s closure.
+Available only when the function omits argument declarations.
 
-    $ coco -bpe 'x import y import all z'
-    var __importAll = function(obj, src){
-      for (var key in src) obj[key] = src[key];
-      return obj;
-    }, __import = function(obj, src){
-      var own = Object.prototype.hasOwnProperty;
-      for (var key in src) if (own.call(src, key)) obj[key] = src[key];
-      return obj;
+    $ coco -bpe 'I = -> it'
+    var I;
+    I = function(it){
+      return it;
     };
-    __importAll(__import(x, y), z);
 
-    $ coco -bpe 'w = x import {y, (z)}'
-    var w;
-    w = (x.y = y, x[z] = z, x);
+### arguments shorthand `@@`
 
-- `<<<` and `<<<<` are also available as their aliases.
+    $ coco -bpe '@@0 @@'
+    arguments[0](arguments);
 
-## cloning `o{}`
-An object literal placed immediately after a value creates a prototypal child of that value and imports the properties specified in the object into it.
+### parenless call `do`
+A unary operator that calls a function, helping you write less parentheses.
 
-    $ coco -e 'a = [0]; console.log [o = a{1}, o.0, o.concat 2]'
-    [ [ 1 ], 0, [ [Circular], 2 ] ]
-    
-    $ coco -bpe 'child = parent{key: val, +flag}'
-    var child, _ref, __clone = function(it){
-      function fn(){ if (this.__proto__ !== it) this.__proto__ = it }
-      return fn.prototype = it, new fn;
-    };
-    child = (_ref = __clone(parent), _ref.key = val, _ref.flag = true, _ref);
+    $ coco -bpe 'do f; do ->'
+    f();
+    (function(){}());
 
-## simple class
+    $ coco -bpe 'do (a = 1, b) ->'
+    (function(a, b){}(1, b));
+
+### thisplat `f(...)`
+A shorthand to delegate the current context to a function.
+
+    $ coco -bpe 'f ...'
+    f.apply(this, arguments);
+
+
+## Construction
+
+### `do` block
+`do` with an indented block represents a pair of parenthesis, either as grouping or calling.
+
+    $ coco -bsp
+    r = do
+      f do
+        a
+        b
+      g()
+
+    var r;
+    r = (f(a, b), g());
+
+### simple class
 Our `class` defines the constructor as a bare function and properties (prototype members) as bare objects, both on top level under the class block.
 
 In short,
@@ -230,16 +229,7 @@ The constructor:
       return Bound;
     }());
 
-## plucking `delete`
-If used in an expression, `delete` returns the original value as opposed to the useless
-[JS behavior](http://people.mozilla.org/~jorendorff/es5.html#sec-11.4.1).
-
-    $ bin/coco -bpe 'ov = delete o.v; delete x'
-    var ov, _ref;
-    ov = (_ref = o.v, delete o.v, _ref);
-    delete x;
-
-## loop in range `for` `from` `to` `til` `by`
+### loop in range `for` `from` `to` `til` `by`
 A generic way to loop within certain numeric ranges.
 
     $ coco -bpe 'for i from x to y then'
@@ -266,13 +256,13 @@ A generic way to loop within certain numeric ranges.
 - `by` optionally specifies the step value.
 - `from x` is a shorthand for `from 0 til x`.
 
-## loop away `for ever`
+### loop away `for ever`
 An empty version of `for` that loops forever.
 
     $ coco -bpe 'continue for ever'
     for (;;) {}
 
-## loopy call
+### loopy call
 Direct calls (such as `do ->`) within `for` body act like `[].map`, capturing loop variables efficiently.
 
     $ coco -bpe 'r = for k, [a, b] in o then do => k + a + b'
@@ -290,41 +280,7 @@ Direct calls (such as `do ->`) within `for` body act like `[].map`, capturing lo
       return _results;
     }());
 
-## any-instanceof `instanceof []`
-A bare array to the right of `instanceof` is expanded into `or` chains.
-
-    $ coco -bpe 'o instanceof [C, K]'
-    o instanceof C || o instanceof K;
-
-## dynakey `{(a+b): c}` `{"#{key}": val}`
-Property names within object literals can be dynamically set using parentheses or interpolated strings.
-
-    $ coco -bpe 'o = {(paren): 1, "#{string}": 2, (shorthand = 3)}'
-    var shorthand, o, _obj, _ref;
-    o = (_obj = {}, _obj[(paren)] = 1, _obj["" + string] = 2, _obj[_ref = shorthand = 3] = _ref, _obj);
-
-## object splat `{...o}`
-Mixes an object's own properties into the created object.
-
-    $ coco -bpe 'O = {...o, ...(o.o), o}'
-    var O, _obj, __import = function(obj, src){
-      var own = Object.prototype.hasOwnProperty;
-      for (var key in src) if (own.call(src, key)) obj[key] = src[key];
-      return obj;
-    };
-    O = (_obj = {}, __import(_obj, o), __import(_obj, o.o), _obj.o = o, _obj);
-
-## flagging shorthand `{+x, -y}`
-
-    $ coco -bpe '{+x, -y}'
-    ({
-      x: true,
-      y: false
-    });
-
-<https://github.com/jashkenas/coffee-script/issues/885>
-
-## switching `switch` `case` `default`
+### switching `switch` `case` `default`
 `switch` (as in JS) with multiple conditions and auto `break` insertions.
 
     $ coco -bsp
@@ -349,7 +305,7 @@ Mixes an object's own properties into the created object.
       8;
     }
 
-Basically the same as switch-when-else in original, except ours:
+Basically the same as Coffee's switch-when-else, except ours:
 
 - requires less indentation:
   `case`/`default` are placed at the same level as `switch`.
@@ -357,7 +313,7 @@ Basically the same as switch-when-else in original, except ours:
   If the last expression of `case` block is `fallthrough`,
   inserts `/* fallthrough */` instead of `break`.
 
-## anaphoric if/while/switch-case `that`
+### anaphoric if/while/switch-case `that`
 Each `that` in those blocks implicitly refers to the condition value.
 
     $ coco -bsp
@@ -386,19 +342,69 @@ Each `that` in those blocks implicitly refers to the condition value.
       that;
     }
 
-## assignment defaults `(o || {}) ->` `[a ? b] = c`
-You can specify a default value to each formal argument or destructuring target, using one of logical operators (`?` `||` `&&`).
 
-    $ coco -bpe '(o || {}) -> [@a ? b] = c'
-    (function(o){
-      var _ref;
-      o || (o = {});
-      return this.a = (_ref = c[0]) != null ? _ref : b, c;
-    });
+## Operator
 
-- `=` can be used for function parameters instead of `?`.
+### property importing `import` `import all`
+Infix operators that copy properties from left to right and return the right operand.
+Optimized to a series of assignments if the right operand of `import` is an object literal.
 
-## word literal `\plus` `\+`
+    $ coco -bpe 'x import y import all z'
+    var __importAll = function(obj, src){
+      for (var key in src) obj[key] = src[key];
+      return obj;
+    }, __import = function(obj, src){
+      var own = Object.prototype.hasOwnProperty;
+      for (var key in src) if (own.call(src, key)) obj[key] = src[key];
+      return obj;
+    };
+    __importAll(__import(x, y), z);
+
+    $ coco -bpe 'w = x import {y, (z)}'
+    var w;
+    w = (x.y = y, x[z] = z, x);
+
+- `<<<` and `<<<<` are also available as their aliases.
+
+### cloning `o{}`
+An object literal placed immediately after a value creates a prototypal child of that value and imports the properties specified in the object into it.
+
+    $ coco -e 'a = [0]; console.log [o = a{1}, o.0, o.concat 2]'
+    [ [ 1 ], 0, [ [Circular], 2 ] ]
+    
+    $ coco -bpe 'child = parent{key: val, +flag}'
+    var child, _ref, __clone = function(it){
+      function fn(){ if (this.__proto__ !== it) this.__proto__ = it }
+      return fn.prototype = it, new fn;
+    };
+    child = (_ref = __clone(parent), _ref.key = val, _ref.flag = true, _ref);
+
+### any-instanceof `instanceof []`
+A bare array to the right of `instanceof` is expanded into `or` chains.
+
+    $ coco -bpe 'o instanceof [C, K]'
+    o instanceof C || o instanceof K;
+
+### plucking `delete`
+If used in an expression, `delete` returns the original value as opposed to the useless
+[JS behavior](http://people.mozilla.org/~jorendorff/es5.html#sec-11.4.1).
+
+    $ bin/coco -bpe 'ov = delete o.v; delete x'
+    var ov, _ref;
+    ov = (_ref = o.v, delete o.v, _ref);
+    delete x;
+
+
+## Literal
+
+### undefined literal `void`
+A literal that compiles to an `undefined` value. Cancels implicit `return` when used as the last expression of a function.
+
+    $ coco -bpe 'void; -> void'
+    void 8;
+    (function(){});
+
+### word literal `\plus` `\+`
 Simple strings without whitespace can be written by prefixing a backslash rather than enclosing with single quotes.
 
     $ coco -bpe '\\ + \" + \word + \"'
@@ -406,9 +412,9 @@ Simple strings without whitespace can be written by prefixing a backslash rather
 
 Note that some closing symbols (`)` `]` `}` `,` `;`) are disallowed after the first character, so that you can naturally write:
 
-    say \YES, \NO;
+    prompt(\?, \!)
 
-## quoted words `<[ q w ]>`
+### quoted words `<[ q w ]>`
 Syntax sugar for a bracketted list of strings, either as an array or indexer.
 
     $ coco -bpe 'f <[ array of strings ]>'
@@ -417,27 +423,46 @@ Syntax sugar for a bracketted list of strings, either as an array or indexer.
     $ coco -bpe 'o<[ property names ]>'
     [o['property'], o['names']];
 
-## thisplat `f(...)`
-A shorthand to delegate the current context to a function.
+### dynakey `{(a+b): c}` `{"#{key}": val}`
+Property names within object literals can be dynamically set using parentheses or interpolated strings.
 
-    $ coco -bpe 'f ...'
-    f.apply(this, arguments);
+    $ coco -bpe 'o = {(paren): 1, "#{string}": 2, (shorthand = 3)}'
+    var shorthand, o, _obj, _ref;
+    o = (_obj = {}, _obj[(paren)] = 1, _obj["" + string] = 2, _obj[_ref = shorthand = 3] = _ref, _obj);
 
-## undefined literal `void`
-A literal that compiles to an `undefined` value.
+### object splat `{...o}`
+Mixes an object's own properties into the created object.
 
-## numbers with variable radix `25rCoco`
+    $ coco -bpe 'O = {...o, ...(o.o), o}'
+    var O, _obj, __import = function(obj, src){
+      var own = Object.prototype.hasOwnProperty;
+      for (var key in src) if (own.call(src, key)) obj[key] = src[key];
+      return obj;
+    };
+    O = (_obj = {}, __import(_obj, o), __import(_obj, o.o), _obj.o = o, _obj);
+
+### flagging shorthand `{+x, -y}`
+
+    $ coco -bpe '{+x, -y}'
+    ({
+      x: true,
+      y: false
+    });
+
+<https://github.com/jashkenas/coffee-script/issues/885>
+
+### numbers with variable radix `25rCoco`
 Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form RRrXXX.
 
     $ coco -bpe '[2r101010, 8r52, 36r16]'
     [42, 42, 42];
 
-## primitive sequences `0 1`
-Commas between and after primitive values are optional.
+### auto comma insertion `[0 1]`
+Commas between and after literals can be omitted.
 
-    $ coco -bpe '[null true 1 "2" [3]]'
-    [null, true, 1, "2", [3]];
+    $ coco -bpe '[null true 1 "2" [3] ->]'
+    [null, true, 1, "2", [3], function(){}];
 
-## yada yada yada
+### yada yada yada
     $ coco -e '...'
     Error: stub code executed
