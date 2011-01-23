@@ -202,7 +202,7 @@ is a syntax sugar for
 
 The constructor:
 - receives `displayName` property, which is useful for debugging and such.
-- can be _bound_ using `=>` to be `new`-free, just like native `Array` which works with or without `new`.
+- can be _bound_ using `~>` to be `new`-free, just like native `Array` which works with or without `new`.
 
     $ coco -bsp
     class exports.C extends P
@@ -217,7 +217,7 @@ The constructor:
       member: 'U'
       method: -> super @member, B.static()
 
-    Bound = class then =>
+    Bound = class then ~>
 
 
     var C, Bound, __extends = function(sub, sup){
@@ -288,20 +288,21 @@ An empty version of `for` that loops forever.
 ### loopy call
 Direct calls (such as `do ->`) within `for` body act like `[].map`, capturing loop variables efficiently.
 
-    $ coco -bpe 'r = for k, [a, b] in o then do => k + a + b'
-    var a, b, k, r, _this = this;
-    r = (function(){
-      var _ref, _ref2, _fn = function(k, _arg){
-        var a, b;
-        a = _arg[0], b = _arg[1];
-        return k + a + b;
-      }, _results = [];
-      for (k in _ref = o) {
-        _ref2 = _ref[k], a = _ref2[0], b = _ref2[1];
-        _results.push(_fn(k, _ref2));
-      }
-      return _results;
-    }());
+    $ coco -s
+    fs = for i from 3 then do -> -> console.log i
+    fs.forEach -> do it
+
+    0
+    1
+    2
+
+    $ coco -bpe 'for k in o then do -> say k'
+    var k, _fn = function(k){
+      return say(k);
+    };
+    for (k in o) {
+      _fn(k);
+    }
 
 ### switching `switch` `case` `default`
 `switch` (as in JS) with multiple conditions and auto `break` insertions.
@@ -480,13 +481,13 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
     $ coco -bpe '[2r101010, 8r52, 36r16]'
     [42, 42, 42];
 
-### auto comma insertion `[0 1]`
+### automatic comma insertion `[0 1]`
 Commas between and after literals can be omitted.
 
     $ coco -bpe '[null true 1 "2" [3] ->]'
     [null, true, 1, "2", [3], function(){}];
 
-### auto dot insertion `@0\!`
+### automatic dot insertion `@0\!`
 Dots before numbers or strings can be omitted.
 
     $ coco -bpe '@0\!'
