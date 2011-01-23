@@ -10,6 +10,7 @@
 - `switch`-`case`-`default` replaces `switch`-_when_-`else`.
 - `for ever` replaces _loop_.
 - `is not` replaces _isnt_.
+- `~>` replaces `=>`.
 - _undefined_ is unreserved. Use `void` instead.
 - _when_ is removed. Use `a if b while c` instead of `a while c when b`.
 - `it`/`that`/`fallthrough` are semi-reserved. They get special meanings depending on context.
