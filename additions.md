@@ -57,15 +57,15 @@ Compound assignments for dots.
 - Is at same precedence as `.`.
 - Consumes all dot/call chains to the right.
 
-### binding access `&.`
+### binding access `~.`
 Retrieves an object's method as _bound_ to that object.
 
-    $ coco -e 'm = "abc"&.toString; console.log m()'
-    abc
-
-    $ coco -bpe 'o&.m'
+    $ coco -bpe 'o~.m'
     var _ref, __bind = function(me, fn){ return function(){ return fn.apply(me, arguments) } };
     __bind(o.m, o);
+
+     $ coco -e 'console.log do do -> "abc"~.toString'
+     abc
 
 ### multi-access `x[a, b]`
 Postfix brackets can take multiple arguments, in which case they collect retrieved values into an array.
