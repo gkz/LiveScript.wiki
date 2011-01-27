@@ -189,12 +189,12 @@ Our `class` defines the constructor as a bare function and properties (prototype
 
 In short,
     class C
-      -> ### constructor ###
+      -> /* constructor */
       {\property}
       other code
 is a syntax sugar for
     do ->
-      function C -> ### constructor ###
+      function C -> /* constructor */
       C.displayName = 'C'
       C.prototype import {'property'}
       other(code)
@@ -206,14 +206,14 @@ The constructor:
 
     $ coco -bsp
     class exports.C extends P
-      ### constructor ###
+      /* constructor */
       -> super ...
 
-      ### any code ###
+      /* any code */
       private = 42
       @static = -> private
 
-      ### properties ###
+      /* properties */
       member: 'U'
       method: -> super @member, B.static()
 
