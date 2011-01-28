@@ -64,8 +64,8 @@ Retrieves an object's method as _bound_ to that object.
     var _ref, __bind = function(me, fn){ return function(){ return fn.apply(me, arguments) } };
     __bind(o.m, o);
 
-     $ coco -e 'console.log do do -> "abc"~.toString'
-     abc
+    $ coco -e 'console.log do do -> "abc"~.toString'
+    abc
 
 ### multi-access `x[a, b]`
 Postfix brackets can take multiple arguments, in which case they collect retrieved values into an array.
@@ -136,8 +136,10 @@ A unary operator that calls a function, helping you write less parentheses.
     f();
     (function(){}());
 
-    $ coco -bpe 'do (a = 1, b) ->'
-    (function(a, b){}(1, b));
+If the target is a bare function, its parameters are expanded to arguments:
+
+    $ coco -bpe 'do (~i, a = x, b) ->'
+    (function(a, b){}.call(i, x, b));
 
 ### thisplat `f(...)`
 A shorthand to delegate the current context to a function.
