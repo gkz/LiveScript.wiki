@@ -173,7 +173,7 @@ Syntax sugar for flattening nested callbacks.
 
 ## Construction
 
-### `do` block
+### do-block `do`
 `do` with an indented block represents a pair of parenthesis, either as grouping or calling.
 
     $ coco -bsp
@@ -203,6 +203,7 @@ is a syntax sugar for
       C
 
 The constructor:
+
 - receives `displayName` property, which is useful for debugging and such.
 - can be _bound_ using `~>` to be `new`-free, just like native `Array` which works with or without `new`.
 
@@ -331,7 +332,7 @@ Direct calls (such as `do ->`) within `for` body act like `[].map`, capturing lo
       8;
     }
 
-Basically the same as Coffee's switch-when-else, except ours:
+Basically the same as Coffee's _switch-when-else_, except ours:
 
 - requires less indentation:
   `case`/`default` are placed at the same level as `switch`.
@@ -482,6 +483,16 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
 
     $ coco -bpe '[2r101010, 8r52, 36r16]'
     [42, 42, 42];
+
+### dynaflag in heregex `///#{?x}///`
+    $ coco -bsp
+    ///
+      heregex
+      #{  y } # normal interpolation
+      #{? z } # sets the flag part
+    ///
+
+    RegExp('heregex' + y, z);
 
 ### automatic comma insertion `[0 1]`
 Commas between and after literals can be omitted.
