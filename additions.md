@@ -484,13 +484,13 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
     $ coco -bpe '[2r101010, 8r52, 36r16]'
     [42, 42, 42];
 
-### dynaflag in heregex `///#{?x}///`
+### dynaflag in heregex `///#{x}///?`
     $ coco -bsp
     ///
       heregex
-      #{  y } # normal interpolation
-      #{? z } # sets the flag part
-    ///
+      #{ y } # normal interpolation
+      #{ z } # sets the flag part
+    ///?
 
     RegExp('heregex' + y, z);
 
