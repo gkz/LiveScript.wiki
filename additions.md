@@ -494,6 +494,11 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
 
     RegExp('heregex' + y, z);
 
+### literal debugger `(debugger)`
+`debugger` works as literal rather than statement, allowing you to break anywhere. The return value is `undefined`.
+    $ coco -bpe 'debugger or f()'
+    (function(){ debugger }()) || f();
+
 ### automatic comma insertion `[0 1]`
 Commas between and after literals can be omitted.
 
@@ -508,4 +513,4 @@ Dots before numbers or strings can be omitted.
 
 ### yada yada yada
     $ coco -e '...'
-    Error: stub code executed
+    Error: unimplemented
