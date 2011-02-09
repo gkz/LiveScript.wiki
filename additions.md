@@ -500,16 +500,16 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
     (function(){ debugger }()) || f();
 
 ### automatic comma insertion `[0 1]`
-Commas between and after literals can be omitted.
+Commas between and after literals can be omitted when spaced.
 
     $ coco -bpe '[null true 1 "2" [3] ->]'
     [null, true, 1, "2", [3], function(){}];
 
 ### automatic dot insertion `@0\!`
-Dots before numbers or strings can be omitted.
+Dots before {number,string,identifier}s can be omitted unless spaced.
 
-    $ coco -bpe '@0\!'
-    this[0]['!'];
+    $ coco -bpe '@1"!"l'
+    this[1]["!"].l;
 
 ### yada yada yada
     $ coco -e '...'
