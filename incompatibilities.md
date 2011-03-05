@@ -6,13 +6,13 @@
 
 ## keyword
 - The roles of `in` and `of` have been swapped to keep the JS semantics.
-- _yes_/_no_/_on_/_off_ are not reserved. Define your own or just use `true`/`false`.
+- _yes_/_no_/_on_/_off_ are unreserved. Define your own or just use `true`/`false`.
 - `switch`-`case`-`default` replaces `switch`-_when_-`else`.
 - `for ever` replaces _loop_.
 - `is not` replaces _isnt_.
-- `~>` replaces `=>`.
-- _undefined_ is unreserved. Use `void` instead.
-- _when_ is removed. Use `a if b while c` instead of `a while c when b`.
+- `void` replaces _undefined_.
+- `~>` replaces _=>_.
+- _when_ is removed. Use `a if b while c` instead of _a while c when b_.
 - `it`/`that`/`fallthrough` are semi-reserved. They get special meanings depending on context.
 
 ## grammar
@@ -20,6 +20,7 @@
 - `...` is prefix as per [harmony:spread](http://wiki.ecmascript.org/doku.php?id=harmony:spread).
 - `and`/`or` close implicit calls. `f a or f b` means `f(a) || f(b)`.
 - The range syntax (_x..y_) is removed.
+- Block comment is `/* */` rather than _### ###_.
 
 ## other
 - CLIs are named __coco__ and __coke__ (to coexist with _coffee_ and _cake_).
