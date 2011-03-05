@@ -74,7 +74,7 @@ Postfix brackets can take multiple arguments, in which case they collect retriev
     [x[a], x[b]];
 
 ### index star `[*]`
-An asterisk at the beginning of an indexer represents the length of the indexee.
+An asterisk within an indexer represents the length of the indexee.
 
     $ coco -bpe 'a[*] = b'
     a[a.length] = b;
@@ -130,16 +130,31 @@ Available only when the function omits argument declarations.
     arguments[0](arguments);
 
 ### parenless call `do`
-A unary operator that calls a function, helping you write less parentheses.
+A unary operator that calls a function with no arguments, helping you write less parentheses.
 
     $ coco -bpe 'do f; do ->'
     f();
-    (function(){}());
+    (function(){})();
 
-If the target is a bare function, its parameters are expanded to arguments:
+### scope introduction with arguments `let`
 
-    $ coco -bpe 'do (~i, a = x, b) ->'
-    (function(a, b){}.call(i, x, b));
+    $ coco -bpe 'let (a = b, c, @d) ->'
+    (function(a, c, d){})(b, c, this.d);
+
+### scope introduction with context `with`
+
+    $ coco -bsp
+    xhr = with new XMLHttpRequest
+      @open \GET \data
+      @send null
+      this
+
+    var xhr;
+    xhr = function(){
+      this.open('GET', 'data');
+      this.send(null);
+      return this;
+    }.call(new XMLHttpRequest);
 
 ### thisplat `f(...)`
 A shorthand to delegate the current context to a function.
@@ -192,13 +207,14 @@ Our `class` defines the constructor as a bare function and properties (prototype
 In short,
     class C
       -> /* constructor */
-      {\property}
+      {'property'}
       other code
 is a syntax sugar for
     do ->
       function C -> /* constructor */
       C.displayName = 'C'
-      C.prototype import {'property'}
+      {prototype} = C
+      prototype import {'property'}
       other(code)
       C
 
@@ -213,8 +229,8 @@ The constructor:
       -> super ...
 
       /* any code */
-      private = 42
-      @static = -> private
+      $private = 42
+      @static = -> $private
 
       /* properties */
       member: 'U'
@@ -229,25 +245,25 @@ The constructor:
     };
     exports.C = C = (function(_super){
       /* constructor */
-      var private, _proto = __extends(C, _super).prototype;
+      var $private, prototype = __extends(C, _super).prototype;
       function C(){
         C.superclass.apply(this, arguments);
       } C.displayName = 'C';
       /* any code */
-      private = 42;
-      C.static = function(){
-        return private;
+      $private = 42;
+      C['static'] = function(){
+        return $private;
       };
       /* properties */
-      _proto.member = 'U';
-      _proto.method = function(){
-        return C.superclass.prototype.method(this.member, B.static());
+      prototype.member = 'U';
+      prototype.method = function(){
+        return C.superclass.prototype.method(this.member, B['static']());
       };
       return C;
     }(P));
     Bound = (function(){
-      var _proto = Bound.prototype;
-      function _ctor(){} _ctor.prototype = _proto;
+      var prototype = Bound.prototype;
+      function _ctor(){} _ctor.prototype = prototype;
       function Bound(){
         var _this = new _ctor;
         return _this;
@@ -453,20 +469,20 @@ Syntax sugar for a bracketted list of strings, either as an array or indexer.
 ### dynakey `{(a+b): c}` `{"#{key}": val}`
 Property names within object literals can be dynamically set using parentheses or interpolated strings.
 
-    $ coco -bpe 'o = {(paren): 1, "#{string}": 2, (shorthand = 3)}'
-    var shorthand, o, _obj, _ref;
-    o = (_obj = {}, _obj[(paren)] = 1, _obj["" + string] = 2, _obj[_ref = shorthand = 3] = _ref, _obj);
+    $ coco -bpe 'o = {(paren): 1, "str#{ing}": 2, (shorthand = 3)}'
+    var shorthand, o, _ref, _ref2;
+    o = (_ref = {}, _ref[paren] = 1, _ref["str" + ing] = 2, _ref[_ref2 = shorthand = 3] = _ref2, _ref);
 
 ### object splat `{...o}`
 Mixes an object's own properties into the created object.
 
-    $ coco -bpe 'O = {...o, ...(o.o), o}'
-    var O, _obj, __import = function(obj, src){
-      var own = Object.prototype.hasOwnProperty;
+    $ coco -bpe 'O = {...o, ...o.o, o}'
+    var O, _ref, __import = function(obj, src){
+      var own = {}.hasOwnProperty;
       for (var key in src) if (own.call(src, key)) obj[key] = src[key];
       return obj;
     };
-    O = (_obj = {}, __import(_obj, o), __import(_obj, o.o), _obj.o = o, _obj);
+    O = (_ref = {}, __import(_ref, o), __import(_ref, o.o), _ref.o = o, _ref);
 
 ### flagging shorthand `{+x, -y}`
 
@@ -497,10 +513,12 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
 ### literal debugger `(debugger)`
 `debugger` works as literal rather than statement, allowing you to break anywhere. The return value is `undefined`.
     $ coco -bpe 'debugger or f()'
-    (function(){ debugger }()) || f();
+    (function(){
+      debugger;
+    }()) || f();
 
 ### automatic comma insertion `[0 1]`
-Commas between and after literals can be omitted when spaced.
+Commas between and after non-callable literals can be omitted when spaced.
 
     $ coco -bpe '[null true 1 "2" [3] ->]'
     [null, true, 1, "2", [3], function(){}];
