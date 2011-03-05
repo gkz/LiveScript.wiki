@@ -138,8 +138,18 @@ A unary operator that calls a function with no arguments, helping you write less
 
 ### scope introduction with arguments `let`
 
-    $ coco -bpe 'let (a = b, c, @d) ->'
+    $ coco -bsp
+    let (
+      a = b
+      c   # short for `c = c`
+      @d  # short for `d = @d`
+    ) ->
+
+    let ~>
+
+
     (function(a, c, d){})(b, c, this.d);
+    (function(){}).call(this);
 
 ### scope introduction with context `with`
 
