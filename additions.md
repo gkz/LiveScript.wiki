@@ -22,14 +22,6 @@ Any assignment operator can be conditional when prefixed with `&&`, `||` or `?`.
     var _ref;
     a.b || (a.b |= (_ref = c.d) != null ? _ref : c.d = e);
 
-### destructuring into properties `x[a, b]= y` `x{a, b} = y`
-
-    $ coco -bpe 'x[a, b] = y'
-    x[a] = y[0], x[b] = y[1];
-    
-    $ coco -bpe 'x{a, b} = y'
-    x.a = y.a, x.b = y.b;
-
 ### assignment defaults `(o || {}) ->` `[a ? b] = c`
 You can specify a default value to each formal argument or destructuring target, using one of logical operators (`?` `||` `&&`).
 
@@ -41,6 +33,14 @@ You can specify a default value to each formal argument or destructuring target,
     });
 
 - `=` can be used for function parameters instead of `?`.
+
+### subdestructuring `x[a, b] = y` `x{a, b} = y`
+
+    $ coco -bpe 'x[a, b] = y'
+    x[a] = y[0], x[b] = y[1];
+    
+    $ coco -bpe 'x{a, b} = y'
+    x.a = y.a, x.b = y.b;
 
 
 ## Property Access
