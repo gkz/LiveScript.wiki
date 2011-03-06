@@ -87,12 +87,10 @@ An asterisk within an indexer represents the length of the indexee.
     var mid;
     mid = a[a.length >> 1];
 
-### bracketless indexing `x.0` `y'+'`
+### bracketless access `x.0` `y.'+'`
 
-    $ coco -bpe 'x.0."1"."#{2}".(3)4;  y'+';  z"<#{@}>"'
-    x[0]["1"]["" + 2][3][4];
-    y['+'];
-    z["<" + this + ">"];
+    $ coco -bpe 'x.0."1".(2)'
+    x[0]["1"][2];
 
 
 ## Function
