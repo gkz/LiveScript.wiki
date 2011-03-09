@@ -351,7 +351,7 @@ Direct calls (such as `do ->`) within `for` body act like `[].map`, capturing lo
       break;
     case 6:
       7;
-      /* fallthrough */
+      // fallthrough
     default:
       8;
     }
@@ -361,8 +361,7 @@ Basically the same as Coffee's _switch-when-else_, except ours:
 - requires less indentation:
   `case`/`default` are placed at the same level as `switch`.
 - supports falling through:
-  If the last expression of `case` block is `fallthrough`,
-  inserts `/* fallthrough */` instead of `break`.
+  If the last expression of `case` block is `fallthrough`, it becomes a comment instead of `break`.
 
 ### anaphoric if/while/switch-case `that`
 Each `that` in those blocks implicitly refers to the condition value.
