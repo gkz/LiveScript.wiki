@@ -501,6 +501,20 @@ Mixes an object's own properties into the created object.
 
 <https://github.com/jashkenas/coffee-script/issues/885>
 
+### implicit array `a = then b; c`
+`:`/`=`/`:=`/`<<<`/`<<<<` can take a block on the right, which becomes an array when it contains multiple items.
+
+    $ coco -bsp
+    list =
+      1
+      2
+    atom =
+      3
+
+    var list, atom;
+    list = [1, 2];
+    atom = 3;
+
 ### numbers with variable radix `25rCoco`
 Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form RRrXXX.
 
