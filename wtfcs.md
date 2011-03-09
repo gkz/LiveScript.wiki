@@ -25,3 +25,9 @@
         d: e
       }
     });
+
+## global leak
+    $ coffee -pe 'a ?= 1'
+    (function() {
+      typeof a != "undefined" && a !== null ? a : a = 1;
+    }).call(this);
