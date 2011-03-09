@@ -230,7 +230,7 @@ The constructor:
 
 - receives `displayName` property, which is useful for debugging and such.
 - can be _bound_ using `~>` to be `new`-free, just like native `Array` which works with or without `new`.
-
+<br>
     $ coco -bsp
     class exports.C extends P
       /* constructor */
