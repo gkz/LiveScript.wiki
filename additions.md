@@ -15,6 +15,10 @@ Assigns to an existing variable without declaring a new one.
     $ coco -bpe 'a := 1'
     SyntaxError: assignment to undeclared variable: a
 
+This is essential because (unlike CoffeeScript) our `=` always declares the variable in current scope.
+
+ref. <https://github.com/jashkenas/coffee-script/issues/712>
+
 ### conditional assignments `&& +=`
 Any assignment operator can be conditional when prefixed with `&&`, `||` or `?`.
 
@@ -499,7 +503,7 @@ Mixes an object's own properties into the created object.
       y: false
     });
 
-<https://github.com/jashkenas/coffee-script/issues/885>
+ref. <https://github.com/jashkenas/coffee-script/issues/885>
 
 ### accessor properties `x:~ ->`
     $ coco -bsp
