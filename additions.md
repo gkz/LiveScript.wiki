@@ -501,6 +501,16 @@ Mixes an object's own properties into the created object.
 
 <https://github.com/jashkenas/coffee-script/issues/885>
 
+### accessor properties `x:~ ->`
+    $ coco -bsp
+    key:~ (arg) -> # setter if the function has one argument
+    key:~       -> # getter if none
+
+    ({
+      set key(arg){},
+      get key(){}
+    });
+
 ### implicit array `a = then b; c`
 `:`/`=`/`:=`/`<<<`/`<<<<` can take a block on the right, which becomes an array when it contains multiple items.
 
