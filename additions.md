@@ -98,8 +98,8 @@ An asterisk within an indexer represents the length of the indexee.
     $ coco -bpe 'x.0."1".(2)'
     x[0]["1"][2];
 
-### semi[autovivification](http://en.wikipedia.org/wiki/Autovivification) `n.!s` `x.@y`
-Ensures that the property exists as an object or array.
+### semi[autovivification](http://en.wikipedia.org/wiki/Autovivification) `.!` `.@`
+Ensures that the property exists as an object or array. `x.!y` desugars to `(x.y ||= {})`.
     $ coco -bpe 'root.!obj.@arr.push it'
     var _ref;
     ((_ref = root.obj || (root.obj = {})).arr || (_ref.arr = [])).push(it);
@@ -232,7 +232,7 @@ In short,
       -> /* constructor */
       {'property'}
       other code
-is a syntax sugar for
+is a sugar for
     do ->
       function C -> /* constructor */
       C.displayName = 'C'
@@ -480,7 +480,7 @@ Note that some closing symbols (`)` `]` `}` `,` `;`) are disallowed after the fi
     prompt(\?, \!)
 
 ### quoted words `<[ q w ]>`
-Syntax sugar for a bracketted list of strings, either as an array or indexer.
+Sugar for a bracketted list of strings, either as an array or indexer.
 
     $ coco -bpe 'f <[ array of strings ]>'
     f(["array", "of", "strings"]);
@@ -575,6 +575,6 @@ Dots before {number,string,identifier}s can be omitted unless spaced.
     $ coco -bpe '@1"!"l'
     this[1]["!"].l;
 
-### yada yada yada
+### [yada yada yada](http://search.cpan.org/~tmtm/Yada-Yada-Yada-1.00/Yada.pm)
     $ coco -e '...'
     Error: unimplemented
