@@ -98,6 +98,16 @@ An asterisk within an indexer represents the length of the indexee.
     $ coco -bpe 'x.0."1".(2)'
     x[0]["1"][2];
 
+### semi[autovivification](http://en.wikipedia.org/wiki/Autovivification) `n.!s` `x.@y`
+Ensures that the property exists as an object or array.
+    $ coco -bpe 'root.!obj.@arr.push it'
+    var _ref;
+    ((_ref = root.obj || (root.obj = {})).arr || (_ref.arr = [])).push(it);
+
+    $ coco -bpe 'a!d@i'
+    var _ref;
+    (_ref = a.d || (a.d = {})).i || (_ref.i = []);
+
 ## Function
 
 ### function declaration `function f ->`
