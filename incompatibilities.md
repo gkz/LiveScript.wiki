@@ -3,6 +3,7 @@
 - `===`/`!==`/`==`/`!=` each compiles as is.
 - `super` represents the direct reference to the parent function rather than being a call. Use `super ...` (just `super` in Coffee) for full delegation.
 - Nested comprehensions return flattened results.
+- Within non-triple-quoted strings (`''`/`""`), newlines and indentations that follow them are ignored.
 
 ## keyword
 - The roles of `in` and `of` have been swapped to keep the JS semantics.
