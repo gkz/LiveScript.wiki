@@ -137,11 +137,6 @@ Available only when the function omits argument declarations.
       return it;
     };
 
-### arguments shorthand `@@`
-
-    $ coco -bpe '@@0 @@'
-    arguments[0](arguments);
-
 ### parenless call `do`
 A unary operator that calls a function with no arguments, helping you write less parentheses.
 
@@ -593,6 +588,14 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
       debugger;
     }()) || f();
 
+### arguments shorthand `@@`
+
+    $ coco -bpe '@@0 @@'
+    arguments[0](arguments);
+
+### constructor shorthand `..`
+    $ coco -bpe '@..static ..'
+    this.constructor['static'](constructor);
 
 ## Miscellaneous
 
