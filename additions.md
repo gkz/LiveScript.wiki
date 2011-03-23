@@ -251,13 +251,14 @@ The constructor:
       /* constructor */
       -> super ...
 
-      /* any code */
-      $private = 42
-      @static = -> $private
-
       /* properties */
       member: 'U'
       method: -> super @member, B.static()
+
+      /* any code */
+      $private = 42
+      @static = -> $private
+      ::<<< mixin
 
     Bound = class then ~>
 
@@ -272,16 +273,17 @@ The constructor:
       function C(){
         C.superclass.apply(this, arguments);
       } C.displayName = 'C';
-      /* any code */
-      $private = 42;
-      C['static'] = function(){
-        return $private;
-      };
       /* properties */
       prototype.member = 'U';
       prototype.method = function(){
         return C.superclass.prototype.method(this.member, B['static']());
       };
+      /* any code */;
+      $private = 42;
+      C['static'] = function(){
+        return $private;
+      };
+      __import(prototype, mixin);
       return C;
     }(P));
     Bound = (function(){
