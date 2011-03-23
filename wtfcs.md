@@ -10,6 +10,18 @@
       console.log   3
 
     3
+cf.
+    $ python <<_
+    > if 0:
+    >   if 0:
+    >     print(1)
+    >    print(2)
+    >   print(3)
+    > _
+      File "<stdin>", line 4
+        print(2)
+               ^
+    IndentationError: unindent does not match any outer indentation level
 
 ## implicit object quirks
     $ coffee -ne 'f a: b, 2 * c'
