@@ -1,5 +1,5 @@
 ## behavior
-- Assigning to a variable with `=` declares it on the _current_ scope. Use `:=` to modify variables declared on upper scopes.
+- `=` to a variable ensures it declared on the _current_ scope. Use `:=` to modify ones on upper scopes.
 - `===`/`!==`/`==`/`!=` each compiles as is.
 - `super` represents the direct reference to the parent function rather than being a call. Use `super ...` (just `super` in Coffee) for full delegation.
 - Nested comprehensions return flattened results.
@@ -18,11 +18,10 @@
 - `eval`/`arguments` are keywords as per ES5.
 
 ## grammar
-- `()` is always a call. `f () ->` means `f()(->)` (compile error in Coffee).
+- `()` is always a call; allowing `f ()`, disallowing `() ->`.
 - `...` is prefix as per [harmony:spread](http://wiki.ecmascript.org/doku.php?id=harmony:spread).
 - `and`/`or` close implicit calls. `f a or f b` means `f(a) || f(b)`.
 - The range syntax (_x..y_) is removed.
-- `?[` is removed in favor of the generalized form `?.[` (or `?.(`).
 - Block comment is `/* */` rather than _### ###_.
 
 ## other
