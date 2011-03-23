@@ -31,3 +31,15 @@
     (function() {
       typeof a != "undefined" && a !== null ? a : a = 1;
     }).call(this);
+
+## (un)nested comprehensions
+    $ coffee -bse
+    console.log do ->
+      for i in [1..2]
+        for j in [3..4]
+          i + j
+
+    [ [ 4, 5 ], [ 5, 6 ] ]
+cf.
+    js> uneval([i+j for each(i in [1,2]) for each(j in [3,4])])
+    [4, 5, 5, 6]
