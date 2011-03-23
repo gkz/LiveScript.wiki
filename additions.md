@@ -407,6 +407,34 @@ Each `that` in those blocks implicitly refers to the condition value.
       that;
     }
 
+### labels `:label`
+    $ coco -bpe ':label block or expression'
+    label: {
+      block || expression;
+    }
+
+    $ coco -se
+    :pythagoras for a from 1 to 9
+      for b from a to 99
+        h = Math.sqrt a*a + b*b
+        if h % 1 == 0
+          console.log a, b, h
+          continue pythagoras
+    :plain
+       \end
+       break plain
+       \unreachable
+
+    3 4 5
+    5 12 13
+    6 8 10
+    7 24 25
+    8 15 17
+    9 12 15
+    end
+
+The syntax is backward from JS to disambiguate from the implicit object literal.
+
 
 ## Operator
 
@@ -562,6 +590,9 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
     (function(){
       debugger;
     }()) || f();
+
+
+## Miscellaneous
 
 ### automatic comma insertion `[0 1]`
 Commas between and after non-callable literals can be omitted when spaced.
