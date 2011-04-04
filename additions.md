@@ -227,14 +227,14 @@ In short,
     class C
       -> /* constructor */
       {'property'}
-      other code
-is a sugar for
-    do ->
+      ...
+desugars to
+    C = do ->
       function C -> /* constructor */
       C.displayName = 'C'
       {prototype} = C
       prototype import {'property'}
-      other(code)
+      ...
       C
 
 The constructor:
@@ -349,9 +349,9 @@ Direct calls (such as `do ->`) within `for` body act like `[].map`, capturing lo
 
     $ coco -bsp
     switch x
-    case 1      then 2
-    case [3, 4] then 5
-    case 6      then 7; fallthrough
+    case 1     then 2
+    case [3 4] then 5
+    case 6     then 7; fallthrough
     default 8
 
     switch (x) {
@@ -369,12 +369,24 @@ Direct calls (such as `do ->`) within `for` body act like `[].map`, capturing lo
       8;
     }
 
-Basically the same as Coffee's _switch-when-else_, except ours:
+Basically the same as CoffeeScript's _switch-when-else_, except ours:
 
-- requires less indentation:
-  `case`/`default` are placed at the same level as `switch`.
+- requires less indentation
+  - `case`/`default` are placed at the same level as `switch`.
 - supports falling through:
-  If the last expression of `case` block is `fallthrough`, it becomes a comment instead of `break`.
+  - If the last expression of `case` block is `fallthrough`, it becomes a comment instead of `break`.
+- has `case`less form:
+  - Handy for refactoring nested `if`s.
+        unless a()
+          b()
+          unless c()
+            d()
+    ↓
+        switch
+          break if a()
+          b()
+          break if c()
+          d()
 
 ### anaphoric if/while/switch-case `that`
 Each `that` in those blocks implicitly refers to the condition value.
