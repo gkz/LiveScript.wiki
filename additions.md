@@ -354,6 +354,15 @@ Direct calls (such as `do ->`) within `for` body act like `[].map`, capturing lo
     case 6     then 7; fallthrough
     default 8
 
+    switch
+    case a
+      break
+    case c
+      d
+    default
+      e
+
+
     switch (x) {
     case 1:
       2;
@@ -368,15 +377,24 @@ Direct calls (such as `do ->`) within `for` body act like `[].map`, capturing lo
     default:
       8;
     }
+    switch (false) {
+    case !a:
+      break;
+    case !c:
+      d;
+      break;
+    default:
+      e;
+    }
 
 Basically the same as CoffeeScript's _switch-when-else_, except ours:
 
-- requires less indentation
+- requires less indentation.
   - `case`/`default` are placed at the same level as `switch`.
-- supports falling through:
+- supports falling through.
   - If the last expression of `case` block is `fallthrough`, it becomes a comment instead of `break`.
-- has `case`less form:
-  - Handy for refactoring nested `if`s.
+- has `case`less form.
+  - Handy for refactoring nested `if`s:
         unless a()
           b()
           unless c()
