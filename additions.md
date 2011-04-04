@@ -52,8 +52,8 @@ You can specify a default value to each formal argument or destructuring target,
 ### accessign `.=` `.+=`
 Compound assignments for dots.
 
-    $ coco -bpe 'location.href.=replace /^http:/, "https:"'
-    location.href = location.href.replace(/^http:/, "https:");
+    $ coco -bpe 'location.href.=replace /^http:/, \https:'
+    location.href = location.href.replace(/^http:/, 'https:');
 
     $ coco -bpe 'a.+=0'
     a += a[0];
@@ -62,16 +62,17 @@ Compound assignments for dots.
 - Consumes all dot/call chains to the right.
 
 ### binding access `.~`
-Retrieves an object's method as _bound_ to that object.
+Retrieves an object's method as _bound_ to the object.
 
-    $ coco -bpe 'o.~m'
+    $ coco -bpe 'o.p.~m'
     var _ref, __bind = function(me, fn){ return function(){ return fn.apply(me, arguments) } };
-    __bind(o.m, o);
+    __bind(_ref = o.p, _ref.m);
 
-    $ coco -e 'console.log do do -> "abc"~toString'
-    abc
+    $ coco -e '[2 5 9]map 42~toString'
+    [ '101010', '132', '46' ]
 
-The latter example abuses ADI (see below).
+- In other words, `o.~m` emulates [`o.m.bind(o)` in ES5](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Function/bind).
+- The latter example abuses [ADI](#ADI).
 
 ### multi-access `x[a, b]`
 Postfix brackets can take multiple arguments, in which case they collect retrieved values into an array.
@@ -500,7 +501,7 @@ Simple strings without whitespace can be written by prefixing a backslash rather
     $ coco -bpe '\\ + \" + \word + \"'
     '\' + '"' + 'word' + '"';
 
-Note that some closing symbols (`)` `]` `}` `,` `;`) are disallowed after the first character, so that you can naturally write:
+Note that closing symbols (`)` `]` `}` `,` `;`) are disallowed after the first character, so that you can naturally write:
 
     prompt(\?, \!)
 
@@ -605,7 +606,7 @@ Commas between and after non-callable literals can be omitted when spaced.
     $ coco -bpe '[null true 1 "2" [3] ->]'
     [null, true, 1, "2", [3], function(){}];
 
-### automatic dot insertion `@0\!`
+### automatic dot insertion `@0\!` <a name="ADI" href="#ADI">_</a>
 Dots before {number,string,identifier}s can be omitted unless spaced.
 
     $ coco -bpe '@1"!"l'
