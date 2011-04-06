@@ -586,7 +586,7 @@ ref. <https://github.com/jashkenas/coffee-script/issues/885>
       get key(){}
     });
 
-### implicit array `a = then b; c`
+### implicit array `a = then b; c` <a name="implicit_array">_</a>
 `:`/`=`/`:=`/`<<<`/`<<<<` can take a block on the right, which becomes an array when it contains multiple items.
 
     $ coco -bsp
@@ -599,6 +599,39 @@ ref. <https://github.com/jashkenas/coffee-script/issues/885>
     var list, atom;
     list = [1, 2];
     atom = 3;
+
+### listing `* x, y`
+Leading asterisk denotes an expression or array of expressions (thanks to [implicit array](#implicit_array)).
+
+    $ coco -bsp
+    points =
+      * x:0 y:1
+      * x:2 y:3
+
+    var points;
+    points = [
+      {
+        x: 0,
+        y: 1
+      }, {
+        x: 2,
+        y: 3
+      }
+    ];
+
+    $ coco -se
+    * * 0 1
+      * 2
+
+    [ [ 0, 1 ], 2 ]
+
+This is a sugar over an empty assignment taking an implicit block; the last example is same as writing:
+
+    [] =
+      [] =
+        0, 1
+      [] =
+        2
 
 ### numbers with variable radix `25rCoco`
 Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form RRrXXX.
