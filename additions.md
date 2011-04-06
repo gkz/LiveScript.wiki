@@ -26,6 +26,10 @@ Any assignment operator can be conditional when prefixed with `&&`, `||` or `?`.
     var _ref;
     a.b || (a.b |= (_ref = c.d) != null ? _ref : c.d = e);
 
+    $ coco -bpe '[x, y] &&= z'
+    var x, y;
+    x && (x = z[0]), y && (y = z[1]);
+
 ### assignment defaults `(o || {}) ->` `[a ? b] = c`
 You can specify a default value to each formal argument or destructuring target, using one of logical operators (`?` `||` `&&`).
 
