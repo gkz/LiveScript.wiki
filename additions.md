@@ -1,6 +1,6 @@
 ## Assignment
 
-### nondeclaring assign `:=`
+### nondeclaring assignment `:=`
 Assigns to an existing variable without declaring a new one.
 
     $ coco -bpe 'a = 1; -> a := 1; b = 2'
@@ -228,29 +228,6 @@ Syntax sugar for flattening nested callbacks.
 ### simple class
 Our `class` defines the constructor as a bare function and properties (prototype members) as bare objects, both on top level under the class block.
 
-In short,
-
-    class C
-      -> /* constructor */
-      {'property'}
-      ...
-
-desugars to
-
-    C = do ->
-      function C -> /* constructor */
-      C.displayName = 'C'
-      {prototype} = C
-      prototype import {'property'}
-      ...
-      C
-
-The constructor:
-
-- receives `displayName` property, which is useful for debugging and such.
-- can be _bound_ using `~>` to be `new`-free, just like native `Array` which works with or without `new`.
-<br>
-
     $ coco -bsp
     class exports.C extends P
       /* constructor */
@@ -300,6 +277,29 @@ The constructor:
       } Bound.displayName = 'Bound';
       return Bound;
     }());
+
+
+In short,
+
+    class C
+      -> /* constructor */
+      {'property'}
+      ...
+
+desugars to
+
+    C = do ->
+      function C -> /* constructor */
+      C.displayName = 'C'
+      {prototype} = C
+      prototype import {'property'}
+      ...
+      C
+
+The constructor:
+
+- receives `displayName` property, which is useful for debugging and such.
+- can be _bound_ using `~>` to be `new`-free, just like native `Array` which works with or without `new`.
 
 ### loop in range `for` `from` `to` `til` `by`
 A generic way to loop within certain numeric ranges.
@@ -402,21 +402,21 @@ Basically the same as CoffeeScript's _switch-when-else_, except ours:
   - `case`/`default` are placed at the same level as `switch`.
 - supports falling through.
   - If the last expression of `case` block is `fallthrough`, it becomes a comment instead of `break`.
-- has `case`less form.
-  - Handy for refactoring nested `if`s:
 
-        unless a()
-          b()
-          unless c()
-            d()
+`case` can be omitted. This form is handy for refactoring nested `if`s, e.g.:
 
-    ↓
+    unless a()
+      b()
+      unless c()
+        d()
 
-        switch
-          break if a()
-          b()
-          break if c()
-          d()
+↓
+
+    switch
+      break if a()
+      b()
+      break if c()
+      d()
 
 ### anaphoric if/while/switch-case `that`
 Each `that` in those blocks implicitly refers to the condition value.
