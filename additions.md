@@ -53,7 +53,7 @@ You can specify a default value to each formal argument or destructuring target,
 
 ## Property Access
 
-### accessign `.=` `.+=`
+### accessignment `.=` `.+=`
 Compound assignments for dots.
 
     $ coco -bpe 'location.href.=replace /^http:/, \https:'
@@ -105,6 +105,7 @@ An asterisk within an indexer represents the length of the indexee.
 
 ### semi[autovivification](http://en.wikipedia.org/wiki/Autovivification) `.!` `.@`
 Ensures that the property exists as an object or array. `x.!y` desugars to `(x.y ||= {})`.
+
     $ coco -bpe 'root.!obj.@arr.push it'
     var _ref;
     ((_ref = root.obj || (root.obj = {})).arr || (_ref.arr = [])).push(it);
@@ -228,11 +229,14 @@ Syntax sugar for flattening nested callbacks.
 Our `class` defines the constructor as a bare function and properties (prototype members) as bare objects, both on top level under the class block.
 
 In short,
+
     class C
       -> /* constructor */
       {'property'}
       ...
+
 desugars to
+
     C = do ->
       function C -> /* constructor */
       C.displayName = 'C'
@@ -246,6 +250,7 @@ The constructor:
 - receives `displayName` property, which is useful for debugging and such.
 - can be _bound_ using `~>` to be `new`-free, just like native `Array` which works with or without `new`.
 <br>
+
     $ coco -bsp
     class exports.C extends P
       /* constructor */
@@ -399,11 +404,14 @@ Basically the same as CoffeeScript's _switch-when-else_, except ours:
   - If the last expression of `case` block is `fallthrough`, it becomes a comment instead of `break`.
 - has `case`less form.
   - Handy for refactoring nested `if`s:
+
         unless a()
           b()
           unless c()
             d()
+
     ↓
+
         switch
           break if a()
           b()
@@ -440,6 +448,7 @@ Each `that` in those blocks implicitly refers to the condition value.
     }
 
 ### labels `:label`
+
     $ coco -bpe ':label block or expression'
     label: {
       block || expression;
@@ -577,6 +586,7 @@ Mixes an object's own properties into the created object.
 ref. <https://github.com/jashkenas/coffee-script/issues/885>
 
 ### accessor properties `x:~ ->`
+
     $ coco -bsp
     key:~ (arg) -> # setter if the function has one argument
     key:~       -> # getter if none
@@ -640,6 +650,7 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
     [42, 42, 42];
 
 ### dynaflag in heregex `///#{x}///?`
+
     $ coco -bsp
     ///
       heregex
@@ -651,6 +662,7 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
 
 ### literal debugger `(debugger)`
 `debugger` works as literal rather than statement, allowing you to break anywhere. The return value is `undefined`.
+
     $ coco -bpe 'debugger or f()'
     (function(){
       debugger;
@@ -662,8 +674,10 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
     arguments[0](arguments);
 
 ### constructor shorthand `..`
+
     $ coco -bpe '@..static ..'
     this.constructor['static'](constructor);
+
 
 ## Miscellaneous
 
@@ -680,5 +694,6 @@ Dots before {number,string,identifier}s can be omitted unless spaced.
     this[1]["!"].l;
 
 ### [yada yada yada](http://search.cpan.org/~tmtm/Yada-Yada-Yada-1.00/Yada.pm)
+
     $ coco -e '...'
     Error: unimplemented
