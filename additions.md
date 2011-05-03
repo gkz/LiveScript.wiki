@@ -726,6 +726,12 @@ Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form 
     $ coco -bpe '[2r101010, 8r52, 36r16]'
     [42, 42, 42];
 
+### number comment `42_000_ms`
+Underscores within numbers, and alphabets after decimals are ignored.
+
+    $ coco -e '[0xDead_Beef 7_heads]'
+    [ 3735928559, 7 ]
+
 ### dynaflag in heregex `//#{x}//?`
 
     $ coco -bsp
