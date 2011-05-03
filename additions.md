@@ -117,21 +117,33 @@ Ensures that the property exists as an object or array. `x.!y` desugars to `(x.y
 ## Function
 
 ### function declaration `function f ->`
-Creates a named function using JS's function statement, without touching the nasty [JScript bug](http://kangax.github.com/nfe/).
+Creates a named function, without touching the nasty [JScript bug](http://kangax.github.com/nfe/).
 
-    $ coco -bpe 'function f -> it'
-    function f(it){
+    $ coco -bsp
+    function I -> it
+    function bound ~> this
+
+    add = function(x, y) -> x + y
+
+    function fail(e)  # makes `->` optional
+      throw e
+
+    var add, _this = this;
+    function I(it){
       return it;
     }
-
-    $ coco -bpe 'f = function -> it'
-    var f;
-    f = (function(){
-      function f(it){
-        return it;
+    function bound(){
+      return _this;
+    }
+    add = (function(){
+      function add(x, y){
+        return x + y;
       }
-      return f;
+      return add;
     }());
+    function fail(e){
+      throw e;
+    }
 
 ### implicit argument `it`
 Represents the first argument of the current function, like in [Groovy](http://groovy.codehaus.org)'s closure.
@@ -150,20 +162,26 @@ A unary operator that calls a function with no arguments, helping you write less
     f();
     (function(){})();
 
-### scope introduction with arguments `let`
+### scope introduction with arguments `let(a = b) then ...`
 
     $ coco -bsp
-    let (
-      a = b
-      c   # short for `c = c`
-      @d  # short for `d = @d`
-    ) ->
+    let(a = b)
+      assert a is b
 
-    let ~>
+    r = let      # short for `let()`
+      let c, @d  # short for `let(c = c, d = @d)`
+        c + d
 
 
-    (function(a, c, d){})(b, c, this.d);
-    (function(){}).call(this);
+    var r;
+    (function(a){
+      assert(a === b);
+    }.call(this, b));
+    r = (function(){
+      return (function(c, d){
+        return c + d;
+      }.call(this, c, this.d));
+    }.call(this));
 
 ### scope introduction with context `with`
 
