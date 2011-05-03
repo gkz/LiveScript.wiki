@@ -23,6 +23,7 @@
 - `and`/`or` close implicit calls. `f a or f b` means `f(a) || f(b)`.
 - The range syntax (_x..y_) is removed.
 - Block comment is `/* */` rather than _### ###_.
+- Heregex is `// //` rather than _/// ///_.
 
 ## other
 - CLIs are named __coco__ and __coke__ (to coexist with _coffee_ and _cake_).
