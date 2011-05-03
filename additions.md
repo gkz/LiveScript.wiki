@@ -554,7 +554,7 @@ If used in an expression, `delete` returns the original value as opposed to the 
 The precedence and associativity are set to the same as `*`/`/`, not to complicate the hierarchy further.
 
 ### Overloaded
-#### string/array repetition `'x' * y`
+###### string/array repetition `'x' * y`
 When the left operand of `*` is a string/array literal, it is repeated [right operand] times.
 
     $ coco -bsp
@@ -570,9 +570,9 @@ When the left operand of `*` is a string/array literal, it is repeated [right op
     'xxx';
     __repeatString('z', y);
 
-The helper function (generated when the right operand is large or non-constant) uses O(logN) algorithm, making it more efficient than the idiom `Array(-~y).join('x')`.
+The helper function (generated when the right operand is large or non-constant) uses _O(logN)_ algorithm, making it more efficient than the idiom `Array(-~y).join('x')`.
 
-#### array concatenation `[a] + b`
+###### array concatenation `[a] + b`
 Repeating with `*` only makes sense when concatenating with `+` is possible, so here it is:
 
     $ coco -bsp
@@ -583,14 +583,14 @@ Repeating with `*` only makes sense when concatenating with `+` is possible, so 
     [x].concat(__slice.call(y), __slice.call(z));
     this.a = __slice.call(this.a);
 
-#### array joining `a * \-`
+###### array joining `a * \-`
 When the right operand of `*` is a string literal, `[].join` is called on the left.
 
     $ coco -bpe 'a * \-'
     var __join = [].join;
     __join.call(a, '-');
 
-#### string subtraction/division `x - /r/` `y / \s`
+###### string subtraction/division `x - /r/` `y / \s`
 When the right operand of `-`/`/` is a string/regex literal, `''.replace`/`''.split` is called on the left.
 
     $ coco -bpe 'x - /r/; y / \s'
