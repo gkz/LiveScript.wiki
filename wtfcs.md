@@ -1,7 +1,8 @@
     $ coffee -v
-    CoffeeScript version 1.1.0-pre
+    CoffeeScript version 1.1.0
 
 ## unmatched unindentations
+
     $ coffee -se
     if 0
       if 0
@@ -10,7 +11,9 @@
       console.log   3
 
     3
+
 cf.
+
     $ python <<_
     > if 0:
     >   if 0:
@@ -23,7 +26,9 @@ cf.
                ^
     IndentationError: unindent does not match any outer indentation level
 
+
 ## implicit object quirks
+
     $ coffee -ne 'f a: b, 2 * c'
     Error: Parse error on line 1: Unexpected 'MATH'
 
@@ -38,13 +43,17 @@ cf.
       }
     });
 
+
 ## global leak
+
     $ coffee -pe 'a ?= 1'
     (function() {
       typeof a != "undefined" && a !== null ? a : a = 1;
     }).call(this);
 
+
 ## (un)nested comprehensions
+
     $ coffee -bse
     console.log do ->
       for i in [1..2]
@@ -52,6 +61,9 @@ cf.
           i + j
 
     [ [ 4, 5 ], [ 5, 6 ] ]
+
 cf.
+
     js> uneval([i+j for each(i in [1,2]) for each(j in [3,4])])
     [4, 5, 5, 6]
+
