@@ -590,16 +590,16 @@ When the right operand of `*` is a string literal, `[].join` is called on the le
     var __join = [].join;
     __join.call(a, '-');
 
-#### string subtraction/division ``
+#### string subtraction/division `x - /r/` `y / \s`
 When the right operand of `-`/`/` is a string/regex literal, `''.replace`/`''.split` is called on the left.
 
-    $ coco -bpe '({} - /\w/g) * \o'
-    var __join = [].join, __replace = ''.replace;
-    __join.call(__replace.call({}, /\w/g, ''), 'o'); 
-   
-    $ coco -e '({} - /\w/g) * \o'
-    [o o]
+    $ coco -bpe 'x - /r/; y / \s'
+    var __replace = ''.replace, __split = ''.split;
+    __replace.call(x, /r/, '');
+    __split.call(y, 's');
 
+    $ coco -e '({} - /\w/g) / " "'
+    [ '[', ']' ]
 
 ## Literal
 
