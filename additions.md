@@ -541,11 +541,17 @@ A bare array to the right of `instanceof` is expanded into `or` chains.
 If used in an expression, `delete` returns the original value as opposed to the useless
 [JS behavior](http://people.mozilla.org/~jorendorff/es5.html#sec-11.4.1).
 
-    $ bin/coco -bpe 'ov = delete o.v; delete x'
-    var ov, _ref;
-    ov = (_ref = o.v, delete o.v, _ref);
-    delete x;
+    $ coco -bpe 'f delete @x; delete @y'
+    var _ref;
+    f((_ref = this.x, delete this.x, _ref));
+    delete this.y;
 
+### pow `**`
+
+    $ coco -bpe 'x **= y ** z'
+    this.x = Math.pow(this.x, Math.pow(y, z));
+
+The precedence and associativity are set to the same as `*`/`/`, not to complicate the hierarchy further.
 
 ## Literal
 
