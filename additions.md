@@ -553,6 +553,54 @@ If used in an expression, `delete` returns the original value as opposed to the 
 
 The precedence and associativity are set to the same as `*`/`/`, not to complicate the hierarchy further.
 
+### Overloaded
+#### string/array repetition `'x' * y`
+When the left operand of `*` is a string/array literal, it is repeated [right operand] times.
+
+    $ coco -bsp
+    [1] * 2
+    'x' * 3
+    'z' * y
+
+    var __repeatString = function(str, n){
+      for (var r = ''; n > 0; (n >>= 1) && (str += str)) if (n & 1) r += str;
+      return r;
+    };
+    [1, 1];
+    'xxx';
+    __repeatString('z', y);
+
+The helper function (generated when the right operand is large or non-constant) uses O(logN) algorithm, making it more efficient than the idiom `Array(-~y).join('x')`.
+
+#### array concatenation `[a] + b`
+Repeating with `*` only makes sense when concatenating with `+` is possible, so here it is:
+
+    $ coco -bsp
+    [x] + y + z  # sugar for [x, ...y, ...z]
+    @a += []     # coerce to array
+
+    var __slice = [].slice;
+    [x].concat(__slice.call(y), __slice.call(z));
+    this.a = __slice.call(this.a);
+
+#### array joining `a * \-`
+When the right operand of `*` is a string literal, `[].join` is called on the left.
+
+    $ coco -bpe 'a * \-'
+    var __join = [].join;
+    __join.call(a, '-');
+
+#### string subtraction/division ``
+When the right operand of `-`/`/` is a string/regex literal, `''.replace`/`''.split` is called on the left.
+
+    $ coco -bpe '({} - /\w/g) * \o'
+    var __join = [].join, __replace = ''.replace;
+    __join.call(__replace.call({}, /\w/g, ''), 'o'); 
+   
+    $ coco -e '({} - /\w/g) * \o'
+    [o o]
+
+
 ## Literal
 
 ### undefined literal `void`
