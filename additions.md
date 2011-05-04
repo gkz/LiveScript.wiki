@@ -228,6 +228,15 @@ Syntax sugar for flattening nested callbacks.
 - `<-` for plain, `<~` for bound.
 - `...` can be used to specify the callback position when there are other arguments after it.
 
+### parenless method chains `o.f x; .g y, z`
+
+    $ coco -bsp
+    obj.foo(); .bar x
+       .baz y, z
+
+    obj.foo().bar(x).baz(y, z);
+
+
 ## Construction
 
 ### do-block `do`
