@@ -789,3 +789,15 @@ Dots before {number,string,identifier}s can be omitted unless spaced.
 
     $ coco -e '...'
     Error: unimplemented
+
+### interactive compilation
+
+    $ coco -icb
+    coco -cb> with document.body
+    .........   @style.color = \purple
+    .........   @textCentent = \rose
+    (function(){
+      this.style.color = 'purple';
+      this.textCentent = 'rose';
+    }.call(document.body));
+    coco -cb>
