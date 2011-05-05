@@ -1,41 +1,42 @@
 ## Size/Speed
 
     $ git log -1 --format=oneline
-    33d2577fb52e371e5456d1543c0eaf51807fa7a4 CoffeeScript 1.0.0
+    09712603c4638933ec86efffc919c270e41256ad coffee-script 1.1.0
 
-    $ ls -s extras/*.js
+    $ ls -sk extras/*.js
     160 extras/coffee-script.js
 
     $ cake loc
-    2347
+    2411
 
     $ cake bench
-    Lex     1466 ms (21054 tokens)
-    Rewrite  183 ms (23516 tokens)
-    Parse    180 ms
-    Compile  184 ms (127575 chars)
-    total   2013 ms
+    Lex     2353 ms (21690 tokens)
+    Rewrite  227 ms (24177 tokens)
+    Parse    274 ms
+    Compile  225 ms (131059 chars)
+    total   3079 ms
 
     $ cd ../coco
 
     $ git log -1 --format=oneline
-    1100c912d154851ec52fe702eb356920adb26b9b 0.2.0
+    4d51b68e94bc71f10851015566000a8c08961742 0.5.0
 
-    $ ls -s extras/*.js
-    108 extras/coco.js*
+    $ ls -sk extras/*.js
+    128 extras/coco.js*
 
     $ coke loc
-    1975
+    2276
 
     $ coke bench
-    Lex      984 ms (18180 tokens)
-    Rewrite  117 ms (20858 tokens)
-    Parse    119 ms (19572 nodes)
-    Compile  161 ms (115470 chars)
-    TOTAL   1381 ms
+    Lex     2123 ms (23037 tokens)
+    Rewrite  179 ms (26858 tokens)
+    Parse    225 ms (23342 nodes)
+    Compile  153 ms (136071 chars)
+    TOTAL   2680 ms
 
 ## Temporary Variables
 Coco uses them more wisely than Coffee, making generated code cleaner and/or faster.
+
     $ coffee -bpe '[i for i in a]'
     var i;
     [
