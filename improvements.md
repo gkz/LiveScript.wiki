@@ -110,3 +110,41 @@ Coco uses them more wisely than Coffee, making generated code cleaner and/or fas
       }
       return _results;
     }(arguments));
+
+
+## Compile Errors
+
+
+### variable safety
+
+    $ coffee -bpe 'Math += 1'
+    Math += 1;
+
+    $ coco -bpe 'Math += 1'
+    SyntaxError: assignment to undeclared variable "Math" on line 1
+
+### duplicate keys
+
+    $ coffee -bpe 'a:1, a:2'
+    ({
+      a: 1,
+      a: 2
+    });
+
+    $ coco -bpe 'a:1, a:2'
+    SyntaxError: duplicate property name "a" on line 1
+
+### invalid call
+
+    $ coffee -bpe '[]()'
+    []();
+
+    $ coco -bpe '[]()'
+    SyntaxError: invalid callee on line 1
+
+### invalid regex
+    $ coffee -bpe '/+/'
+    /+/;
+
+    $ coco -bpe '/+/'
+    SyntaxError: Invalid regular expression: /+/: Nothing to repeat on line 1
