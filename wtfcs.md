@@ -27,23 +27,6 @@ cf.
     IndentationError: unindent does not match any outer indentation level
 
 
-## implicit object quirks
-
-    $ coffee -ne 'f a: b, 2 * c'
-    Error: Parse error on line 1: Unexpected 'MATH'
-
-    $ coffee -bsp
-    a: b: c
-    d: e
-
-    ({
-      a: {
-        b: c,
-        d: e
-      }
-    });
-
-
 ## global leak
 
     $ coffee -pe 'a ?= 1'
@@ -67,3 +50,41 @@ cf.
     js> uneval([i+j for each(i in [1,2]) for each(j in [3,4])])
     [4, 5, 5, 6]
 
+
+## implicit object quirks
+
+    $ coffee -ne 'f a: b, 2 * c'
+    Error: Parse error on line 1: Unexpected 'MATH'
+
+    $ coffee -bsp
+    a: b: c
+    d: e
+
+    ({
+      a: {
+        b: c,
+        d: e
+      }
+    });
+
+
+## regex quirks
+
+    $ coffee -bce 'invalid = /+/'
+    var invalid;
+    invalid = /+/;
+
+    $ coffee -e 'spaces = / +/'
+    Error: Parse error on line 1: Unexpected 'MATH'
+
+cf.
+
+    $ node -e '/ +/'
+    / +/
+
+    $ node -e '/+/'
+
+    undefined:1
+
+    ^
+    SyntaxError: Invalid regular expression: /+/: Nothing to repeat
