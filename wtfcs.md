@@ -29,20 +29,13 @@ cf.
 
 ## global leak
 
-    $ coffee -pe 'a ?= 1'
-    (function() {
-      typeof a != "undefined" && a !== null ? a : a = 1;
-    }).call(this);
+    $ coffee -bce 'a ?= 1'
+    typeof a != "undefined" && a !== null ? a : a = 1;
 
 
 ## (un)nested comprehensions
 
-    $ coffee -bse
-    console.log do ->
-      for i in [1..2]
-        for j in [3..4]
-          i + j
-
+    $ coffee -e 'console.log(i+j for j in [3..4] for i in [1..2])'
     [ [ 4, 5 ], [ 5, 6 ] ]
 
 cf.
@@ -55,6 +48,9 @@ cf.
 
     $ coffee -ne 'f a: b, 2 * c'
     Error: Parse error on line 1: Unexpected 'MATH'
+
+    $ coffee -ne 'a: f b: c'
+    Error: Parse error on line 1: Unexpected ':'
 
     $ coffee -bsp
     a: b: c
@@ -70,12 +66,13 @@ cf.
 
 ## regex quirks
 
+    $ coffee -e 'spaces = / +/'
+    Error: Parse error on line 1: Unexpected 'MATH'
+    ...
+
     $ coffee -bce 'invalid = /+/'
     var invalid;
     invalid = /+/;
-
-    $ coffee -e 'spaces = / +/'
-    Error: Parse error on line 1: Unexpected 'MATH'
 
 cf.
 
