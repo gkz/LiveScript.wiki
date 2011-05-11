@@ -83,7 +83,7 @@ Coco uses them more wisely than Coffee, making generated code cleaner and/or fas
       return this;
     }, this);
     
-    $ coco -bpe '=> this'
+    $ coco -bpe '~> this'
     var _this = this;
     (function(){
       return _this;
