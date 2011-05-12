@@ -1,5 +1,5 @@
     $ coffee -v
-    CoffeeScript version 1.1.0
+    CoffeeScript version 1.1.1
 
 ## unmatched unindentations
 
