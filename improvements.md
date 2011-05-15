@@ -1,7 +1,7 @@
 ## Size/Speed
 
-    $ git log -1 --format=oneline
-    09712603c4638933ec86efffc919c270e41256ad coffee-script 1.1.0
+    $ git log -1 --oneline
+    0971260 coffee-script 1.1.0
 
     $ ls -sk extras/*.js
     160 extras/coffee-script.js
@@ -18,8 +18,8 @@
 
     $ cd ../coco
 
-    $ git log -1 --format=oneline
-    4d51b68e94bc71f10851015566000a8c08961742 0.5.0
+    $ git log -1 --oneline
+    4d51b68 0.5.0
 
     $ ls -sk extras/*.js
     128 extras/coco.js*
@@ -114,7 +114,6 @@ Coco uses them more wisely than Coffee, making generated code cleaner and/or fas
 
 ## Compile Errors
 
-
 ### variable safety
 
     $ coffee -bpe 'Math += 1'
@@ -123,7 +122,7 @@ Coco uses them more wisely than Coffee, making generated code cleaner and/or fas
     $ coco -bpe 'Math += 1'
     SyntaxError: assignment to undeclared variable "Math" on line 1
 
-### duplicate keys
+### duplicate name
 
     $ coffee -bpe 'a:1, a:2'
     ({
@@ -133,6 +132,16 @@ Coco uses them more wisely than Coffee, making generated code cleaner and/or fas
 
     $ coco -bpe 'a:1, a:2'
     SyntaxError: duplicate property name "a" on line 1
+
+### line number
+
+    $ coffee -bpe 'x = (return)'
+    SyntaxError: cannot use a pure statement in an expression.
+    ...
+
+    $ coco -bpe 'x = (return)'
+    SyntaxError: inconvertible statement on line 1
+    ...
 
 ### invalid call
 
