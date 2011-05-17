@@ -143,6 +143,36 @@ Coco uses them more wisely than Coffee, making generated code cleaner and/or fas
     SyntaxError: inconvertible statement on line 1
     ...
 
+### space/tab contamination
+
+    $ cat space_tab.coffee
+    if 0
+            console.log 1
+            console.log 2
+
+    $ coffee space_tab.coffee
+    2
+
+    $ coco space_tab.coffee
+    Failed at: space_tab.coffee
+
+    SyntaxError: contaminated indent %09 on line 2
+
+### misdentation
+
+    $ cat misdent.coffee
+    if 0
+        console.log 1
+      console.log 2
+
+    $ coffee misdent.coffee
+    2
+
+    $ coco misdent.coffee
+    Failed at: misdent.coffee
+
+    SyntaxError: unmatched dedent (2 for 4) on line 3
+
 ### invalid call
 
     $ coffee -bpe '[]()'
