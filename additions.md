@@ -120,13 +120,15 @@ Ensures that the property exists as an object or array. `x.!y` desugars to `(x.y
 Creates a named function, without touching the nasty [JScript bug](http://kangax.github.com/nfe/).
 
     $ coco -bsp
+    # 1st form: "function" FunctionLiteral
     function I -> it
     function bound ~> this
-
     add = function(x, y) -> x + y
 
-    function fail(e)  # makes `->` optional
-      throw e
+    # 2nd form: "function" Name? ParameterList? Block
+    function fail then throw it
+    function equal a, b
+      a is b
 
     var add, _this = this;
     function I(it){
@@ -143,6 +145,12 @@ Creates a named function, without touching the nasty [JScript bug](http://kangax
     }());
     function fail(e){
       throw e;
+    }
+    function fail(it){
+      throw it;
+    }
+    function equal(a, b){
+      return a === b;
     }
 
 ### implicit argument `it`
