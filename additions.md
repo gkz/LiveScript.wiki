@@ -387,8 +387,8 @@ An empty version of `for` that loops forever.
     $ coco -bpe 'continue for ever'
     for (;;) {}
 
-### loopy call
-Scope introductions (such as `let`, `do ->`) within `for` body act like `[].map`, capturing loop variables (by implicitly injecting arguments) efficiently (because the wrapping function is plucked out of loop).
+### scoped loop
+Scope introductions (such as `let`, `do ->`) within loop body act like `[].map`, capturing loop variables (by implicitly injecting them into parameters/arguments), and efficiently (because the wrapping function is plucked out of loop).
 
     $ coco -s
     fs = for i from 3 then let
