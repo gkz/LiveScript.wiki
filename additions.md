@@ -170,10 +170,14 @@ A unary operator that calls a function with no arguments, helping you write less
     f();
     (function(){})();
 
-### scope introduction with arguments `let(a = b) then ...`
+### scope introduction
+
+#### with arguments `let a = b then ...`
+Sugar for the idiom `(function(a){...}.call(this, b))`.
 
     $ coco -bsp
-    let(a = b)
+    # syntax: "let" Assignments* Block
+    let a = b
       assert a is b
 
     r = let      # short for `let()`
@@ -191,20 +195,34 @@ A unary operator that calls a function with no arguments, helping you write less
       }.call(this, c, this.d));
     }.call(this));
 
-### scope introduction with context `with`
+#### with context `with x then ...`
+Sugar for the idiom `(function(){...}.call(x))`.
 
     $ coco -bsp
+    # syntax: "with" Expression Block
     xhr = with new XMLHttpRequest
       @open \GET \data
       @send null
       this
 
     var xhr;
-    xhr = function(){
+    xhr = (function(){
       this.open('GET', 'data');
       this.send(null);
       return this;
-    }.call(new XMLHttpRequest);
+    }.call(new XMLHttpRequest));
+
+#### with new context `new then ...`
+Sugar for `new -> ...` (saving precious two key strokes!).
+
+    $ coco -bsp
+    new
+      ...
+      this
+    new function(){
+      throw Error('unimplemented');
+      return this;
+    };
 
 ### thisplat `f(...)`
 A shorthand to delegate the current context to a function.
@@ -370,22 +388,23 @@ An empty version of `for` that loops forever.
     for (;;) {}
 
 ### loopy call
-Direct calls (such as `do ->`) within `for` body act like `[].map`, capturing loop variables efficiently.
+Scope introductions (such as `let`, `do ->`) within `for` body act like `[].map`, capturing loop variables (by implicitly injecting arguments) efficiently (because the wrapping function is plucked out of loop).
 
     $ coco -s
-    fs = for i from 3 then do -> -> console.log i
+    fs = for i from 3 then let
+      -> console.log i
     fs.forEach -> do it
 
     0
     1
     2
 
-    $ coco -bpe 'for k in o then do -> say k'
+    $ coco -bpe '(do -> say k) for k in o'
     var k, _fn = function(k){
       return say(k);
     };
     for (k in o) {
-      _fn(k);
+      (_fn(k));
     }
 
 ### switching `switch` `case` `default`
