@@ -20,7 +20,7 @@ This is essential because (unlike CoffeeScript) our `=` always declares the vari
 ref. <https://github.com/jashkenas/coffee-script/issues/712>
 
 ### conditional assignments `&& +=`
-Any assignment operator can be conditional when prefixed with `&&`, `||` or `?`.
+Any assignment operator can be conditional when prefixed with `&&`, `||`, `?` or `!?`.
 
     $ coco -bpe 'a.b |||= c.d ?= e'
     var _ref;
@@ -31,7 +31,7 @@ Any assignment operator can be conditional when prefixed with `&&`, `||` or `?`.
     x && (x = z[0]), y && (y = z[1]);
 
 ### assignment defaults `(o || {}) ->` `[a ? b] = c`
-You can specify a default value to each formal argument or destructuring target, using one of logical operators (`?` `||` `&&`).
+You can specify a default value to each formal argument or destructuring target, using one of logical operators (`?` `||` `&&` `!?`).
 
     $ coco -bpe '(o || {}) -> [@a ? b] = c'
     (function(o){
@@ -40,7 +40,7 @@ You can specify a default value to each formal argument or destructuring target,
       return this.a = (_ref = c[0]) != null ? _ref : b, c;
     });
 
-- `=` can be used for function parameters instead of `?`.
+- For function parameters, `=` can be used instead of `?`.
 
 ### subdestructuring `x[a, b] = y` `x{a, b} = y`
 
@@ -506,7 +506,7 @@ The syntax is backward from JS to disambiguate from the implicit object literal.
 
 ## Operator
 
-### property importing `import` `import all`
+### property copy `import` `import all`
 Infix operators that copy properties from left to right and return the right operand.
 Optimized to a series of assignments if the right operand of `import` is an object literal.
 
@@ -527,7 +527,7 @@ Optimized to a series of assignments if the right operand of `import` is an obje
 
 - `<<<` and `<<<<` are also available as aliases.
 
-### cloning `o{}`
+### clone `o{}`
 An object literal placed immediately after a value creates a prototypal child of that value and imports the properties specified in the object into it.
 
     $ coco -e 'a = [0]; console.log [o = a{1}, o.0, o.concat 2]'
@@ -546,7 +546,7 @@ A bare array to the right of `instanceof` is expanded into `or` chains.
     $ coco -bpe 'o instanceof [C, K]'
     o instanceof C || o instanceof K;
 
-### plucking `delete`
+### pluck `v = delete o.p`
 If used in an expression, `delete` returns the original value as opposed to the useless
 [JS behavior](http://people.mozilla.org/~jorendorff/es5.html#sec-11.4.1).
 
@@ -555,9 +555,17 @@ If used in an expression, `delete` returns the original value as opposed to the 
     f((_ref = this.x, delete this.x, _ref));
     delete this.y;
 
+### inexistence `!?`
+The counterpart of `?`.
+
+    $ coco -bpe '@a !?= b !? c.d!?'
+    this.a != null && (this.a = typeof b == 'undefined' || b === null
+      ? b
+      : c.d == null);
+
 ### pow `**`
 
-    $ coco -bpe 'x **= y ** z'
+    $ coco -bpe '@x **= y ** z'
     this.x = Math.pow(this.x, Math.pow(y, z));
 
 The precedence and associativity are set to the same as `*`/`/`, not to complicate the hierarchy further.
