@@ -163,7 +163,7 @@ Available only when the function omits argument declarations.
       return it;
     };
 
-### parenless call `do`
+### paren-free call `do`
 A unary operator that calls a function with no arguments, helping you write less parentheses.
 
     $ coco -bpe 'do f; do ->'
@@ -236,7 +236,7 @@ Syntax sugar for flattening nested callbacks.
 - `<-` for plain, `<~` for bound.
 - `...` can be used to specify the callback position when there are other arguments after it.
 
-### parenless method chains `o.f x; .g y, z`
+### paren-free method chains `o.f x; .g y, z`
 
     $ coco -bsp
     obj.foo(); .bar x
