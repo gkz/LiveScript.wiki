@@ -1,0 +1,115 @@
+<table><tr><th>CoffeeScript</th><th>Coco</th></tr><tr><td><pre>
+square = (x) -> x * x
+</pre></td><td><pre>
+square = -> it * it
+</pre></td></tr><tr><td><pre>
+$('.account').attr(class: 'active')
+             .show(200)
+</pre></td><td><pre>
+$(\.account)attr class: \active
+           .show 200ms
+</pre></td></tr><tr><td><pre>
+countdown = (num for num in [10..1])
+</pre></td><td><pre>
+countdown = (num for num from 10 to 1 by -1)
+</pre></td></tr><tr><td><pre>
+mixin = (target, objects...) ->
+  for obj in objects
+    target[key] = val for own key, val of obj      
+  target
+</pre></td><td><pre>
+mixin = (target, ...objects) ->
+  target import obj for obj of objects  
+  target
+
+</pre></td></tr><tr><td><pre>
+for filename, index in list
+  do (filename, index) =>
+    fs.readFile filename, (err, contents) =>
+      @compile filename, index, contents.toString()
+</pre></td><td><pre>
+for filename index, of list
+  let
+    err, contents &lt;~ fs.readFile filename
+    @compile filename, index, contents.toString()
+</pre></td></tr><tr><td><pre>
+alert(
+  try
+    nonexistent / undefined
+  catch error
+    "And the error is ... " + error
+)
+</pre></td><td><pre>
+alert do
+  try
+    nonexistent / void
+  catch
+    "And the error is ... " + e
+
+</pre></td></tr><tr><td><pre>
+volume = 10 if band isnt SpinalTap
+</pre></td><td><pre>
+volume = 10 if band is not SpinalTap
+</pre></td></tr><tr><td><pre>
+exports.Animal = class Animal
+  constructor: (@name) ->
+</pre></td><td><pre>
+class exports.Animal
+  (@name) ->
+</pre></td></tr><tr><td><pre>
+switch day
+  when "Tue" then go relax
+  when "Fri", "Sat"
+    if day is bingoDay
+      go bingo
+      go dancing
+  when "Sun" then go church
+  else go work
+</pre></td><td><pre>
+switch day
+case \Tue then go relax
+case \Fri \Sat
+  if day is bingoDay
+    go bingo
+    go dancing
+case \Sun then go church
+default go work
+</pre></td></tr><tr><td><pre>
+###
+Released under the MIT License
+###
+</pre></td><td><pre>
+/*
+Released under the MIT License
+*/
+</pre></td></tr><tr><td><pre>
+/// he (re){1,2} gex ///
+</pre></td><td><pre>
+// he (re){1,2} gex //
+</pre></td></tr><tr><td><pre>
+I2 = [
+  1, 0
+  0, 1
+]
+dicts = [
+  foo: 0
+  bar: 1
+,
+  baz: 2
+]
+</pre></td><td><pre>
+I2 =
+  1 0
+  0 1
+
+dicts =
+  * foo: 0
+    bar: 1
+  * baz: 2
+
+
+</pre></td></tr><tr><td><pre>
+
+</pre></td><td><pre>
+
+</pre></td></tr></table>
