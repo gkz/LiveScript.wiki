@@ -1,4 +1,6 @@
-<table><tr><th>CoffeeScript</th><th>Coco</th></tr><tr><td><pre>
+<table><tr>
+<th><big><center>CoffeeScript</center></big></th>
+<th><big><center>Coco        </center></big></th></tr><tr><td><pre>
 square = (x) -> x * x
 </pre></td><td><pre>
 square = -> it * it
