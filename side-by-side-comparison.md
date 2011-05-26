@@ -95,9 +95,9 @@ default go work
  * Released under the MIT License
  */
 </pre></td></tr><tr><td><pre>
-/// he (re){1,2} gex ///
+RegExp /// he (re){1,2} gex ///.source, flag
 </pre></td><td><pre>
-// he (re){1,2} gex //
+// he (re){1,2} gex #{flag} //?
 </pre></td></tr><tr><td><pre>
 I2 = [
   [1, 0]
