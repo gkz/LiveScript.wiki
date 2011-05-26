@@ -90,8 +90,8 @@ Released under the MIT License
 // he (re){1,2} gex //
 </pre></td></tr><tr><td><pre>
 I2 = [
-  1, 0
-  0, 1
+  [1, 0]
+  [0, 1]
 ]
 dicts = [
   foo: 0
@@ -101,8 +101,8 @@ dicts = [
 ]
 </pre></td><td><pre>
 I2 =
-  1 0
-  0 1
+  * 1 0
+  * 0 1
 
 dicts =
   * foo: 0
