@@ -35,6 +35,16 @@ for filename index, of list
     err, contents &lt;~ fs.readFile filename
     @compile filename, index, contents.toString()
 </pre></td></tr><tr><td><pre>
+loop
+  node = node.parentNode
+  break unless node instanceof Element or
+               node instanceof Elephant
+</pre></td><td><pre>
+do
+  node.=parentNode
+while node instanceof [Element, Elephant]
+
+</pre></td></tr><tr><td><pre>
 alert(
   try
     nonexistent / undefined
@@ -78,12 +88,12 @@ case \Sun then go church
 default go work
 </pre></td></tr><tr><td><pre>
 ###
-Released under the MIT License
-###
+ * Released under the MIT License
+ ###
 </pre></td><td><pre>
 /*
-Released under the MIT License
-*/
+ * Released under the MIT License
+ */
 </pre></td></tr><tr><td><pre>
 /// he (re){1,2} gex ///
 </pre></td><td><pre>
@@ -109,16 +119,6 @@ dicts =
     bar: 1
   * baz: 2
 
-
-</pre></td></tr><tr><td><pre>
-loop
-  node = node.parentNode
-  break unless node instanceof Element or
-               node instanceof Elephant
-</pre></td><td><pre>
-do
-  node.=parentNode
-while node instanceof [Element, Elephant]
 
 </pre></td></tr><tr><td><pre>
 
