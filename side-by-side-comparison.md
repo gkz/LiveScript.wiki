@@ -111,6 +111,14 @@ dicts =
 
 
 </pre></td></tr><tr><td><pre>
+loop
+  node = node.parentNode
+  break unless node instanceof Element
+</pre></td><td><pre>
+do
+  node.=parentNode
+while node instanceof Element
+</pre></td></tr><tr><td><pre>
 
 </pre></td><td><pre>
 
