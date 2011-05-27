@@ -115,6 +115,12 @@ dicts =
 
 
 </pre></td></tr><tr><td><pre>
+child = new class extends prototype: parent
+child.x = 6
+child.y = 9
+</pre></td><td><pre>
+child = parent{x: 6, y: 9}
+</pre></td></tr><tr><td><pre>
 
 </pre></td><td><pre>
 
