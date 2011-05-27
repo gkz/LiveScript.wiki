@@ -5,11 +5,13 @@ square = (x) -> x * x
 </pre></td><td><pre>
 square = -> it * it
 </pre></td></tr><tr><td><pre>
-$('.account').attr(class: 'active')
-             .show(200)
+$('.account')
+  .attr(class: 'active')
+  .show 200
 </pre></td><td><pre>
-$(\.account)attr class: \active
-           .show 200ms
+$ \.account
+  .attr class: \active
+  .show 200ms
 </pre></td></tr><tr><td><pre>
 countdown = (num for num in [10..1])
 </pre></td><td><pre>
