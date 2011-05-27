@@ -1,9 +1,9 @@
 ## behavior
-- `=` to a variable ensures it declared on the _current_ scope. Use `:=` to modify ones on upper scopes.
+- `=` to a variable declares it on the _current_ scope. Use `:=` to modify ones on upper scopes.
 - `===`/`!==`/`==`/`!=` each compiles as is.
 - `super` represents the direct reference to the parent function rather than being a call. Use `super ...` (just `super` in Coffee) for full delegation.
 - Nested comprehensions return flattened results.
-- Within non-triple-quoted strings (`''`/`""`), newlines and indentations that follow them are ignored.
+- Within non-triple-quoted strings (`''`/`""`), indentations after newlines are ignored altogether.
 
 ## keyword
 - The roles of `in` and `of` have been swapped to keep the JS semantics.
@@ -20,10 +20,11 @@
 ## grammar
 - `()` is always a call; allowing `f ()`, disallowing `() ->`.
 - `...` is prefix as per [harmony:spread](http://wiki.ecmascript.org/doku.php?id=harmony:spread).
-- `and`/`or` close implicit calls. `f a or f b` means `f(a) || f(b)`.
+- `and`/`or` and leading `.`/`?.` close implicit calls. `f a or f b` means `f(a) || f(b)`.
 - The range syntax (_x..y_) is removed.
 - Block comment is `/* */` rather than _### ###_.
 - Heregex is `// //` rather than _/// ///_.
+- `@foo` is interchangeable with `this.foo`. (Coffee doesn't allow `(this.foo) ->` for example.)
 
 ## other
 - CLIs are named __coco__ and __coke__ (to coexist with _coffee_ and _cake_).
