@@ -61,11 +61,11 @@ alert do
     "And the error is ... " + e
 
 </pre></td></tr><tr><td><pre>
-exports.Animal = class Animal
-  constructor: (@name) ->
+exports.Cat = class Cat extends Animal
+  constructor: (@name) -> super
 </pre></td><td><pre>
-class exports.Animal
-  (@name) ->
+class exports.Cat
+  (@name) -> super ...
 </pre></td></tr><tr><td><pre>
 switch day
   when "Fri", "Sat"
