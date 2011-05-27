@@ -187,3 +187,93 @@ r = (function(_args){
 
     $ coco -bpe '/+/'
     SyntaxError: Invalid regular expression: /+/: Nothing to repeat on line 1
+
+
+## Syntax Consistency
+
+### `@foo` ⇔ `this.foo`
+<table>
+<tr><td><pre>
+$ coffee -bpe '{@foo}'
+({
+  foo: this.foo
+});
+
+$ coffee -bpe '{this.foo}'
+Error: Parse error on line 1: Unexpected 'THIS'
+...
+
+</pre></td><td><pre>
+$ coco -bpe '{@foo}'
+({
+  foo: this.foo
+});
+
+$ coco -bpe '{this.foo}'
+({
+  foo: this.foo
+});
+</pre></td></tr>
+</table>
+
+### implicit call/object interaction
+<table>
+<tr><td><pre>
+$ coffee -bpe 'f k: v, a + b'
+Error: Parse error on line 1: Unexpected '+'
+...
+
+
+$ coffee -bpe 'k: f a, ->'
+Error: Parse error on line 1: Unexpected ','
+...
+
+</pre></td><td><pre>
+$ coco -bpe 'f k: v, a + b'
+f({
+  k: v
+}, a + b);
+
+$ coco -bpe 'k: f a, ->'
+({
+  k: f(a, function(){})
+});
+</pre></td></tr>
+<tr><td><pre>
+$ coffee -bps
+f
+  k: v
+  a
+
+f({
+  k: v
+}, a);
+
+$ coffee -bps
+f
+  a
+  k: v
+
+Error: Parse error on line 2: Unexpected 'INDENT'
+...
+
+</pre></td><td><pre>
+$ coco -bps
+f do
+  k: v
+  a
+
+f({
+  k: v
+}, a);
+
+$ coco -bps
+f do
+  a
+  k: v
+
+f(a, {
+  k: v
+});
+</pre></td></tr>
+</table>
