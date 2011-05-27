@@ -59,10 +59,6 @@ alert do
     "And the error is ... " + e
 
 </pre></td></tr><tr><td><pre>
-volume = 10 if band isnt SpinalTap
-</pre></td><td><pre>
-volume = 10 if band is not SpinalTap
-</pre></td></tr><tr><td><pre>
 exports.Animal = class Animal
   constructor: (@name) ->
 </pre></td><td><pre>
@@ -70,18 +66,16 @@ class exports.Animal
   (@name) ->
 </pre></td></tr><tr><td><pre>
 switch day
-  when "Tue" then go relax
   when "Fri", "Sat"
-    if day is bingoDay
+    if day isnt rainy
       go bingo
       go dancing
   when "Sun" then go church
   else go work
 </pre></td><td><pre>
 switch day
-case \Tue then go relax
 case \Fri \Sat
-  if day is bingoDay
+  if day is not rainy
     go bingo
     go dancing
 case \Sun then go church
