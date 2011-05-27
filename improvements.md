@@ -43,7 +43,7 @@ var i;
   (function() {
     var _i, _len, _results;
     _results = [];
-    for (_i = 0, _len = a.length; _i < _len; _i++) {
+    for (_i = 0, _len = a.length; _i &lt; _len; _i++) {
       i = a[_i];
       _results.push(i);
     }
@@ -56,7 +56,7 @@ var i;
 [
   (function(){
     var _i, _ref, _len, _results = [];
-    for (_i = 0, _len = (_ref = a).length; _i < _len; ++_i) {
+    for (_i = 0, _len = (_ref = a).length; _i &lt; _len; ++_i) {
       i = _ref[_i];
       _results.push(i);
     }
@@ -65,14 +65,14 @@ var i;
 ];
 </pre></td></tr>
 <tr><td><pre>
-$ coffee -bpe 'a < b() < c; d > e() > f'
+$ coffee -bpe 'a &lt; b() &lt; c; d > e() > f'
 var _ref, _ref2;
-(a < (_ref = b()) && _ref < c);
+(a &lt; (_ref = b()) && _ref &lt; c);
 (d > (_ref2 = e()) && _ref2 > f);
 </pre></td><td><pre>
-$ coco -bpe 'a < b() < c; d > e() > f'
+$ coco -bpe 'a &lt; b() &lt; c; d > e() > f'
 var _ref;
-a < (_ref = b()) && _ref < c;
+a &lt; (_ref = b()) && _ref &lt; c;
 d > (_ref = e()) && _ref > f;
 </pre></td></tr>
 <tr><td><pre>
