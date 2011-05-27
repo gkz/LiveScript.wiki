@@ -33,7 +33,6 @@ mixin = (target, objects...) ->
 mixin = (target, ...objects) ->
   target import obj for obj of objects  
   target
-
 </pre></td></tr><tr><td><pre>
 for filename, index in list
   do (filename, index) =>
@@ -53,7 +52,6 @@ loop
 do
   node.=parentNode
 while node instanceof [Element, Elephant]
-
 </pre></td></tr><tr><td><pre>
 alert(
   try
