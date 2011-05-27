@@ -64,7 +64,7 @@ alert do
 exports.Cat = class Cat extends Animal
   constructor: (@name) -> super
 </pre></td><td><pre>
-class exports.Cat
+class exports.Cat extends Animal
   (@name) -> super ...
 </pre></td></tr><tr><td><pre>
 switch day
@@ -122,6 +122,13 @@ child.x = 6
 child.y = 9
 </pre></td><td><pre>
 child = parent{x: 6, y: 9}
+</pre></td></tr><tr><td><pre>
+options = {}
+options[k] = v for own k, v in defaults
+options[key] = value
+run options
+</pre></td><td><pre>
+run {...defaults, (key): value}
 </pre></td></tr><tr><td><pre>
 
 </pre></td><td><pre>
