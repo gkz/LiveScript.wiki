@@ -24,7 +24,7 @@
 - The range syntax (_x..y_) is removed.
 - Block comment is `/* */` rather than _### ###_.
 - Heregex is `// //` rather than _/// ///_.
-- `@foo` is interchangeable with `this.foo`. (Coffee doesn't allow `(this.foo) ->` for example.)
+- No implicit call against blocks starting with an impilcit object. (Use `do` instead).
 
 ## other
 - CLIs are named __coco__ and __coke__ (to coexist with _coffee_ and _cake_).
