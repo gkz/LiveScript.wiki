@@ -13,9 +13,17 @@ $ \.account
   .attr class: \active
   .show 200ms
 </pre></td></tr><tr><td><pre>
-countdown = (num for num in [10..1])
+pythagorases = []
+for a in [9..1]
+  for b in [a...99]
+    h = Math.sqrt a*a + b*b
+    pythagorases.push [a, b, h] unless h % 1
 </pre></td><td><pre>
-countdown = (num for num from 10 to 1 by -1)
+pythagorases =
+  for a from 9 to 1 by -1
+    for b from a til 99
+      h = Math.sqrt a*a + b*b
+      [a, b, h] unless h % 1
 </pre></td></tr><tr><td><pre>
 mixin = (target, objects...) ->
   for obj in objects
