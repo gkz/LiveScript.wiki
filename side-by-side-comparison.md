@@ -34,12 +34,12 @@ mixin = (target, ...objects) ->
   target import obj for obj of objects  
   target
 </pre></td></tr><tr><td><pre>
-for filename, index in list
+for filename, index in ['head', 'body', 'tail']
   do (filename, index) =>
     fs.readFile filename, (err, contents) =>
       @compile filename, index, contents.toString()
 </pre></td><td><pre>
-for filename index, of list
+for filename, index of <[ head body tail ]>
   let
     err, contents &lt;~ fs.readFile filename
     @compile filename, index, contents.toString()
