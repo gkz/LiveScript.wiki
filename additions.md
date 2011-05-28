@@ -213,15 +213,17 @@ Sugar for the idiom `(function(){...}.call(x))`.
     }.call(new XMLHttpRequest));
 
 #### with new context `new then ...`
-Sugar for `new -> ...` (saving precious two key strokes!).
+Sugar for `new ->`, saving precious two key strokes.
 
-    $ coco -bsp
-    new
-      ...
-      this
-    new function(){
-      throw Error('unimplemented');
-      return this;
+    $ coco -bps
+    point = new
+      @x = 9
+      @y = 6
+
+    var point;
+    point = new function(){
+      this.x = 9;
+      this.y = 6;
     };
 
 ### thisplat `f(...)`
