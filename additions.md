@@ -119,7 +119,7 @@ Ensures that the property exists as an object or array. `x.!y` desugars to `(x.y
 ### function declaration `function f ->`
 Creates a named function, without touching the nasty [JScript bug](http://kangax.github.com/nfe/).
 
-    $ coco -bsp
+    $ coco -bps
     # 1st form: "function" FunctionLiteral
     function I -> it
     function bound ~> this
@@ -175,7 +175,7 @@ A unary operator that calls a function with no arguments, helping you write less
 #### with arguments `let a = b then ...`
 Sugar for the idiom `(function(a){...}.call(this, b))`.
 
-    $ coco -bsp
+    $ coco -bps
     # syntax: "let" Assignments* Block
     let a = b
       assert a is b
@@ -198,7 +198,7 @@ Sugar for the idiom `(function(a){...}.call(this, b))`.
 #### with context `with x then ...`
 Sugar for the idiom `(function(){...}.call(x))`.
 
-    $ coco -bsp
+    $ coco -bps
     # syntax: "with" Expression Block
     xhr = with new XMLHttpRequest
       @open \GET \data
@@ -235,7 +235,7 @@ A shorthand to delegate the current context to a function.
 ### backcall `<- f`
 Syntax sugar for flattening nested callbacks.
 
-    $ coco -bsp
+    $ coco -bps
     <~ f
     e <- it this
     return if e
@@ -258,7 +258,7 @@ Syntax sugar for flattening nested callbacks.
 
 ### paren-free method chains `o.f x; .g y, z`
 
-    $ coco -bsp
+    $ coco -bps
     obj.foo(); .bar x
        .baz y, z
 
@@ -270,7 +270,7 @@ Syntax sugar for flattening nested callbacks.
 ### do-block `do`
 `do` with an indented block represents a pair of parenthesis, either as grouping or calling.
 
-    $ coco -bsp
+    $ coco -bps
     r = do
       f do
         a
@@ -283,7 +283,7 @@ Syntax sugar for flattening nested callbacks.
 ### simple class
 Our `class` defines the constructor as a bare function and properties (prototype members) as bare objects, both on top level under the class block.
 
-    $ coco -bsp
+    $ coco -bps
     class exports.C extends P
       /* constructor */
       -> super ...
@@ -412,7 +412,7 @@ Scope introductions (such as `let`, `do ->`) within loop body act like `[].map`,
 ### switching `switch` `case` `default`
 `switch` (as in JS) with multiple conditions and auto `break` insertions.
 
-    $ coco -bsp
+    $ coco -bps
     switch x
     case 1     then 2
     case [3 4] then 5
@@ -477,7 +477,7 @@ Basically the same as CoffeeScript's _switch-when-else_, except ours:
 ### anaphoric if/while/switch-case `that`
 Each `that` in those blocks implicitly refers to the condition value.
 
-    $ coco -bsp
+    $ coco -bps
     that if a
     
     that while b
@@ -604,7 +604,7 @@ The precedence and associativity are set to the same as `*`/`/`, not to complica
 
 When the left operand of `*` is a string/array literal, it is repeated [right operand] times.
 
-    $ coco -bsp
+    $ coco -bps
     [1] * 2
     'x' * 3
     'z' * y
@@ -623,7 +623,7 @@ The helper function (generated when the right operand is large or non-constant) 
 
 Repeating with `*` only makes sense when concatenating with `+` is possible, so here it is:
 
-    $ coco -bsp
+    $ coco -bps
     [x] + y + z  # sugar for [x, ...y, ...z]
     @a += []     # coerce to array
 
@@ -710,7 +710,7 @@ ref. <https://github.com/jashkenas/coffee-script/issues/885>
 
 ### accessor properties `x:~ ->`
 
-    $ coco -bsp
+    $ coco -bps
     key:~ (arg) -> # setter if the function has one argument
     key:~       -> # getter if none
 
@@ -722,7 +722,7 @@ ref. <https://github.com/jashkenas/coffee-script/issues/885>
 ### implicit array `a = then b; c` <a name="implicit_array">_</a>
 `:`/`=`/`:=`/`<<<`/`<<<<`/`return`/`throw` can take a block on the right, which becomes an array when it contains multiple items.
 
-    $ coco -bsp
+    $ coco -bps
     list =
       1
       2
@@ -736,7 +736,7 @@ ref. <https://github.com/jashkenas/coffee-script/issues/885>
 ### listing `* x, y`
 Leading asterisk denotes an expression or array of expressions (thanks to [implicit array](#implicit_array)).
 
-    $ coco -bsp
+    $ coco -bps
     points =
       * x:0 y:1
       * x:2 y:3
@@ -780,7 +780,7 @@ Underscores within numbers, and alphabets after decimals are ignored.
 
 ### dynaflag in heregex `//#{x}//?`
 
-    $ coco -bsp
+    $ coco -bps
     //
       heregex
       #{ y } # normal interpolation
