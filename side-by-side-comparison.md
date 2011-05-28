@@ -109,8 +109,9 @@ dicts = [
   foo: 0
   bar: 1
 ,
-  baz: 2
+  'baz qux': 2
 ]
+assert dicts[1]['baz qux'] is 2
 </pre></td><td><pre>
 I2 =
   * 1 0
@@ -119,9 +120,10 @@ I2 =
 dicts =
   * foo: 0
     bar: 1
-  * baz: 2
+  * 'baz qux': 2
 
 
+assert dicts.1.'baz qux' is 2
 </pre></td></tr><tr><td><pre>
 child = new class extends prototype: parent
 child.x = 6
