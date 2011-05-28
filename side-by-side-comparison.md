@@ -39,7 +39,7 @@ for filename, index in ['head', 'body', 'tail']
     fs.readFile filename, (err, contents) =>
       @compile filename, index, contents.toString()
 </pre></td><td><pre>
-for filename, index of <[ head body tail ]>
+for filename, index of &lt;[ head body tail ]>
   let
     err, contents &lt;~ fs.readFile filename
     @compile filename, index, contents.toString()
