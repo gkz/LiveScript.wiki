@@ -1,4 +1,8 @@
+## From CoffeeScript
 - [[additions]]
 - [[improvements]]
+  - [[wtfcs]]
 - [[incompatibilities]]
-- [[wtfcs]]
+
+## Of Coco
+- [[Coco in the Real World]]
