@@ -268,7 +268,7 @@ Syntax sugar for flattening nested callbacks.
 ## Construction
 
 ### do-block `do`
-`do` with an indented block represents a pair of parenthesis, either as grouping or calling.
+`do` with an indented block represents a pair of parenthesis (unless [followed by `while`/`until`](#postcondition_loop)), either as grouping or calling.
 
     $ coco -bps
     r = do
@@ -408,6 +408,20 @@ Scope introductions (such as `let`, `do ->`) within loop body act like `[].map`,
     for (k in o) {
       (_fn(k));
     }
+
+### postcondition loop <a id="postcondition_loop">_</a>
+The traditional `do`-`while` (or `until`) loop.
+
+    $ coco -bsp
+    # syntax: "do" Block "while"|"until" Condition
+    do
+      do then
+      while x
+    until y
+
+    do {
+      do {} while (x);
+    } while (!y);
 
 ### switching `switch` `case` `default`
 `switch` (as in JS) with multiple conditions and auto `break` insertions.
