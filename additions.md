@@ -409,7 +409,7 @@ Scope introductions (such as `let`, `do ->`) within loop body act like `[].map`,
       (_fn(k));
     }
 
-### postcondition loop <a id="postcondition_loop">_</a>
+### postcondition loop <a name="postcondition_loop" href="#postcondition_loop">_</a>
 The traditional `do`-`while` (or `until`) loop.
 
     $ coco -bsp
@@ -792,7 +792,7 @@ Underscores within numbers, and alphabets after decimals are ignored.
     $ coco -e '[0xDead_Beef 7_heads]'
     [ 3735928559, 7 ]
 
-### dynaflag in heregex `//#{x}//?`
+### heregex dynamic flag `//#{x}//?`
 
     $ coco -bps
     //
@@ -802,6 +802,13 @@ Underscores within numbers, and alphabets after decimals are ignored.
     //?
 
     RegExp('heregex' + y, z);
+
+### regex source flag `/\\/$`
+Same as `.source`, but on compile time. Useful for building large regex piece by piece.
+
+    $ coco -bpe '/\\/$; //\b#{word}\b//$'
+    '\\\\';
+    '\\b' + word + '\\b';
 
 ### literal debugger `(debugger)`
 `debugger` works as literal rather than statement, allowing you to break anywhere. The return value is `undefined`.
