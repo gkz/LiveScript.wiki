@@ -138,6 +138,10 @@ run options
 </pre></td><td><pre>
 run {...defaults, (key): value}
 </pre></td></tr><tr><td><pre>
+Array(-~num).join str
+</pre></td><td><pre>
+"#{str}" * num
+</pre></td></tr><tr><td><pre>
 
 </pre></td><td><pre>
 
