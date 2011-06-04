@@ -2,8 +2,14 @@
 <th><big><center>CoffeeScript</center></big></th>
 <th><big><center>Coco        </center></big></th></tr><tr><td><pre>
 square = (x) -> x * x
+`function cube(x){
+  return x * square(x)
+}`
 </pre></td><td><pre>
 square = -> it * it
+function cube x
+  x * square x
+
 </pre></td></tr><tr><td><pre>
 $('.account')
   .addClass('active')
