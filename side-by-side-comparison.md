@@ -6,12 +6,12 @@ square = (x) -> x * x
 square = -> it * it
 </pre></td></tr><tr><td><pre>
 $('.account')
-  .attr(class: 'active')
-  .show 200
+  .addClass('active')
+  .show 'slow'
 </pre></td><td><pre>
 $ \.account
   .attr class: \active
-  .show 200ms
+  .show \slow
 </pre></td></tr><tr><td><pre>
 pythagorases = []
 for a in [9..1]
@@ -68,10 +68,18 @@ alert do
 
 </pre></td></tr><tr><td><pre>
 exports.Cat = class Cat extends Animal
-  constructor: (@name) -> super
+  constructor: (@name) ->
+    super
+    @meowed = 0
+  meow: => ++@meowed
+  play: -> setInterval @meow, 5000
 </pre></td><td><pre>
 class exports.Cat extends Animal
-  (@name) -> super ...
+  (@name) ->
+    super ...
+    @meowed = 0
+    @meow   = ~> ++@meowed
+  play: -> setTimeout @meow, 5000ms
 </pre></td></tr><tr><td><pre>
 switch day
   when "Fri", "Sat"
