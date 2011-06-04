@@ -16,7 +16,7 @@ $('.account')
   .show 'slow'
 </pre></td><td><pre>
 $ \.account
-  .attr class: \active
+  .addClass \active
   .show \slow
 </pre></td></tr><tr><td><pre>
 pythagorases = []
