@@ -1,0 +1,1 @@
+- Coco stands for <u>Co</u>ffeeScript <u>co</u>mpact.
