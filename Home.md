@@ -5,4 +5,5 @@
 - [[incompatibilities]]
 
 ## Of Coco
-- [[Coco in the Real World]]
+- [real world](https://github.com/satyr/coco/wiki/Coco-in-the-Real-World)
+- [[trivia]]
