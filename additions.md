@@ -172,7 +172,7 @@ A unary operator that calls a function with no arguments, helping you write less
 
 ### scope introduction
 
-#### with arguments `let a = b then ...`
+__with arguments__ `let a = b then ...`
 Sugar for the idiom `(function(a){...}.call(this, b))`.
 
     $ coco -bps
@@ -195,7 +195,7 @@ Sugar for the idiom `(function(a){...}.call(this, b))`.
       }.call(this, c, this.d));
     }.call(this));
 
-#### with context `with x then ...`
+__with context__ `with x then ...`
 Sugar for the idiom `(function(){...}.call(x))`.
 
     $ coco -bps
@@ -212,7 +212,7 @@ Sugar for the idiom `(function(){...}.call(x))`.
       return this;
     }.call(new XMLHttpRequest));
 
-#### with new context `new then ...`
+__with new context__ `new then ...`
 Sugar for `new ->`, saving precious two key strokes.
 
     $ coco -bps
@@ -225,6 +225,8 @@ Sugar for `new ->`, saving precious two key strokes.
       this.x = 9;
       this.y = 6;
     };
+
+As in `class` constructor, no implicit return is generated.
 
 ### thisplat `f(...)`
 A shorthand to delegate the current context to a function.
@@ -725,12 +727,16 @@ ref. <https://github.com/jashkenas/coffee-script/issues/885>
 ### accessor properties `x:~ ->`
 
     $ coco -bps
-    key:~ (arg) -> # setter if the function has one argument
-    key:~       -> # getter if none
+    key:~ (@value) ->        # setter if the function has one argument
+    key:~          -> @value # getter if none
 
     ({
-      set key(arg){},
-      get key(){}
+      set key(value){
+        this.value = value;
+      },
+      get key(){
+        return this.value;
+      }
     });
 
 ### implicit array `a = then b; c` <a name="implicit_array">_</a>
