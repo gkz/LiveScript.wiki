@@ -836,18 +836,17 @@ Same as `.source`, but on compile time. Useful for building large regex piece by
     $ coco -bpe '@..static ..'
     this.constructor['static'](constructor);
 
-### placeholder `...`
-Desugars to `...[]` in an argument list, which can be used to ignore intermediate items in destructuring, force [implicit array](#implicit_array), [delegate context](#thisplat), or specify argument position for [backcall](#backcall).
+### empty splat `[...]`
+`...` in arrays desugars to `...[]`, which can be used to force [implicit array](#implicit_array) or ignore intermediate items in destructuring.
 
     $ coco -bps
-    [first, ..., last] = array
-
     empty =
       ...
+    [first, ..., last] = array
   
-    var first, last, empty;
-    first = array[0], last = array[array.length - 1];
+    var empty, first, last;
     empty = [];
+    first = array[0], last = array[array.length - 1];
 
 ## Miscellaneous
 
