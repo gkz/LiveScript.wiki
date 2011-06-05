@@ -228,7 +228,7 @@ Sugar for `new ->`, saving precious two key strokes.
 
 As in `class` constructor, no implicit return is generated.
 
-### thisplat `f(...)`
+### thisplat `f(...)` <a name="thisplat" href="#thisplat">_</a>
 A shorthand to delegate the current context to a function.
 
     $ coco -bpe 'f ...'
@@ -239,17 +239,19 @@ Syntax sugar for flattening nested callbacks.
 
     $ coco -bps
     <~ f
-    e <- it this
+    e <- g this
     return if e
-    (x, y) <- g ..., z
+    ( x
+      y
+    ) <- h ..., z
 
     var _this = this;
-    f(function(it){
-      return it(_this, function(e){
+    f(function(){
+      return g(_this, function(e){
         if (e) {
           return;
         }
-        return g(function(x, y){}, z);
+        return h(function(x, y){}, z);
       });
     });
 
@@ -261,10 +263,10 @@ Syntax sugar for flattening nested callbacks.
 ### paren-free method chains `o.f x; .g y, z`
 
     $ coco -bps
-    obj.foo(); .bar x
-       .baz y, z
+    obj.foo x, y; .bar z
+       .baz()
 
-    obj.foo().bar(x).baz(y, z);
+    obj.foo(x, y).bar(z).baz();
 
 
 ## Construction
@@ -835,20 +837,17 @@ Same as `.source`, but on compile time. Useful for building large regex piece by
     this.constructor['static'](constructor);
 
 ### placeholder `...`
-Desugars to `...[]` in an argument list, which can be used to ignore intermediate items in destructuring, force [implicit array](#implicit_array), or specify argument position for [backcall](#backcall).
+Desugars to `...[]` in an argument list, which can be used to ignore intermediate items in destructuring, force [implicit array](#implicit_array), [delegate context](#thisplat), or specify argument position for [backcall](#backcall).
 
     $ coco -bps
     [first, ..., last] = array
 
     empty =
       ...
-
-    <- setTimeout ..., ms
-    
+  
     var first, last, empty;
     first = array[0], last = array[array.length - 1];
     empty = [];
-    setTimeout(function(){}, ms);
 
 ## Miscellaneous
 
