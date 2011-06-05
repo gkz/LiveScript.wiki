@@ -234,7 +234,7 @@ A shorthand to delegate the current context to a function.
     $ coco -bpe 'f ...'
     f.apply(this, arguments);
 
-### backcall `<- f`
+### backcall `<- f` <a name="backcall" href="#backcall">_</a>
 Syntax sugar for flattening nested callbacks.
 
     $ coco -bps
@@ -739,7 +739,7 @@ ref. <https://github.com/jashkenas/coffee-script/issues/885>
       }
     });
 
-### implicit array `a = then b; c` <a name="implicit_array">_</a>
+### implicit array `a = then b; c` <a name="implicit_array" href="#implicit_array">_</a>
 `:`/`=`/`:=`/`<<<`/`<<<<`/`return`/`throw` can take a block on the right, which becomes an array when it contains multiple items.
 
     $ coco -bps
@@ -834,6 +834,21 @@ Same as `.source`, but on compile time. Useful for building large regex piece by
     $ coco -bpe '@..static ..'
     this.constructor['static'](constructor);
 
+### placeholder `...`
+Desugars to `...[]` in an argument list, which can be used to ignore intermediate items in destructuring, force [implicit array](#implicit_array), or specify argument position for [backcall](#backcall).
+
+    $ coco -bps
+    [first, ..., last] = array
+
+    empty =
+      ...
+
+    <- setTimeout ..., ms
+    
+    var first, last, empty;
+    first = array[0], last = array[array.length - 1];
+    empty = [];
+    setTimeout(function(){}, ms);
 
 ## Miscellaneous
 
