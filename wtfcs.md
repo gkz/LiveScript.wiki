@@ -44,7 +44,10 @@ cf.
     [4, 5, 5, 6]
 
 
-## implicit object quirks
+## object literal quirks
+
+    $ coffee -ne '{"#{k}": v}'
+    Error: Parse error on line 1: Unexpected '('
 
     $ coffee -ne 'f a: b, 2 * c'
     Error: Parse error on line 1: Unexpected 'MATH'
@@ -64,7 +67,7 @@ cf.
     });
 
 
-## regex quirks
+## regex literal quirks
 
     $ coffee -e 'spaces = / +/'
     Error: Parse error on line 1: Unexpected 'MATH'
