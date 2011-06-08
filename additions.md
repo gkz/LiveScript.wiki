@@ -442,7 +442,7 @@ __with update clause__ `while i < l, ++i`
         continue;
       }
       jump();
-      }
+    }
 
 __forever__ `for ever`
 
@@ -522,8 +522,8 @@ Each `that` in those blocks implicitly refers to the condition value.
     $ coco -bps
     that if a
     
-    that while b
-    
+    that while b?
+
     switch c case d then that
 
     switch case e then that
@@ -533,7 +533,7 @@ Each `that` in those blocks implicitly refers to the condition value.
     if (that = a) {
       that;
     }
-    while (that = b) {
+    while ((that = b) != null) {
       that;
     }
     switch (that = c) {
