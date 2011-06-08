@@ -173,6 +173,7 @@ A unary operator that calls a function with no arguments, helping you write less
 ### scope introduction
 
 __with arguments__ `let a = b then ...`
+
 Sugar for the idiom `(function(a){...}.call(this, b))`.
 
     $ coco -bps
@@ -196,6 +197,7 @@ Sugar for the idiom `(function(a){...}.call(this, b))`.
     }.call(this));
 
 __with context__ `with x then ...`
+
 Sugar for the idiom `(function(){...}.call(x))`.
 
     $ coco -bps
@@ -213,6 +215,7 @@ Sugar for the idiom `(function(){...}.call(x))`.
     }.call(new XMLHttpRequest));
 
 __with new context__ `new then ...`
+
 Sugar for `new ->`, saving precious two key strokes.
 
     $ coco -bps
@@ -360,7 +363,9 @@ The constructor:
 - receives `displayName` property, which is useful for debugging and such.
 - can be _bound_ using `~>` to be `new`-free, just like native `Array` which works with or without `new`.
 
-### loop in range `for` `from` `to` `til` `by`
+### loop
+__in range__ `for` `from` `to` `til` `by`
+
 A generic way to loop within certain numeric ranges.
 
     $ coco -bpe 'for i from x to y then'
@@ -387,13 +392,8 @@ A generic way to loop within certain numeric ranges.
 - `by` optionally specifies the step value.
 - `from x` is a shorthand for `from 0 til x`.
 
-### loop away `for ever`
-An empty version of `for` that loops forever.
+__scoped__
 
-    $ coco -bpe 'continue for ever'
-    for (;;) {}
-
-### scoping loop
 Scope introductions (such as `let`, `do ->`) within loop body act like `[].map`, capturing loop variables (by implicitly injecting them into parameters/arguments), and efficiently (because the wrapping function is plucked out of loop).
 
     $ coco -s
@@ -413,7 +413,8 @@ Scope introductions (such as `let`, `do ->`) within loop body act like `[].map`,
       (_fn(k));
     }
 
-### postcondition loop <a name="postcondition_loop" href="#postcondition_loop">_</a>
+__postconditional__ <a name="postcondition_loop" href="#postcondition_loop">_</a>
+
 The traditional `do`-`while` (or `until`) loop.
 
     $ coco -bsp
@@ -426,6 +427,29 @@ The traditional `do`-`while` (or `until`) loop.
     do {
       do {} while (x);
     } while (!y);
+
+__with update clause__ `while i < l, ++i`
+
+`while`/`until` accepts an update clause after test clause, enabling full emulation of JS `for` wrt `continue`.
+
+    $ coco -bps
+    until ok(), step()
+      continue if hop()
+      jump()
+
+    for (; !ok(); step()) {
+      if (hop()) {
+        continue;
+      }
+      jump();
+      }
+
+__forever__ `for ever`
+
+Sugar for `while true`.
+
+    $ coco -bpe 'continue for ever'
+    for (;;) {}
 
 ### switching `switch` `case` `default`
 `switch` (as in JS) with multiple conditions and auto `break` insertions.
