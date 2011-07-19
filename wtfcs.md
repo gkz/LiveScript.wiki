@@ -27,6 +27,12 @@ cf.
     IndentationError: unindent does not match any outer indentation level
 
 
+## fuzzy matching of parentheses
+
+    $ coffee -bpe '([{)]}'
+    [{}];
+
+
 ## global leak
 
     $ coffee -bce 'a ?= 1'
