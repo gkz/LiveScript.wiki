@@ -38,6 +38,11 @@ cf.
     $ coffee -bce 'a ?= 1'
     typeof a != "undefined" && a !== null ? a : a = 1;
 
+    $ coffee -e 'do -> a ?= 1; console.log global.a'
+    1
+
+    $ coffee -e '"use strict"; a ?= 1'
+    ReferenceError: a is not defined
 
 ## (un)nested comprehensions
 
