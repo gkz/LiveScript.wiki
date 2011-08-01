@@ -1,1 +1,3 @@
-- Coco stands for <u>Co</u>ffeeScript <u>co</u>mpact.
+- Coco stands for:
+  - <u>Co</u>ffeeScript <u>co</u>mpact
+  - Coco<del>a</del> (like Pe<del>a</del>rl)
