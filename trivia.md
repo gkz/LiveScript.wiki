@@ -7,3 +7,4 @@
   - Perl offers more things for our purpose. (It's a root of modern scripting languages, after all.)
       - [Most of Ruby features that went into CoffeeScript were actually from Perl](http://d.hatena.ne.jp/murky-satyr/20110727/coffeaturoots).
       - JavaScript inherits from Perl already. See `Array` methods, `"use strict"` for example.
+  - CoffeeScript's adoption of Ruby-esque variable scope was a [mistake](https://github.com/jashkenas/coffee-script/issues/712).
