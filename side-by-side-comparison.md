@@ -155,8 +155,4 @@ run {...defaults, (key): value}
 Array(-~num).join str
 </pre></td><td><pre>
 "#{str}" * num
-</pre></td></tr><tr><td><pre>
-
-</pre></td><td><pre>
-
 </pre></td></tr></table>
