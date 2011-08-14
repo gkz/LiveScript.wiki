@@ -85,7 +85,7 @@ class exports.Cat extends Animal
     super ...
     @meowed = 0
     @meow   = ~> ++@meowed
-  play: -> setTimeout @meow, 5000ms
+  play: -> setInterval @meow, 5000ms
 </pre></td></tr><tr><td><pre>
 switch day
   when "Fri", "Sat"
