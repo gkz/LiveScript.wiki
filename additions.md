@@ -3,16 +3,16 @@
 ### nondeclaring assignment `:=`
 Assigns to an existing variable without declaring a new one.
 
-    $ coco -bpe 'a = 1; -> a := 1; b = 2'
+    $ coco -bpe 'a = 1; do -> a := 2; b = 3'
     var a;
     a = 1;
     (function(){
-      var b
-      a = 1;
-      return b = 1;
-    });
+      var b;
+      a = 2;
+      b = 3;
+    }());
 
-    $ coco -bpe 'a := 1'
+    $ coco -bpe 'a := 0'
     SyntaxError: assignment to undeclared variable: a
 
 This is essential because (unlike CoffeeScript) our `=` always declares the variable in current scope.
@@ -52,6 +52,25 @@ Performs destructuring into an object's properties.
     x[a] = y[0], x[b] = y[1];
     x.a = y.a, x.b = y.b;
 
+### soak assign `a? = b`
+Performs assignment only when the assigned value exists.
+
+    $ coco -bps
+      [, left, rite]? = /(\w+)\s*=\s*(\w+)/exec input
+      ({when, where}?) -> go where, when
+
+    var left, rite, _ref;
+    if ((_ref = /(\w+)\s*=\s*(\w+)/.exec(input)) != null) {
+      left = _ref[1], rite = _ref[2];
+    }
+    (function(_arg){
+      var when, where;
+      if (_arg != null) {
+        when = _arg.when, where = _arg.where;
+      }
+      return go(where, when);
+    });
+
 
 ## Property Access
 
@@ -85,6 +104,15 @@ Postfix brackets can take multiple arguments, in which case they collect retriev
 
     $ coco -bpe 'x[a, b]'
     [x[a], x[b]];
+
+### object slice `x{a, b: c}`
+Postfix curly braces extract the selected properties into a new object.
+
+    $ coco -bpe 'x{a: b, c}'
+    ({
+      a: x.b,
+      c: x.c
+    });
 
 ### index star `[*]`
 An asterisk within an indexer represents the length of the indexee.
@@ -166,12 +194,22 @@ Available only when the function omits argument declarations.
       return it;
     };
 
-### paren-free call `do`
+### paren-free call `do f`
 A unary operator that calls a function with no arguments, helping you write less parentheses.
 
     $ coco -bpe 'do f; do ->'
     f();
     (function(){})();
+
+### bang call `f!`
+Sugar for `()`.
+
+    $ coco -bpe 'f!; g?!'
+    f();
+    if (typeof g == 'function') {
+      g();
+    }
+
 
 ### scope introduction
 
@@ -276,7 +314,7 @@ Syntax sugar for flattening nested callbacks.
 
 ## Construction
 
-### do-block `do`
+### do-block `do then`
 `do` with an indented block represents a pair of parenthesis (unless [followed by `while`/`until`](#postcondition_loop)), either as grouping or calling.
 
     $ coco -bps
@@ -406,9 +444,9 @@ __scoped__
 Scope introductions (such as `let`, `do ->`) within loop body act like `[].map`, capturing loop variables (by implicitly injecting them into parameters/arguments), and efficiently (because the wrapping function is plucked out of loop).
 
     $ coco -s
-    fs = for i from 3 then let
-      -> console.log i
-    fs.forEach -> do it
+      fs = for i from 3 then let
+        -> console.log i
+      fs.forEach -> do it
 
     0
     1
@@ -451,6 +489,18 @@ __with update clause__ `while i < l, ++i`
         continue;
       }
       jump();
+    }
+
+__with `else` clause__ `while f() then g() else h()`
+Preconditional loops can have an `else` clause, which runs when the loop body didn't run.
+
+    $ coco -bpe 'while f() then g() else h()'
+    var _run;
+    while (f()) {
+      _run = true;
+      g();
+    } if (!_run) {
+      h();
     }
 
 __forever__ `for ever`
@@ -642,6 +692,14 @@ The counterpart of `?`.
     this.x = Math.pow(this.x, Math.pow(y, z));
 
 The precedence and associativity are set to the same as `*`/`/`, not to complicate the hierarchy further.
+
+### min/max `<?` `>?`
+Binary operators that return the lesser/greater value of the two.
+
+    $ coco -bpe 'r = a <? b; @c >?= d'
+    var r;
+    r = a < b ? a : b;
+    this.c >= d || (this.c = d);
 
 ### Overloaded
 **string/array repetition** `'x' * y`
@@ -882,6 +940,12 @@ Same as `.source`, but on compile time. Useful for building large regexes piece 
     var empty, first, last;
     empty = [];
     first = array[0], last = array[array.length - 1];
+
+### variable interpolation `"#x"`
+Variables can be interpolated brace-free.
+
+    $ coco -bpe '"(#id)"'
+    "(" + id + ")";
 
 ## Miscellaneous
 
