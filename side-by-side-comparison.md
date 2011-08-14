@@ -11,11 +11,11 @@ function cube x
   x * square x
 
 </pre></td></tr><tr><td><pre>
-$('.account')
+$('.account').slice(1, -1)
   .addClass('active')
   .show 'slow'
 </pre></td><td><pre>
-$ \.account
+$ \.account .slice 1, -1
   .addClass \active
   .show \slow
 </pre></td></tr><tr><td><pre>
@@ -31,14 +31,14 @@ pythagorases =
       h = Math.sqrt a*a + b*b
       [a, b, h] unless h % 1
 </pre></td></tr><tr><td><pre>
-mixin = (target, objects...) ->
+mixin = (objects...) ->
   for obj in objects
-    target[key] = val for own key, val of obj      
-  target
+    @[key] = val for own key, val of obj      
+  this
 </pre></td><td><pre>
-mixin = (target, ...objects) ->
-  target import obj for obj of objects  
-  target
+mixin = (...objects) ->
+  import obj for obj of objects  
+  this
 </pre></td></tr><tr><td><pre>
 for filename, index in ['head', 'body', 'tail']
   do (filename, index) =>
@@ -78,6 +78,7 @@ exports.Cat = class Cat extends Animal
     super
     @meowed = 0
   meow: => ++@meowed
+  bark: -> throw Error 'unimplemented'
   play: -> setInterval @meow, 5000
 </pre></td><td><pre>
 class exports.Cat extends Animal
@@ -85,6 +86,7 @@ class exports.Cat extends Animal
     super ...
     @meowed = 0
     @meow   = ~> ++@meowed
+  bark: -> ...
   play: -> setInterval @meow, 5000ms
 </pre></td></tr><tr><td><pre>
 switch day
@@ -113,7 +115,7 @@ default go work
 </pre></td></tr><tr><td><pre>
 RegExp /// he (re){1,2} gex ///.source, flag
 </pre></td><td><pre>
-// he (re){1,2} gex #{flag} //?
+// he (re){1,2} gex #flag //?
 </pre></td></tr><tr><td><pre>
 I2 = [
   [1, 0]
@@ -143,7 +145,7 @@ child = new class extends prototype: parent
 child.x = 6
 child.y = 9
 </pre></td><td><pre>
-child = parent{x: 6, y: 9}
+child = ^parent <<< x: 6, y: 9
 </pre></td></tr><tr><td><pre>
 options = {}
 options[k] = v for own k, v in defaults
@@ -154,5 +156,5 @@ run {...defaults, (key): value}
 </pre></td></tr><tr><td><pre>
 Array(-~num).join str
 </pre></td><td><pre>
-"#{str}" * num
+"#str" * num
 </pre></td></tr></table>
