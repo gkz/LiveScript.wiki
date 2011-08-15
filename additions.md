@@ -705,6 +705,11 @@ Binary operators that return the lesser/greater value of the two.
     r = a < b ? a : b;
     this.c >= d || (this.c = d);
 
+    $ coco -e '4 >? 3 + 2'
+    5
+
+- Precedence is same as `<<`.
+
 ### Overloaded
 **string/array repetition** `'x' * y`
 
