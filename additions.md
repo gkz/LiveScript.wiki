@@ -105,7 +105,7 @@ Postfix brackets can take multiple arguments, in which case they collect retriev
     $ coco -bpe 'x[a, b]'
     [x[a], x[b]];
 
-### object slice `x{a, b: c}`
+### object slice `x{a, b: c}` <a name="object_slice" href="#object_slice">_</a>
 Postfix curly braces extract the selected properties into a new object.
 
     $ coco -bpe 'x{a: b, c}'
@@ -128,11 +128,6 @@ An asterisk within an indexer represents the length of the indexee.
     var mid;
     mid = a[a.length >> 1];
 
-### bracketless access `x.0` `y.'+'`
-
-    $ coco -bpe 'x.0."1".(2)'
-    x[0]["1"][2];
-
 ### semi[autovivification](http://en.wikipedia.org/wiki/Autovivification) `.@` `.@@`
 Ensures that the property exists as an object or array. `x.@y` desugars to `(x.y ||= {})`.
 
@@ -143,6 +138,15 @@ Ensures that the property exists as an object or array. `x.@y` desugars to `(x.y
     var _ref;
     ((_ref = root.obj || (root.obj = {})).arr || (_ref.arr = [])).push(it);
     (_ref = A.D || (A.D = {})).I || (_ref.I = []);
+
+### dot X 
+In addition to identifiers, our dot operators accept many more things as their right operand.
+Numbers, strings, parentheses, brackets and [braces](#object_slice).
+
+    $ coco -bpe 'x.0."1".(2).[3]'
+    x[0]["1"][2][3];
+
+Therefore we don't technically have the bracket notation for property access in {Java,Coffee}Script sense. [`o[x]` is just short for `o.[x]`](#ADI).
 
 
 ## Function
