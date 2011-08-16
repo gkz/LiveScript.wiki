@@ -975,6 +975,9 @@ Dots before {number,string,identifier}s can be omitted unless spaced.
     $ coco -e '...'
     Error: unimplemented
 
+
+## CLI
+
 ### interactive compilation
 
     $ coco -icb
@@ -986,3 +989,43 @@ Dots before {number,string,identifier}s can be omitted unless spaced.
       this.textCentent = 'rose';
     }.call(document.body));
     coco -cb>
+
+### JSON output
+`--json` modifies the behavior of `--ast` and `--compile`.
+
+    $ coco -aje 'b q'
+    {
+      "type": "Block",
+      "lines": [
+        {
+          "type": "Chain",
+          "head": {
+            "type": "Var",
+            "value": "b",
+            "line": 1
+          },
+          "tails": [
+            {
+              "type": "Call",
+              "args": [
+                {
+                  "type": "Var",
+                  "value": "q",
+                  "line": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+
+    $ coco -cje '{6 9}'
+    {
+      "6": 6,
+      "9": 9
+    }
+
+- `-aj`: Serializes the AST in JSON.
+- `-cj`: Evaluates input, then prints the result in JSON.
+
