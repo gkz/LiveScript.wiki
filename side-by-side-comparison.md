@@ -2,11 +2,13 @@
 <th><big><center>CoffeeScript</center></big></th>
 <th><big><center>Coco        </center></big></th></tr><tr><td><pre>
 square = (x) -> x * x
+equals = -> `arguments[0] == arguments[1]`
 `function cube(x){
   return x * square(x)
 }`
 </pre></td><td><pre>
 square = -> it * it
+equals = -> @@0 == @@1
 function cube x
   x * square x
 
@@ -117,28 +119,21 @@ RegExp /// he (re){1,2} gex ///.source, flag
 </pre></td><td><pre>
 // he (re){1,2} gex #flag //?
 </pre></td></tr><tr><td><pre>
-I2 = [
-  [1, 0]
-  [0, 1]
-]
 dicts = [
-  foo: 0
-  bar: 1
+  I2: [
+    [1, 0]
+    [0, 1]
+  ]
 ,
   'baz qux': 2
 ]
 assert dicts[1]['baz qux'] is 2
 </pre></td><td><pre>
-I2 =
-  * 1 0
-  * 0 1
-
 dicts =
-  * foo: 0
-    bar: 1
+  * I2:
+    * 1 0
+    * 0 1
   * 'baz qux': 2
-
-
 assert dicts.1.'baz qux' is 2
 </pre></td></tr><tr><td><pre>
 child = new class extends prototype: parent
@@ -148,13 +143,17 @@ child.y = 9
 child = ^parent &lt;&lt;&lt; x: 6, y: 9
 </pre></td></tr><tr><td><pre>
 options = {}
-options[k] = v for own k, v in defaults
+options[k] = v for own k, v of defaults
 options[key] = value
 run options
 </pre></td><td><pre>
 run {...defaults, (key): value}
 </pre></td></tr><tr><td><pre>
-Array(-~num).join str
+Array(-~num).join(str).replace /\D+/g, ''
 </pre></td><td><pre>
-"#str" * num
+"#str" * num - /\D+/g
+</pre></td></tr><tr><td><pre>
+bigger = if a > b then a else b
+</pre></td><td><pre>
+bigger = a >? b
 </pre></td></tr></table>
