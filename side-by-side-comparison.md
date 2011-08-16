@@ -156,4 +156,8 @@ Array(-~num).join(str).replace /\D+/g, ''
 bigger = if a > b then a else b
 </pre></td><td><pre>
 bigger = a >? b
+</pre></td></tr><tr><td><pre>
+pages = ((root.com ||= {}).github ||= {}).satyr ||= []
+</pre></td><td><pre>
+pages = root@com@github@@satyr
 </pre></td></tr></table>
