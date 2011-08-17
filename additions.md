@@ -959,7 +959,7 @@ Variables can be interpolated brace-free.
 ## Miscellaneous
 
 ### automatic comma insertion `[0 1]`
-Commas between and after non-callable literals can be omitted when spaced.
+Commas after non-callable literals can be omitted when spaced.
 
     $ coco -bpe '[null true 1 "2" [3] ->]'
     [null, true, 1, "2", [3], function(){}];
@@ -970,9 +970,18 @@ Dots before {number,string,identifier}s can be omitted unless spaced.
     $ coco -bpe '@1"!"l'
     this[1]["!"].l;
 
-### [yada yada yada](http://search.cpan.org/~tmtm/Yada-Yada-Yada-1.00/Yada.pm)
+Similarly:
 
-    $ coco -e '...'
+- `?` becomes `?.` if surrounded without space.
+  - `a?b ` => `a?.b`
+  - `c?=b` => `c?.=d`
+- `~`, `@` and `@@` become `.~`/`.@`/`.@@` when they follow previous token without space.
+
+
+### [yada yada yada](http://search.cpan.org/~tmtm/Yada-Yada-Yada-1.00/Yada.pm) `...`
+Short for `throw Error('unimplemented')` on top level.
+
+    $ coco -e ...
     Error: unimplemented
 
 
@@ -993,29 +1002,14 @@ Dots before {number,string,identifier}s can be omitted unless spaced.
 ### JSON output
 `--json` modifies the behavior of `--ast` and `--compile`.
 
-    $ coco -aje 'b q'
+    $ coco -aje 3
     {
       "type": "Block",
       "lines": [
         {
-          "type": "Chain",
-          "head": {
-            "type": "Var",
-            "value": "b",
-            "line": 1
-          },
-          "tails": [
-            {
-              "type": "Call",
-              "args": [
-                {
-                  "type": "Var",
-                  "value": "q",
-                  "line": 1
-                }
-              ]
-            }
-          ]
+          "type": "Literal",
+          "value": "3",
+          "line": 1
         }
       ]
     }
