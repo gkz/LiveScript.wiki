@@ -273,6 +273,15 @@ Sugar for `new ->`, saving precious two key strokes.
       this.y = 6;
     };
 
+    $ coco -se
+      # pseudo object comprehension
+      flip = (obj) -> new
+        @[v] = k for own k, v in obj
+
+      flip \flop
+
+    { f: '0', l: '1', o: '2', p: '3' }    
+
 As in `class` constructor, no implicit return is generated.
 
 ### thisplat `f(...)` <a name="thisplat" href="#thisplat">_</a>
