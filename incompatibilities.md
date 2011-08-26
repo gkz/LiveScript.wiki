@@ -1,7 +1,7 @@
 ## behavior
 - `=` to a variable declares it on the _current_ scope. Use `:=` to modify ones on upper scopes.
 - `===`/`!==`/`==`/`!=` each compiles as is.
-- `super` represents the direct reference to the parent function rather than being a call. Use `super ...` (just `super` in Coffee) for full delegation.
+- `super` represents the direct reference to the parent function rather than being a call itself. Use `super ...` (just `super` in Coffee) for full delegation.
 - Nested comprehensions return flattened results.
 - Within non-triple-quoted strings (`''`/`""`), indentations after newlines are ignored altogether.
 
@@ -20,7 +20,7 @@
 ## grammar
 - `()` is always a call; allowing `f ()`, disallowing `() ->`.
 - `...` is prefix as per [harmony:spread](http://wiki.ecmascript.org/doku.php?id=harmony:spread).
-- `and`/`or` and leading `.`/`?.` close implicit calls. `f a or f b` means `f(a) || f(b)`.
+- `and`/`or` and spaced `.`/`?.` close implicit calls. `f a .g b or h c` means `f(a).g(b) || h(c)`.
 - The range syntax (_x..y_) is removed.
 - Block comment is `/* */` rather than _### ###_.
 - Heregex is `// //` rather than _/// ///_.
