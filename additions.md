@@ -215,7 +215,7 @@ Sugar for `()`.
     }
 
 ### scope introduction
-Sugars for IIFE patterns.
+Sugars for [IIFE](http://benalman.com/news/2010/11/immediately-invoked-function-expression/) patterns.
 
 __with arguments__ `let a = b then ...`
 
