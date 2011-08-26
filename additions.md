@@ -3,14 +3,14 @@
 ### nondeclaring assignment `:=`
 Assigns to an existing variable without declaring a new one.
 
-    $ coco -bpe 'a = 1; do -> a := 2; b = 3'
+    $ coco -bpe 'a = 1; -> a := 2; b = 3'
     var a;
     a = 1;
     (function(){
       var b;
       a = 2;
       b = 3;
-    }());
+    });
 
     $ coco -bpe 'a := 0'
     SyntaxError: assignment to undeclared variable: a
@@ -52,8 +52,17 @@ Performs destructuring into an object's properties.
     x[a] = y[0], x[b] = y[1];
     x.a = y.a, x.b = y.b;
 
+### named destructuring `({p, q}: o) ->`
+You can provide a name to each destructuring, which will be used for the caching variable instead of a temporary `_ref`.
+
+    $ coco -bpe '({p, q}: o) ->'
+    (function(o){
+      var p, q;
+      p = o.p, q = o.q;
+    });
+
 ### soak assign `a? = b`
-Performs assignment only when the assigned value exists.
+Performs assignment only when the right-hand-side value exists.
 
     $ coco -bps
       [, left, rite]? = /(\w+)\s*=\s*(\w+)/exec input
@@ -73,6 +82,15 @@ Performs assignment only when the assigned value exists.
 
 
 ## Property Access
+
+### dot X 
+In addition to identifiers, our dot operators accept many more things as their right operand.
+Numbers, strings, parentheses, brackets and [braces](#object_slice).
+
+    $ coco -bpe 'x.0."1".(2).[3]'
+    x[0]["1"][2][3];
+
+Therefore we don't technically have the bracket notation for property access in {Java,Coffee}Script sense. [`o[x]` is just short for `o.[x]`](#ADI).
 
 ### accessignment `.=` `.+=`
 Compound assignments for dot operators.
@@ -139,38 +157,23 @@ Ensures that the property exists as an object or array. `x.@y` desugars to `(x.y
     ((_ref = root.obj || (root.obj = {})).arr || (_ref.arr = [])).push(it);
     (_ref = A.D || (A.D = {})).I || (_ref.I = []);
 
-### dot X 
-In addition to identifiers, our dot operators accept many more things as their right operand.
-Numbers, strings, parentheses, brackets and [braces](#object_slice).
-
-    $ coco -bpe 'x.0."1".(2).[3]'
-    x[0]["1"][2][3];
-
-Therefore we don't technically have the bracket notation for property access in {Java,Coffee}Script sense. [`o[x]` is just short for `o.[x]`](#ADI).
-
 
 ## Function
 
-### function declaration `function f ->`
-Creates a named function, without touching the nasty [JScript bug](http://kangax.github.com/nfe/).
+### function declaration `function f(a, b) then`
+Declares or creates a named function, without touching the nasty [JScript bug](http://kangax.github.com/nfe/).
 
     $ coco -bps
-      # 1st form: "function" FunctionLiteral
-      function I -> it
-      function bound ~> this
-      add = function(x, y) -> x + y
-
-      # 2nd form: "function" Name? ParameterList? Block
-      function fail then throw it
+      # syntax: "function" Name? ParameterList? Block
       function equal a, b
         a is b
+      add = function (x, y)
+        x + y
+      ~function bound then this
 
     var add, _this = this;
-    function I(it){
-      return it;
-    }
-    function bound(){
-      return _this;
+    function equal(a, b){
+      return a === b;
     }
     add = (function(){
       function add(x, y){
@@ -178,15 +181,12 @@ Creates a named function, without touching the nasty [JScript bug](http://kangax
       }
       return add;
     }());
-    function fail(e){
-      throw e;
+    function bound(){
+      return _this;
     }
-    function fail(it){
-      throw it;
-    }
-    function equal(a, b){
-      return a === b;
-    }
+
+- Parentheses around parameter list can be omitted in the same way that `f(a)` can be `f a`.
+- Prefix `~` to bind parent `this`.
 
 ### implicit argument `it`
 Represents the first argument of the current function, like in [Groovy](http://groovy.codehaus.org)'s closure.
@@ -198,14 +198,14 @@ Available only when the function omits argument declarations.
       return it;
     };
 
-### paren-free call `do f`
+### do-call `do f`
 A unary operator that calls a function with no arguments, helping you write less parentheses.
 
     $ coco -bpe 'do f; do ->'
     f();
     (function(){})();
 
-### bang call `f!`
+### bang-call `f!`
 Sugar for `()`.
 
     $ coco -bpe 'f!; g?!'
@@ -214,12 +214,12 @@ Sugar for `()`.
       g();
     }
 
-
 ### scope introduction
+Sugars for IIFE patterns.
 
 __with arguments__ `let a = b then ...`
 
-Sugar for the idiom `(function(a){...}.call(this, b))`.
+Short for the idiom `(function(a){...}.call(this, b))`.
 
     $ coco -bps
       # syntax: "let(" Assignments* ")" Block
@@ -242,7 +242,7 @@ Sugar for the idiom `(function(a){...}.call(this, b))`.
 
 __with context__ `with x then ...`
 
-Sugar for the idiom `(function(){...}.call(x))`.
+Short for the idiom `(function(){...}.call(x))`.
 
     $ coco -bps
       # syntax: "with" Expression Block
@@ -260,7 +260,7 @@ Sugar for the idiom `(function(){...}.call(x))`.
 
 __with new context__ `new then ...`
 
-Sugar for `new ->`, saving precious two key strokes.
+Short for `new ->`, saving precious two key strokes.
 
     $ coco -bps
       point = new
@@ -317,12 +317,30 @@ Syntax sugar for flattening nested callbacks.
 - `...` can be used to specify the callback position when there are other arguments after it.
 
 ### paren-free method chains `o.f x, y .g z`
+Implicit calls don't cross spaced dots, allowing you to chain methods without parentheses.
 
     $ coco -bps
       obj.foo x, y .bar z
          .baz()
 
     obj.foo(x, y).bar(z).baz();
+
+### [don't make functions within a loop](http://www.jslint.com)
+Function literals within loops are automatically defined outside.
+
+    $ coco -bps
+      sums = for a of as
+        a.reduce (x, y) -> x + y
+
+    var a, sums, _res, _i, _ref, _len, _fn = function(x, y){
+      return x + y;
+    };
+    _res = [];
+    for (_i = 0, _len = (_ref = as).length; _i < _len; ++_i) {
+      a = _ref[_i];
+      _res.push(a.reduce(_fn));
+    }
+    sums = _res;
 
 
 ## Construction
@@ -421,7 +439,7 @@ desugars to
 The constructor:
 
 - receives `displayName` property, which is useful for debugging and such.
-- can be _bound_ using `~>` to be `new`-free, just like native `Array` which works with or without `new`.
+- can be _bound_ using `~>` to be `new`-free, like native `Array` which works with or without `new`.
 
 ### loop
 __in range__ `for` `from` `to` `til` `by`
@@ -454,7 +472,7 @@ A generic way to loop within certain numeric ranges.
 
 __scoped__
 
-Scope introductions (such as `let`, `do ->`) within loop body act like `[].map`, capturing loop variables (by implicitly injecting them into parameters/arguments), and efficiently (because the wrapping function is plucked out of loop).
+Scope introductions (such as `let`, `with`) within loop body act like `[].map`, capturing loop variables by implicitly injecting them into arguments and parameters.
 
     $ coco -s
       fs = for i from 3 then let
@@ -911,6 +929,17 @@ Underscores within numbers, and alphabets after decimals are ignored.
     $ coco -e '[0xDead_Beef 7_heads]'
     [ 3735928559, 7 ]
 
+### character/number ranges `\A to \C` `1 til 10 by 2`
+Expands to comma separated characters or numbers.
+
+    $ coco -bpe
+      # syntax: CharOrNum ("to"|"til") CharOrNum ("by" Num)?
+      [\A to \C]
+      f 1 til 10 by 2
+
+    ["A", "B", "C"];
+    f(1, 3, 5, 7, 9);
+
 ### heregex dynamic flag `//#x//?`
 
     $ coco -bps
@@ -948,7 +977,7 @@ Same as `.source`, but on compile time. Useful for building large regexes piece 
     this.constructor.classMethod(constructor);
 
 ### empty splat `[...]`
-`...` in an arra desugars to `...[]`, which can be used to force [implicit array](#implicit_array) or ignore intermediate items in destructuring.
+`...` in an array desugars to `...[]`, which can be used to force [implicit array](#implicit_array) or ignore intermediate items in destructuring.
 
     $ coco -bps
       empty =
@@ -964,6 +993,7 @@ Variables can be interpolated brace-free.
 
     $ coco -bpe '"(#id)"'
     "(" + id + ")";
+
 
 ## Miscellaneous
 
