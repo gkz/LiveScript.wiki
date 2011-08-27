@@ -2,16 +2,12 @@
 <th><big><center>CoffeeScript</center></big></th>
 <th><big><center>Coco        </center></big></th></tr><tr><td><pre>
 square = (x) -> x * x
-equals = -> `arguments[0] == arguments[1]`
-`function cube(x){
-  return x * square(x)
-}`
+class equals
+  constructor: -> return `arguments[0] == arguments[1]`
 </pre></td><td><pre>
 square = -> it * it
-equals = -> @@0 == @@1
-function cube x
-  x * square x
-
+function equals
+  @@0 == @@1
 </pre></td></tr><tr><td><pre>
 $('.account').slice(1, -1)
   .addClass('active')
@@ -30,7 +26,7 @@ for a in [9..1]
 pythagorases =
   for a from 9 to 1 by -1
     for b from a til 99
-      h = Math.sqrt a*a + b*b
+      h = (a*a + b*b) ** 0.5
       [a, b, h] unless h % 1
 </pre></td></tr><tr><td><pre>
 mixin = (objects...) ->
@@ -44,13 +40,14 @@ mixin = (...objects) ->
 </pre></td></tr><tr><td><pre>
 for filename, index in ['head', 'body', 'tail']
   do (filename, index) =>
+    timestamp = new Date
     fs.readFile filename, (err, contents) =>
-      @compile filename, index, contents.toString()
+      @compile filename, index, contents, timestamp
 </pre></td><td><pre>
 for filename, index of &lt;[ head body tail ]>
-  let
+  let timestamp = new Date
     err, contents &lt;~ fs.readFile filename
-    @compile filename, index, contents.toString()
+    @compile filename, index, contents, timestamp
 </pre></td></tr><tr><td><pre>
 loop
   node = node.parentNode
@@ -65,14 +62,14 @@ alert(
   try
     nonexistent / undefined
   catch error
-    "And the error is ... " + error
+    "And the error is ... #{error}"
 )
 </pre></td><td><pre>
 alert do
   try
     nonexistent / void
   catch
-    "And the error is ... " + e
+    "And the error is ... #e"
 
 </pre></td></tr><tr><td><pre>
 exports.Cat = class Cat extends Animal
@@ -160,4 +157,18 @@ bigger = a >? b
 pages = ((root.com ||= {}).github ||= {}).satyr ||= []
 </pre></td><td><pre>
 pages = root@com@github@@satyr
+</pre></td></tr><tr><td><pre>
+rotate = (point) ->
+  if 0 of point
+  then [point[2] point[0] point[1]]
+  else x: point.z, y: point.x, z: point.y
+</pre></td><td><pre>
+rotate = (point) ->
+  if 0 in point
+  then point[2 0 1]
+  else point{x: z, y: x, z: y}
+</pre></td></tr><tr><td><pre>
+(String.fromCharCode i for i in [65..90])
+</pre></td><td><pre>
+[\A to \Z]
 </pre></td></tr></table>
