@@ -1,11 +1,11 @@
 <table><tr>
 <th><big><center>CoffeeScript</center></big></th>
 <th><big><center>Coco        </center></big></th></tr><tr><td><pre>
-square = (x) -> x * x
+last = (a) -> a[a.length-1]
 class equals
   constructor: -> return `arguments[0] == arguments[1]`
 </pre></td><td><pre>
-square = -> it * it
+last = -> it[*-1]
 function equals
   @@0 == @@1
 </pre></td></tr><tr><td><pre>
