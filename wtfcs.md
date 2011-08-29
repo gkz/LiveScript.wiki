@@ -1,5 +1,5 @@
     $ coffee -v
-    CoffeeScript version 1.1.1
+    CoffeeScript version 1.1.2
 
 ## unmatched unindentations
 
@@ -76,6 +76,13 @@ cf.
         d: e
       }
     });
+
+    $ coffee -e '@k: v'
+
+    .:3
+        this.k: v
+            ^
+    SyntaxError: Unexpected token .
 
 
 ## regex literal quirks
