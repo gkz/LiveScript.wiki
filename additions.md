@@ -326,7 +326,7 @@ Implicit calls don't cross spaced dots, allowing you to chain methods without pa
     obj.foo(x, y).bar(z).baz();
 
 ### [don't make functions within a loop](http://www.jslint.com)
-Function literals within loops are automatically defined outside.
+Function literals within loops are defined outside.
 
     $ coco -bps
       sums = for a of as
@@ -546,18 +546,16 @@ Sugar for `while true`.
 
     $ coco -bps
       switch x
-      case 1     then 2
-      case [3 4] then 5
-      case 6     then 7; fallthrough
+      case 1   then 2
+      case 3 4 then 5
+      case 6   then 7; fallthrough
       default 8
 
-    switch
-    case a
-      break
-    case c
-      d
-    default
-      e
+      switch
+      case a
+        break
+      case c, d
+        e
 
 
     switch (x) {
@@ -577,10 +575,7 @@ Sugar for `while true`.
     switch (false) {
     case !a:
       break;
-    case !c:
-      d;
-      break;
-    default:
+    case !(c || d):
       e;
     }
 
