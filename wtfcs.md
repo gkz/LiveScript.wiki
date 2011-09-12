@@ -54,6 +54,7 @@ cf.
     js> uneval([i+j for each(i in [1,2]) for each(j in [3,4])])
     [4, 5, 5, 6]
 
+http://brehaut.net/blog/2011/coffeescript_comprehensions
 
 ## object literal quirks
 
