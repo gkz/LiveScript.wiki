@@ -107,15 +107,15 @@ Compound assignments for dot operators.
 ### binding access `.~`
 Retrieves an object's method as _bound_ to the object.
 
-    $ coco -bpe 'o.p.~m'
-    var _ref, __bind = function(me, fn){ return function(){ return fn.apply(me, arguments) } };
+    $ coco -bpe o.p.~m
+    var _ref;
     __bind(_ref = o.p, _ref.m);
+    function __bind(me, fn){ return function(){ return fn.apply(me, arguments) } }
 
     $ coco -e '[2 5 9]map 42~toString'
     [ '101010', '132', '46' ]
 
-- In other words, `o.~m` emulates [`o.m.bind(o)` in ES5](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Function/bind).
-- The latter example abuses [ADI](#ADI).
+In other words, `o.~m` emulates [`o.m.bind(o)` in ES5](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Function/bind).
 
 ### array slice `x[a, b]`
 Postfix brackets can take multiple arguments, in which case they collect retrieved values into an array.
@@ -132,7 +132,7 @@ Postfix curly braces extract the selected properties into a new object.
       c: x.c
     });
 
-### index star `[*]`
+### length star `[*]`
 An asterisk within an indexer represents the length of the indexee.
 
     $ coco -bpe 'a[*] = b'
@@ -190,7 +190,7 @@ Declares or creates a named function, without touching the nasty [JScript bug](h
 
 ### implicit argument `it`
 Represents the first argument of the current function, like in [Groovy](http://groovy.codehaus.org)'s closure.
-Available only when the function omits argument declarations.
+Available only when no parameters are declared.
 
     $ coco -bpe 'I = -> it'
     var I;
@@ -208,26 +208,22 @@ A unary operator that calls a function with no arguments, helping you write less
 ### bang-call `f!`
 Sugar for `()`.
 
-    $ coco -bpe 'f!; g?!'
-    f();
-    if (typeof g == 'function') {
-      g();
-    }
+    $ coco -bpe 'f! g?!'
+    f()(typeof g == 'function' ? g() : void 8);
 
-### scope introduction
-Sugars for [IIFE](http://benalman.com/news/2010/11/immediately-invoked-function-expression/) patterns.
+### [IIFE](http://benalman.com/news/2010/11/immediately-invoked-function-expression/) sugars
 
 __with arguments__ `let a = b then ...`
 
 Short for the idiom `(function(a){...}.call(this, b))`.
 
     $ coco -bps
-      # syntax: "let(" Assignments* ")" Block
-      let(a = b)
+      # syntax: "let" Assignments? Block
+      let (a = b)
         assert a is b
 
-      r = let      # short for `let()`
-        let c, @d  # short for `let(c = c, d = @d)`
+      r = let      # short for `let ()`
+        let c, @d  # short for `let (c = c, d = @d)`
           c + d
 
     var r;
@@ -285,13 +281,13 @@ Short for `new ->`, saving precious two key strokes.
 As in `class` constructor, no implicit return is generated.
 
 ### thisplat `f(...)` <a name="thisplat" href="#thisplat">_</a>
-A shorthand to delegate the current context to a function.
+Shorthand to delegate the current context to a function.
 
     $ coco -bpe 'f ...'
     f.apply(this, arguments);
 
 ### backcall `<- f` <a name="backcall" href="#backcall">_</a>
-Syntax sugar for flattening nested callbacks.
+Sugar for flattening nested callbacks.
 
     $ coco -bps
       <~ f
@@ -321,7 +317,7 @@ Implicit calls don't cross spaced dots, allowing you to chain methods without pa
 
     $ coco -bps
       obj.foo x, y .bar z
-         .baz()
+         .baz!
 
     obj.foo(x, y).bar(z).baz();
 
@@ -377,16 +373,7 @@ Our `class` defines the constructor as a bare function and properties (prototype
 
       Bound = class then ~>
 
-    var C, Bound, __extends = function(sub, sup){
-      function ctor(){} ctor.prototype = (sub.superclass = sup).prototype;
-      (sub.prototype = new ctor).constructor = sub;
-      if (typeof sup.extended == 'function') sup.extended(sub);
-      return sub;
-    }, __import = function(obj, src){
-      var own = {}.hasOwnProperty;
-      for (var key in src) if (own.call(src, key)) obj[key] = src[key];
-      return obj;
-    };
+    var C, Bound;
     exports.C = C = (function(_super){
       /* constructor */
       C.displayName = 'C';
@@ -397,8 +384,7 @@ Our `class` defines the constructor as a bare function and properties (prototype
       /* properties */
       prototype.member = 'U';
       prototype.method = function(){
-        return C.superclass.prototype.method.call(this, this.member, B['static']()
-    
+        return C.superclass.prototype.method.call(this, this.member, B['static']());
       };
       /* any code */;
       $private = 42;
@@ -418,6 +404,17 @@ Our `class` defines the constructor as a bare function and properties (prototype
       }
       return Bound;
     }());
+    function __extends(sub, sup){
+      function ctor(){} ctor.prototype = (sub.superclass = sup).prototype;
+      (sub.prototype = new ctor).constructor = sub;
+      if (typeof sup.extended == 'function') sup.extended(sub);
+      return sub;
+    }
+    function __import(obj, src){
+      var own = {}.hasOwnProperty;
+      for (var key in src) if (own.call(src, key)) obj[key] = src[key];
+      return obj;
+    }
 
 In short,
 
@@ -472,23 +469,24 @@ A generic way to loop within certain numeric ranges.
 
 __scoped__
 
-Scope introductions (such as `let`, `with`) within loop body act like `[].map`, capturing loop variables by implicitly injecting them into arguments and parameters.
+IIFE sugars (such as `let`, `with`) within loop body act like `[].map`, capturing loop variables by implicitly injecting them into arguments and parameters.
 
     $ coco -s
-      fs = for i from 3 then let
-        -> console.log i
+      fs = for i til 3
+        let then -> console.log i
       fs.forEach -> do it
 
     0
     1
     2
 
-    $ coco -bpe '(do -> say k) for k in o'
-    var k, _fn = function(k){
-      return say(k);
-    };
+    $ coco -bpe 'for k in o then new -> say k'
+    var k;
     for (k in o) {
-      (_fn(k));
+      new _fn(k);
+    }
+    function _fn(k){
+      say(k);
     }
 
 __postconditional__ <a name="postcondition_loop" href="#postcondition_loop">_</a>
@@ -662,12 +660,16 @@ The syntax is backward from JS to disambiguate from the implicit object literal.
 Infix operators that copy enumerable properties from the right operand to left, and return the left value.
 
     $ coco -bpe 'x <<< y <<<< z'
-    var __import = function(obj, src){
+    __import(__importAll(x, y), z);
+    function __importAll(obj, src){
+      for (var key in src) obj[key] = src[key];
+      return obj;
+    }
+    function __import(obj, src){
       var own = {}.hasOwnProperty;
       for (var key in src) if (own.call(src, key)) obj[key] = src[key];
       return obj;
-    }, __importAll = function(obj, src){ for (var key in src) obj[key] = src[key]; return obj };
-    __import(__importAll(x, y), z);
+    }
 
     $ coco -bpe 'import {y, (z)}'
     this.y = y;
@@ -683,11 +685,12 @@ Unary `^` creates a prototypal child of the operand.
     [ {}, 0, false, true ]
 
     $ coco -bpe 'child = ^parent'
-    var child, __clone = function(it){
+    var child;
+    child = __clone(parent);
+    function __clone(it){
       function fn(){ if (this.__proto__ !== it) this.__proto__ = it }
       return fn.prototype = it, new fn;
-    };
-    child = __clone(parent);
+    }
 
 ### any-instanceof `instanceof []`
 A bare array to the right of `instanceof` is expanded into `or` chains.
@@ -742,13 +745,13 @@ When the left operand of `*` is a string/array literal, it is repeated [right op
       'x' * 3
       'z' * y
 
-    var __repeatString = function(str, n){
-      for (var r = ''; n > 0; (n >>= 1) && (str += str)) if (n & 1) r += str;
-      return r;
-    };
     [1, 1];
     'xxx';
     __repeatString('z', y);
+    function __repeatString(str, n){
+      for (var r = ''; n > 0; (n >>= 1) && (str += str)) if (n & 1) r += str;
+      return r;
+    }
 
 The helper function (generated when the right operand is large or non-constant) uses _O(logN)_ algorithm, making it more efficient than the idiom `Array(-~y).join('x')`.
 
@@ -832,13 +835,16 @@ Property names within object literals can be dynamically set using parentheses o
 ### object splat `{...o}`
 Mixes an object's own properties into the created object.
 
-    $ coco -bpe 'O = {...o, ...o.o, o}'
-    var O, _ref, __import = function(obj, src){
+    $ coco -bpe 'r = {p, ...o, q}'
+    var r, _ref;
+    r = (_ref = {
+      p: p
+    }, __import(_ref, o), _ref.q = q, _ref);
+    function __import(obj, src){
       var own = {}.hasOwnProperty;
       for (var key in src) if (own.call(src, key)) obj[key] = src[key];
       return obj;
-    };
-    O = (_ref = {}, __import(_ref, o), __import(_ref, o.o), _ref.o = o, _ref);
+    }
 
 ### flagging shorthand `{+x, -y}`
 
