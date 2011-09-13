@@ -12,7 +12,7 @@
 - `for ever` replaces _loop_.
 - `is not` replaces _isnt_.
 - `void` replaces _undefined_.
-- `~>` replaces _=>_.
+- `~>` (wavy arrow) replaces _=>_ (fat arrow).
 - _when_ is removed. Use `a if b while c` instead of _a while c when b_.
 - `it`/`that`/`fallthrough` are semi-reserved. They get special meanings depending on context.
 - `eval`/`arguments` are keywords as per ES5.
