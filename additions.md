@@ -3,14 +3,14 @@
 ### nondeclaring assignment `:=`
 Assigns to an existing variable without declaring a new one.
 
-    $ coco -bpe 'a = 1; -> a := 2; b = 3'
+    $ coco -bpe 'a = 1; new -> a := 2; b = 3'
     var a;
     a = 1;
-    (function(){
+    new function(){
       var b;
       a = 2;
       b = 3;
-    });
+    };
 
     $ coco -bpe 'a := 0'
     SyntaxError: assignment to undeclared variable: a
