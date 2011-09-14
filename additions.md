@@ -371,13 +371,14 @@ Our `class` defines the constructor as a bare function and properties (prototype
         @static = -> $private
         ::<<< mixin
 
-      Bound = class then ~>
+      Bound = class
+        (@name) ~>
 
     var C, Bound;
     exports.C = C = (function(_super){
       /* constructor */
       C.displayName = 'C';
-      var $private, prototype = __extends(C, _super).prototype;
+      var $private, prototype = __extends(C, _super).prototype, constructor = C;
       function C(){
         C.superclass.apply(this, arguments);
       }
@@ -396,10 +397,11 @@ Our `class` defines the constructor as a bare function and properties (prototype
     }(P));
     Bound = (function(){
       Bound.displayName = 'Bound';
-      var prototype = Bound.prototype;
+      var prototype = Bound.prototype, constructor = Bound;
       function _ctor(){} _ctor.prototype = prototype;
-      function Bound(){
+      function Bound(name){
         var _this = new _ctor;
+        _this.name = name;
         return _this;
       }
       return Bound;
@@ -423,19 +425,20 @@ In short,
       {'property'}
       ...
 
-desugars to
+desugars roughly to
 
     C = do ->
       function C -> /* constructor */
       C.displayName = 'C'
       {prototype} = C
-      prototype import {'property'}
-      ...
+      with C
+        prototype import {'property'}
+        ...
       C
 
 The constructor:
 
-- receives `displayName` property, which is useful for debugging and such.
+- receives `displayName` property, useful for debugging, reflection etc.
 - can be _bound_ using `~>` to be `new`-free, like native `Array` which works with or without `new`.
 
 ### loop
@@ -735,6 +738,16 @@ Binary operators that return the lesser/greater value of the two.
 
 - Precedence is same as `<<`.
 
+### unary spread `+[a, b]`
+Unary operators affect each item when applied to an array literal.
+
+    $ coco -bps
+      @inverts = ~[a, b]
+      ++player<[str def]>
+
+    this.inverts = [~a, ~b];
+    ++player['str'], ++player['def'];
+
 ### Overloaded
 **string/array repetition** `'x' * y`
 
@@ -971,6 +984,8 @@ Same as `.source`, but on compile time. Useful for building large regexes piece 
 
     $ coco -bpe '@@0 @@'
     arguments[0](arguments);
+
+Read: _@rgument @rray_
 
 ### constructor shorthand `..`
 
