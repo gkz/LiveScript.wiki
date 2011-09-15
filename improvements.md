@@ -1,4 +1,4 @@
-## Size/Speed
+## Size / Speed
 <table><tr><td><pre>
 $ git log -1 --oneline
 9e4fa02 CoffeeScript 1.1.1
@@ -188,6 +188,37 @@ r = (function(_args){
     $ coco -bpe '/+/'
     SyntaxError: Invalid regular expression: /+/: Nothing to repeat on line 1
 
+### invalid identifier
+
+    $ coffee -bpe '＄= 1'
+    var ＄;
+    ＄ = 1;
+
+    $ coco -bpe '＄= 1'
+    Error: Parse error on line 1: Unexpected '＄'
+
+    $ node -e '＄= 1'
+
+    undefined:1
+
+    ^
+    SyntaxError: Unexpected token ILLEGAL
+
+### invalid operand
+
+    $ coffee -bpe '0 instanceof 1'
+    0 instanceof 1;
+
+    $ coco -bpe '0 instanceof 1'
+    SyntaxError: invalid instanceof operand on line 1
+
+    $ node -e '0 instanceof 1'
+
+    undefined:1
+
+    ^
+    TypeError: Expecting a function in instanceof check, but got 0
+
 
 ## Syntax Consistency
 
@@ -275,5 +306,27 @@ f do
 f(a, {
   k: v
 });
+</pre></td></tr>
+</table>
+
+### line continuation
+<table>
+<tr><td><pre>
+$ coffee -bps
+  if a then b
+       else c
+
+Error: Parse error on line 1: Unexpected 'INDENT'
+...
+</pre></td><td><pre>
+$ coco -bps
+  if a then b
+       else c
+
+if (a) {
+  b;
+} else {
+  c;
+}
 </pre></td></tr>
 </table>
