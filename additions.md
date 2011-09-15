@@ -430,8 +430,7 @@ desugars roughly to
     C = do ->
       function C -> /* constructor */
       C.displayName = 'C'
-      {prototype} = C
-      with C
+      with {prototype} = constructor = C
         prototype import {'property'}
         ...
       C
@@ -440,6 +439,7 @@ The constructor:
 
 - receives `displayName` property, useful for debugging, reflection etc.
 - can be _bound_ using `~>` to be `new`-free, like native `Array` which works with or without `new`.
+- is accessible as `constructor` (or [`..`](#constructor)).
 
 ### loop
 __in range__ `for` `from` `to` `til` `by`
@@ -987,7 +987,7 @@ Same as `.source`, but on compile time. Useful for building large regexes piece 
 
 Read: _@rgument @rray_
 
-### constructor shorthand `..`
+### constructor shorthand `..` <a id=constructor href=#constructor>_</a>
 
     $ coco -bpe '@..classMethod ..'
     this.constructor.classMethod(constructor);
