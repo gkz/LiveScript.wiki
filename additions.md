@@ -12,8 +12,8 @@ Assigns to an existing variable without declaring a new one.
       b = 3;
     };
 
-    $ coco -bpe 'a := 0'
-    SyntaxError: assignment to undeclared variable: a
+    $ coco -pe 'a := 0'
+    assignment to undeclared variable "f" on line 1
 
 This is essential because (unlike CoffeeScript) our `=` always declares the variable in current scope.
 
