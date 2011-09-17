@@ -8,3 +8,5 @@
       - [Most of Ruby features that went into CoffeeScript were actually from Perl](http://d.hatena.ne.jp/murky-satyr/20110727/coffeaturoots).
       - JavaScript inherits from Perl already. See `Array` methods, `"use strict"` for example.
   - CoffeeScript's adoption of Ruby-esque variable scope was a [mistake](https://github.com/jashkenas/coffee-script/issues/712).
+
+- `throw throw` is valid.
