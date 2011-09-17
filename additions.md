@@ -30,6 +30,20 @@ Any assignment operator can be conditional when prefixed with `&&`, `||`, `?` or
     var x, y;
     x && (x = z[0]), y && (y = z[1]);
 
+### unary assignments `! = x`
+Compound assignments for unary operators.
+
+    $ coco -bps
+      # syntax: UnaryOp+ AssignOp LHSExpression
+      +    = x  # numberize
+      !!   = x  # enbool
+      -~-~ = x  # int-coercing double-crement
+
+    var x;
+    x = +x;
+    x = !!x;
+    x = -~-~x;
+
 ### assignment defaults `(o || {}) ->` `[a ? b] = c`
 You can specify a default value to each formal argument or destructuring target, using one of logical operators (`||` `&&` `?` `!?`).
 
@@ -1042,6 +1056,31 @@ Short for `throw Error('unimplemented')` on top level.
 
 
 ## CLI
+
+### compiled code in stack trace
+
+    $ coco ast
+    Failed at: ast.co
+    ReferenceError: typo is not defined
+        at Object.<anonymous> (/usr/tmp/ast.co:248:1)
+    244|     }
+    245|   }
+    246|   return fromJSON;
+    247| }());
+    248+ typo;
+    249| Negatable = {
+    250|   show: function(){
+    251|     return this.negated && '!';
+    252|   },
+        at Module._compile (module.js:402:26)
+        at Object.run (/usr/local/lib/coco/lib/node.js:19:19)
+        at compileScript (/usr/local/lib/coco/lib/command.js:172:14)
+        at /usr/local/lib/coco/lib/command.js:130:18
+        at /usr/local/lib/coco/lib/command.js:103:12
+        at [object Object].<anonymous> (fs.js:107:5)
+        at [object Object].emit (events.js:61:17)
+        at afterRead (fs.js:878:12)
+        at wrapper (fs.js:245:17)
 
 ### interactive compilation
 
