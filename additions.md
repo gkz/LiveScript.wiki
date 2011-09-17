@@ -31,7 +31,7 @@ Any assignment operator can be conditional when prefixed with `&&`, `||`, `?` or
     x && (x = z[0]), y && (y = z[1]);
 
 ### assignment defaults `(o || {}) ->` `[a ? b] = c`
-You can specify a default value to each formal argument or destructuring target, using one of logical operators (`?` `||` `&&` `!?`).
+You can specify a default value to each formal argument or destructuring target, using one of logical operators (`||` `&&` `?` `!?`).
 
     $ coco -bpe '(o || {}) -> [@a ? b] = c'
     (function(o){
@@ -40,7 +40,7 @@ You can specify a default value to each formal argument or destructuring target,
       return this.a = (_ref = c[0]) != null ? _ref : b, c;
     });
 
-- For function parameters, `=` can be used instead of `?`.
+- For function parameters, `=` can be used in place of `?`.
 
 ### subdestructuring `x[a, b] = y` `x{a, b} = y`
 Performs destructuring into an object's properties.
@@ -546,20 +546,19 @@ Sugar for `while true`.
 `switch` (as in JS) with multiple conditions and auto `break` insertions.
 
     $ coco -bps
-      switch x
-      case 1   then 2
-      case 3 4 then 5
-      case 6   then 7; fallthrough
-      default 8
+      switch n
+      case 1     then 2
+      case 3 4   then 5
+      case [6 7] then 8; fallthrough
+      default 9
 
       switch
       case a
         break
-      case c, d
-        e
+      case c[d, e]
+        f
 
-
-    switch (x) {
+    switch (n) {
     case 1:
       2;
       break;
@@ -568,16 +567,17 @@ Sugar for `while true`.
       5;
       break;
     case 6:
-      7;
+    case 7:
+      8;
       // fallthrough
     default:
-      8;
+      9;
     }
     switch (false) {
     case !a:
       break;
-    case !(c || d):
-      e;
+    case !(c[d] || c[e]):
+      f;
     }
 
 Basically the same as CoffeeScript's _switch-when-else_, except ours:
@@ -586,6 +586,7 @@ Basically the same as CoffeeScript's _switch-when-else_, except ours:
   - `case`/`default` are placed at the same level as `switch`.
 - supports falling through.
   - If the last expression of `case` block is `fallthrough`, it becomes a comment instead of `break`.
+- expands arrays in `case` conditions.
 
 `case` can be omitted. This form is handy for refactoring nested `if`s, e.g.:
 
