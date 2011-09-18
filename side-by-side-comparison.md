@@ -146,6 +146,10 @@ run options
 </pre></td><td><pre>
 run {...defaults, (key): value}
 </pre></td></tr><tr><td><pre>
+x = not x
+</pre></td><td><pre>
+not = x
+</pre></td></tr><tr><td><pre>
 Array(-~num).join(str).replace /\D+/g, ''
 </pre></td><td><pre>
 "#str" * num - /\D+/g
