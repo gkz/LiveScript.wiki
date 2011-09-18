@@ -160,7 +160,7 @@ pages = root@com@github@@satyr
 </pre></td></tr><tr><td><pre>
 rotate = (point) ->
   if 0 of point
-  then [point[2] point[0] point[1]]
+  then [point[2], point[0], point[1]]
   else x: point.z, y: point.x, z: point.y
 </pre></td><td><pre>
 rotate = (point) ->
