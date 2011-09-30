@@ -174,6 +174,24 @@ Ensures that the property exists as an object or array. `x.@y` desugars to `(x.y
 
 ## Function
 
+### extended parameters
+
+    $ coco -se
+      setXYZ = (
+        point  # target object to set the coordinates
+        point.x, point.y, point.z
+      ) -> point
+
+      setXYZ {} 2 3 5
+
+    { x: 2, y: 3, z: 5 }
+
+Function parameters can be:
+
+- written multi-line, using the same syntax as array items.
+- any assignable expressions.
+
+
 ### function declaration `function f(a, b) then`
 Declares or creates a named function, without touching the nasty [JScript bug](http://kangax.github.com/nfe/).
 
