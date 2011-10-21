@@ -4,7 +4,8 @@ Help spread the word about Coco, post a link to your project here to prove that 
 
 ### Server-Side
 
-* [JinJS](https://github.com/ravelsoft/jinjs): Templating language closely mimicking Jinja (itself close to Django's templates). Compiles to javascript, can embed the resulting templates in the browser, and is freaking fast in terms of execution.
+* [JinJS](https://github.com/ravelsoft/jinjs): Templating language closely mimicking Jinja (itself close to Django's templates), or Twig for PHP. Compiles to javascript, can embed the resulting templates in the browser, and is freaking fast in terms of execution.
+* [Pwilang](https://github.com/ravelsoft/pwilang): An language to write html in a more readable, indented way. Has shortcuts for jinja/jinjs/Twig constructs.
 
 ### Client-Side
 
