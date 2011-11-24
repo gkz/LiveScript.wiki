@@ -1,5 +1,5 @@
     $ coffee -v
-    CoffeeScript version 1.1.2
+    CoffeeScript version 1.1.3
 
 ## unmatched unindentations
 
@@ -27,7 +27,8 @@ cf.
     IndentationError: unindent does not match any outer indentation level
 
 
-## fuzzy matching of parentheses
+## <del>fuzzy matching of parentheses</del>
+_[Hunted by me](https://github.com/jashkenas/coffee-script/issues/1299) at 1.1.3._
 
     $ coffee -bpe '([{)]}'
     [{}];
