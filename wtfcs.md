@@ -69,14 +69,23 @@ http://brehaut.net/blog/2011/coffeescript_comprehensions
     Error: Parse error on line 1: Unexpected ':'
 
     $ coffee -bsp
-    a: b: c
-    d: e
+      a: b: c
+      d: e
 
     ({
       a: {
         b: c,
         d: e
       }
+    });
+
+    $ coffee -bsp
+      f a: b
+      c: d
+
+    f({
+      a: b,
+      c: d
     });
 
     $ coffee -e '@k: v'
