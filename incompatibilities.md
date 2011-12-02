@@ -4,6 +4,7 @@
 - `super` represents the direct reference to the parent function rather than being a call itself. Use `super ...` (just `super` in Coffee) for full delegation.
 - Nested comprehensions return flattened results.
 - Within non-triple-quoted strings (`''`/`""`), indentations after newlines are ignored altogether.
+- `do` does not specialcase function literals. Use `let` instead.
 
 ## keyword
 - The roles of `in` and `of` have been swapped to keep the JS semantics.
