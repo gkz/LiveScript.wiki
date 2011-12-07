@@ -3,7 +3,7 @@
 ### nondeclaring assignment `:=`
 Assigns to an existing variable without declaring a new one.
 
-    $ coco -bpe 'a = 1; new -> a := 2; b = 3'
+    $ coco -bce 'a = 1; new -> a := 2; b = 3'
     var a;
     a = 1;
     new function(){
@@ -12,7 +12,7 @@ Assigns to an existing variable without declaring a new one.
       b = 3;
     };
 
-    $ coco -pe 'x := 0'
+    $ coco -ce 'x := 0'
     assignment to undeclared variable "x" on line 1
 
 This is essential because (unlike CoffeeScript) our `=` always declares the variable in current scope.
@@ -22,18 +22,18 @@ ref. <https://github.com/jashkenas/coffee-script/issues/712>
 ### conditional assignments `&& +=`
 Any assignment operator can be conditional when prefixed with `&&`, `||`, `?` or `!?`.
 
-    $ coco -bpe 'a.b |||= c.d ?= e'
+    $ coco -bce 'a.b |||= c.d ?= e'
     var _ref;
     a.b || (a.b |= (_ref = c.d) != null ? _ref : c.d = e);
 
-    $ coco -bpe '[x, y] &&= z'
+    $ coco -bce '[x, y] &&= z'
     var x, y;
     x && (x = z[0]), y && (y = z[1]);
 
 ### unary assignments `! = x`
 Compound assignments for unary operators.
 
-    $ coco -bps
+    $ coco -bcs
       # syntax: UnaryOp+ AssignOp LHSExpression
       +    = x  # numberize
       !!   = x  # enbool
@@ -47,7 +47,7 @@ Compound assignments for unary operators.
 ### assignment defaults `(o || {}) ->` `[a ? b] = c`
 You can specify a default value to each formal argument or destructuring target, using one of logical operators (`||` `&&` `?` `!?`).
 
-    $ coco -bpe '(o || {}) -> [@a ? b] = c'
+    $ coco -bce '(o || {}) -> [@a ? b] = c'
     (function(o){
       var _ref;
       o || (o = {});
@@ -59,7 +59,7 @@ You can specify a default value to each formal argument or destructuring target,
 ### subdestructuring `x[a, b] = y` `x{a, b} = y`
 Performs destructuring into an object's properties.
 
-    $ coco -bps
+    $ coco -bcs
       x[a, b] = y
       x{a, b} = y
 
@@ -69,7 +69,7 @@ Performs destructuring into an object's properties.
 ### named destructuring `({p, q}: o) ->`
 You can provide a name to each destructuring, which will be used for the caching variable instead of a temporary `_ref`.
 
-    $ coco -bpe '({p, q}: o) ->'
+    $ coco -bce '({p, q}: o) ->'
     (function(o){
       var p, q;
       p = o.p, q = o.q;
@@ -78,7 +78,7 @@ You can provide a name to each destructuring, which will be used for the caching
 ### soak assign `a? = b`
 Performs assignment only when the right-hand-side value exists.
 
-    $ coco -bps
+    $ coco -bcs
       [, left, rite]? = /(\w+)\s*=\s*(\w+)/exec input
       ({when, where}?) -> go where, when
 
@@ -101,7 +101,7 @@ Performs assignment only when the right-hand-side value exists.
 In addition to identifiers, our dot operators accept many more things as their right operand.
 Numbers, strings, parentheses, brackets and [braces](#object_slice).
 
-    $ coco -bpe 'x.0."1".(2).[3]'
+    $ coco -bce 'x.0."1".(2).[3]'
     x[0]["1"][2][3];
 
 Therefore we don't technically have the bracket notation for property access in {Java,Coffee}Script sense. [`o[x]` is just short for `o.[x]`](#ADI).
@@ -109,10 +109,10 @@ Therefore we don't technically have the bracket notation for property access in 
 ### accessignment `.=` `.+=`
 Compound assignments for dot operators.
 
-    $ coco -bpe 'location.href.=replace /^http:/, \https:'
+    $ coco -bce 'location.href.=replace /^http:/, \https:'
     location.href = location.href.replace(/^http:/, 'https:');
 
-    $ coco -bpe 'a.+=0'
+    $ coco -bce 'a.+=0'
     a += a[0];
 
 - Is at same precedence as `.`.
@@ -121,7 +121,7 @@ Compound assignments for dot operators.
 ### binding access `.~`
 Retrieves an object's method as _bound_ to the object.
 
-    $ coco -bpe o.p.~m
+    $ coco -bce o.p.~m
     var _ref;
     __bind(_ref = o.p, _ref.m);
     function __bind(me, fn){ return function(){ return fn.apply(me, arguments) } }
@@ -134,13 +134,13 @@ In other words, `o.~m` emulates [`o.m.bind(o)` in ES5](https://developer.mozilla
 ### array slice `x[a, b]`
 Postfix brackets can take multiple arguments, in which case they collect retrieved values into an array.
 
-    $ coco -bpe 'x[a, b]'
+    $ coco -bce 'x[a, b]'
     [x[a], x[b]];
 
 ### object slice `x{a, b: c}` <a name="object_slice" href="#object_slice">_</a>
 Postfix curly braces extract the selected properties into a new object.
 
-    $ coco -bpe 'x{a: b, c}'
+    $ coco -bce 'x{a: b, c}'
     ({
       a: x.b,
       c: x.c
@@ -149,21 +149,21 @@ Postfix curly braces extract the selected properties into a new object.
 ### length star `[*]`
 An asterisk within an indexer represents the length of the indexee.
 
-    $ coco -bpe 'a[*] = b'
+    $ coco -bce 'a[*] = b'
     a[a.length] = b;
 
-    $ coco -bpe 'arr()[* - 1]'
+    $ coco -bce 'arr()[* - 1]'
     var _ref;
     (_ref = arr())[_ref.length - 1];
 
-    $ coco -bpe '{(* >> 1): mid} = a'
+    $ coco -bce '{(* >> 1): mid} = a'
     var mid;
     mid = a[a.length >> 1];
 
 ### semi[autovivification](http://en.wikipedia.org/wiki/Autovivification) `.@` `.@@`
 Ensures that the property exists as an object or array. `x.@y` desugars to `(x.y ||= {})`.
 
-    $ coco -bps
+    $ coco -bcs
       root.@obj.@@arr.push it
       A@D@@I
 
@@ -195,7 +195,7 @@ Function parameters can be:
 ### function declaration `function f(a, b) then`
 Declares or creates a named function, without touching the nasty [JScript bug](http://kangax.github.com/nfe/).
 
-    $ coco -bps
+    $ coco -bcs
       # syntax: "function" Name? ParameterList? Block
       function equal a, b
         a is b
@@ -224,7 +224,7 @@ Declares or creates a named function, without touching the nasty [JScript bug](h
 Represents the first argument of the current function, like in [Groovy](http://groovy.codehaus.org)'s closure.
 Available only when no parameters are declared.
 
-    $ coco -bpe 'I = -> it'
+    $ coco -bce 'I = -> it'
     var I;
     I = function(it){
       return it;
@@ -233,14 +233,14 @@ Available only when no parameters are declared.
 ### do-call `do f`
 A unary operator that calls a function with no arguments, helping you write less parentheses.
 
-    $ coco -bpe 'do f; do ->'
+    $ coco -bce 'do f; do ->'
     f();
     (function(){})();
 
 ### bang-call `f!`
 Sugar for `()`.
 
-    $ coco -bpe 'f! g?!'
+    $ coco -bce 'f! g?!'
     f()(typeof g == 'function' ? g() : void 8);
 
 ### [IIFE](http://benalman.com/news/2010/11/immediately-invoked-function-expression/) sugars
@@ -249,7 +249,7 @@ __with arguments__ `let a = b then ...`
 
 Short for the idiom `(function(a){...}.call(this, b))`.
 
-    $ coco -bps
+    $ coco -bcs
       # syntax: "let" Assignments? Block
       let (a = b)
         assert a is b
@@ -272,7 +272,7 @@ __with context__ `with x then ...`
 
 Short for the idiom `(function(){...}.call(x))`.
 
-    $ coco -bps
+    $ coco -bcs
       # syntax: "with" Expression Block
       xhr = with new XMLHttpRequest
         @open \GET \data
@@ -290,7 +290,7 @@ __with new context__ `new then ...`
 
 Short for `new ->`, saving precious two key strokes.
 
-    $ coco -bps
+    $ coco -bcs
       point = new
         @x = 9
         @y = 6
@@ -315,13 +315,13 @@ As in `class` constructor, no implicit return is generated.
 ### thisplat `f(...)` <a name="thisplat" href="#thisplat">_</a>
 Shorthand to delegate the current context to a function.
 
-    $ coco -bpe 'f ...'
+    $ coco -bce 'f ...'
     f.apply(this, arguments);
 
 ### backcall `<- f` <a name="backcall" href="#backcall">_</a>
 Sugar for flattening nested callbacks.
 
-    $ coco -bps
+    $ coco -bcs
       <~ f
       e <- g this
       return if e
@@ -347,7 +347,7 @@ Sugar for flattening nested callbacks.
 ### paren-free method chains `o.f x, y .g z`
 Implicit calls don't cross spaced dots, allowing you to chain methods without parentheses.
 
-    $ coco -bps
+    $ coco -bcs
       obj.foo x, y .bar z
          .baz!
 
@@ -356,7 +356,7 @@ Implicit calls don't cross spaced dots, allowing you to chain methods without pa
 ### [don't make functions within a loop](http://www.jslint.com)
 Function literals within loops are defined outside.
 
-    $ coco -bps
+    $ coco -bcs
       sums = for a of as
         a.reduce (x, y) -> x + y
 
@@ -376,7 +376,7 @@ Function literals within loops are defined outside.
 ### do-block `do then`
 `do` with an indented block represents a pair of parenthesis (unless [followed by `while`/`until`](#postcondition_loop)), either as grouping or calling.
 
-    $ coco -bps
+    $ coco -bcs
       r = do
         f do
           a
@@ -389,7 +389,7 @@ Function literals within loops are defined outside.
 ### simple class
 Our `class` defines the constructor as a bare function and properties (prototype members) as bare objects, both on top level under the class block.
 
-    $ coco -bps
+    $ coco -bcs
       class exports.C extends P
         /* constructor */
         -> super ...
@@ -478,23 +478,23 @@ __in range__ `for` `from` `to` `til` `by`
 
 A generic way to loop within certain numeric ranges.
 
-    $ coco -bpe 'for i from x to y then'
+    $ coco -bce 'for i from x to y then'
     var i, _to;
     for (i = x, _to = y; i <= _to; ++i) {}
 
-    $ coco -bpe 'for i from x til y then'
+    $ coco -bce 'for i from x til y then'
     var i, _to;
     for (i = x, _to = y; i < _to; ++i) {}
 
-    $ coco -bpe 'for i from x to y by -1 then'
+    $ coco -bce 'for i from x to y by -1 then'
     var i, _to;
     for (i = x, _to = y; i >= _to; --i) {}
 
-    $ coco -bpe 'for i from x to y by z then'
+    $ coco -bce 'for i from x to y by z then'
     var i, _step, _to;
     for (i = x, _to = y, _step = z; _step < 0 ? i >= _to : i <= _to; i += _step) {}
 
-    $ coco -bpe 'for i til x then'
+    $ coco -bce 'for i til x then'
     var i, _to;
     for (i = 0, _to = x; i < _to; ++i) {}
 
@@ -515,7 +515,7 @@ IIFE sugars (such as `let`, `with`) within loop body act like `[].map`, capturin
     1
     2
 
-    $ coco -bpe 'for k in o then new -> say k'
+    $ coco -bce 'for k in o then new -> say k'
     var k;
     for (k in o) {
       new _fn(k);
@@ -528,7 +528,7 @@ __postconditional__ <a name="postcondition_loop" href="#postcondition_loop">_</a
 
 The traditional `do`-`while` (or `until`) loop.
 
-    $ coco -bps
+    $ coco -bcs
       # syntax: "do" Block "while"|"until" Condition
       do
         do then
@@ -543,7 +543,7 @@ __with update clause__ `while i < l, ++i`
 
 `while`/`until` accepts an update clause after test clause, enabling full emulation of JS `for` wrt `continue`.
 
-    $ coco -bps
+    $ coco -bcs
       until ok(), step()
         continue if hop()
         jump()
@@ -558,7 +558,7 @@ __with update clause__ `while i < l, ++i`
 __with `else` clause__ `while f() then g() else h()`
 Preconditional loops can have an `else` clause, which runs when the loop body didn't run.
 
-    $ coco -bpe 'while f() then g() else h()'
+    $ coco -bce 'while f() then g() else h()'
     var _run;
     while (f()) {
       _run = true;
@@ -571,13 +571,13 @@ __forever__ `for ever`
 
 Sugar for `while true`.
 
-    $ coco -bpe 'continue for ever'
+    $ coco -bce 'continue for ever'
     for (;;) {}
 
 ### switching `switch` `case` `default`
 `switch` (as in JS) with multiple conditions and auto `break` insertions.
 
-    $ coco -bps
+    $ coco -bcs
       switch n
       case 1     then 2
       case 3 4   then 5
@@ -638,7 +638,7 @@ Basically the same as CoffeeScript's _switch-when-else_, except ours:
 ### anaphoric if/while/switch-case `that`
 Each `that` in those blocks implicitly refers to the condition value.
 
-    $ coco -bps
+    $ coco -bcs
       that if a
       that while b?
       switch c case d then that
@@ -662,7 +662,7 @@ Each `that` in those blocks implicitly refers to the condition value.
 
 ### labels `:label`
 
-    $ coco -bpe ':label block or expression'
+    $ coco -bce ':label block or expression'
     label: {
       block || expression;
     }
@@ -695,7 +695,7 @@ The syntax is backward from JS to disambiguate from the implicit object literal.
 ### property copy `<<<` `<<<<`
 Infix operators that copy enumerable properties from the right operand to left, and return the left value.
 
-    $ coco -bpe 'x <<< y <<<< z'
+    $ coco -bce 'x <<< y <<<< z'
     __import(__importAll(x, y), z);
     function __importAll(obj, src){
       for (var key in src) obj[key] = src[key];
@@ -707,7 +707,7 @@ Infix operators that copy enumerable properties from the right operand to left, 
       return obj;
     }
 
-    $ coco -bpe 'import {y, (z)}'
+    $ coco -bce 'import {y, (z)}'
     this.y = y;
     this[z] = z;
 
@@ -720,7 +720,7 @@ Unary `^` creates a prototypal child of the operand.
     $ coco -e '[c = ^(p = {0}); c.0; c.hasOwnProperty 0; p.isPrototypeOf c]'
     [ {}, 0, false, true ]
 
-    $ coco -bpe 'child = ^parent'
+    $ coco -bce 'child = ^parent'
     var child;
     child = __clone(parent);
     function __clone(it){
@@ -731,14 +731,14 @@ Unary `^` creates a prototypal child of the operand.
 ### any-instanceof `instanceof []`
 A bare array to the right of `instanceof` is expanded into `or` chains.
 
-    $ coco -bpe 'o instanceof [C, K]'
+    $ coco -bce 'o instanceof [C, K]'
     o instanceof C || o instanceof K;
 
 ### pluck `v = delete o.p`
 If used in an expression, `delete` returns the original value as opposed to the useless
 [JS behavior](http://people.mozilla.org/~jorendorff/es5.html#sec-11.4.1).
 
-    $ coco -bpe 'f delete @x; delete @y'
+    $ coco -bce 'f delete @x; delete @y'
     var _ref;
     f((_ref = this.x, delete this.x, _ref));
     delete this.y;
@@ -746,14 +746,14 @@ If used in an expression, `delete` returns the original value as opposed to the 
 ### inexistence `!?`
 The counterpart of `?`.
 
-    $ coco -bpe '@a !?= b !? c.d!?'
+    $ coco -bce '@a !?= b !? c.d!?'
     this.a != null && (this.a = typeof b == 'undefined' || b === null
       ? b
       : c.d == null);
 
 ### pow `**`
 
-    $ coco -bpe '@x **= y ** z'
+    $ coco -bce '@x **= y ** z'
     this.x = Math.pow(this.x, Math.pow(y, z));
 
 The precedence and associativity are set to the same as `*`/`/`, not to complicate the hierarchy further.
@@ -761,7 +761,7 @@ The precedence and associativity are set to the same as `*`/`/`, not to complica
 ### min/max `<?` `>?`
 Binary operators that return the lesser/greater value of the two.
 
-    $ coco -bpe 'r = a <? b; @c >?= d'
+    $ coco -bce 'r = a <? b; @c >?= d'
     var r;
     r = a < b ? a : b;
     this.c >= d || (this.c = d);
@@ -774,7 +774,7 @@ Binary operators that return the lesser/greater value of the two.
 ### unary spread `+[a, b]`
 Unary operators affect each item when applied to an array literal.
 
-    $ coco -bps
+    $ coco -bcs
       @inverts = ~[a, b]
       ++player<[str def]>
 
@@ -786,7 +786,7 @@ Unary operators affect each item when applied to an array literal.
 
 When the left operand of `*` is a string/array literal, it is repeated [right operand] times.
 
-    $ coco -bps
+    $ coco -bcs
       [1] * 2
       'x' * 3
       'z' * y
@@ -805,7 +805,7 @@ The helper function (generated when the right operand is large or non-constant) 
 
 Repeating with `*` only makes sense when concatenating with `+` is possible, so here it is:
 
-    $ coco -bps
+    $ coco -bcs
       [x] + y + z  # sugar for [x, ...y, ...z]
       @a += []     # coerce to array
 
@@ -817,7 +817,7 @@ Repeating with `*` only makes sense when concatenating with `+` is possible, so 
 
 When the right operand of `*` is a string literal, `[].join` is called on the left.
 
-    $ coco -bpe 'a * \-'
+    $ coco -bce 'a * \-'
     var __join = [].join;
     __join.call(a, '-');
 
@@ -825,7 +825,7 @@ When the right operand of `*` is a string literal, `[].join` is called on the le
 
 When the right operand of `-`/`/` is a string/regex literal, `''.replace`/`''.split` is called on the left.
 
-    $ coco -bpe 'x - /r/; y / \s'
+    $ coco -bce 'x - /r/; y / \s'
     var __replace = ''.replace, __split = ''.split;
     __replace.call(x, /r/, '');
     __split.call(y, 's');
@@ -839,7 +839,7 @@ When the right operand of `-`/`/` is a string/regex literal, `''.replace`/`''.sp
 ### undefined literal `void`
 A literal that compiles to an `undefined` value.
 
-    $ coco -bps
+    $ coco -bcs
       void
       (void, a) -> void
       [,,]
@@ -855,7 +855,7 @@ A literal that compiles to an `undefined` value.
 ### word literal `\plus` `\+`
 Simple strings without whitespace can be written by prefixing a backslash rather than enclosing with single quotes.
 
-    $ coco -bpe '\\ + \" + \word + \"'
+    $ coco -bce '\\ + \" + \word + \"'
     '\' + '"' + 'word' + '"';
 
 Note that closing symbols (`)` `]` `}` `,` `;`) are disallowed after the first character, so that you can naturally write:
@@ -865,23 +865,23 @@ Note that closing symbols (`)` `]` `}` `,` `;`) are disallowed after the first c
 ### quoted words `<[ q w ]>`
 Sugar for a bracketted list of strings, either as an array or indexer.
 
-    $ coco -bpe 'f <[ array of strings ]>'
+    $ coco -bce 'f <[ array of strings ]>'
     f(["array", "of", "strings"]);
 
-    $ coco -bpe 'o<[ property names ]>'
+    $ coco -bce 'o<[ property names ]>'
     [o['property'], o['names']];
 
 ### dynakey `{(a+b): c}` `{"#key": val}`
 Property names within object literals can be dynamically set using parentheses or interpolated strings.
 
-    $ coco -bpe 'o = {(paren): 1, "str#ing": 2, (shorthand = 3)}'
+    $ coco -bce 'o = {(paren): 1, "str#ing": 2, (shorthand = 3)}'
     var shorthand, o, _ref, _ref2;
     o = (_ref = {}, _ref[paren] = 1, _ref["str" + ing] = 2, _ref[_ref2 = shorthand = 3] = _ref2, _ref);
 
 ### object splat `{...o}`
 Mixes an object's own properties into the created object.
 
-    $ coco -bpe 'r = {p, ...o, q}'
+    $ coco -bce 'r = {p, ...o, q}'
     var r, _ref;
     r = (_ref = {
       p: p
@@ -894,7 +894,7 @@ Mixes an object's own properties into the created object.
 
 ### flagging shorthand `{+x, -y}`
 
-    $ coco -bpe '{+x, -y}'
+    $ coco -bce '{+x, -y}'
     ({
       x: true,
       y: false
@@ -904,7 +904,7 @@ ref. <https://github.com/jashkenas/coffee-script/issues/885>
 
 ### accessor properties `x:~ ->`
 
-    $ coco -bps
+    $ coco -bcs
       key:~ (@value) ->        # setter if the function has one argument
       key:~          -> @value # getter if none
 
@@ -920,7 +920,7 @@ ref. <https://github.com/jashkenas/coffee-script/issues/885>
 ### implicit array `a = then b; c` <a name="implicit_array" href="#implicit_array">_</a>
 `:`/`=`/`:=`/`<<<`/`<<<<`/`return`/`throw` can take a block on the right, which becomes an array when it contains multiple items.
 
-    $ coco -bps
+    $ coco -bcs
       list =
         1
         2
@@ -934,7 +934,7 @@ ref. <https://github.com/jashkenas/coffee-script/issues/885>
 ### listing `* x, y`
 Leading asterisk denotes an expression or array of expressions (thanks to [implicit array](#implicit_array)).
 
-    $ coco -bps
+    $ coco -bcs
       points =
         * x:0 y:1
         * x:2 y:3
@@ -967,7 +967,7 @@ This is a sugar over an empty assignment taking an implicit block; the last exam
 ### numbers with variable radix `25rCoco`
 Borrowing from Smalltalk, numbers can have any base between 2 to 36 in the form RRrXXX.
 
-    $ coco -bpe '[2r101010, 8r52, 36r16]'
+    $ coco -bce '[2r101010, 8r52, 36r16]'
     [42, 42, 42];
 
 ### number comment `42_000_ms`
@@ -979,7 +979,7 @@ Underscores within numbers, and alphabets after decimals are ignored.
 ### character/number ranges `\A to \C` `1 til 10 by 2`
 Expands to comma separated characters or numbers.
 
-    $ coco -bpe
+    $ coco -bce
       # syntax: CharOrNum ("to"|"til") CharOrNum ("by" Num)?
       [\A to \C]
       f 1 til 10 by 2
@@ -989,7 +989,7 @@ Expands to comma separated characters or numbers.
 
 ### heregex dynamic flag `//#x//?`
 
-    $ coco -bps
+    $ coco -bcs
       //
         heregex
         #{ y } # normal interpolation
@@ -1001,34 +1001,34 @@ Expands to comma separated characters or numbers.
 ### regex string `/\\/$`
 Same as `.source`, but on compile time. Useful for building large regexes piece by piece.
 
-    $ coco -bpe '/\\/$; //\b#word\b//$'
+    $ coco -bce '/\\/$; //\b#word\b//$'
     '\\\\';
     '\\b' + word + '\\b';
 
 ### literal debugger `(debugger)`
 `debugger` works as literal rather than statement, allowing you to suspend anywhere. The return value is `undefined`.
 
-    $ coco -bpe 'debugger or f()'
+    $ coco -bce 'debugger or f()'
     (function(){
       debugger;
     }()) || f();
 
 ### arguments shorthand `@@`
 
-    $ coco -bpe '@@0 @@'
+    $ coco -bce '@@0 @@'
     arguments[0](arguments);
 
 Read: _@rgument @rray_
 
 ### constructor shorthand `..` <a id=constructor href=#constructor>_</a>
 
-    $ coco -bpe '@..classMethod ..'
+    $ coco -bce '@..classMethod ..'
     this.constructor.classMethod(constructor);
 
 ### empty splat `[...]`
 `...` in an array desugars to `...[]`, which can be used to force [implicit array](#implicit_array) or ignore intermediate items in destructuring.
 
-    $ coco -bps
+    $ coco -bcs
       empty =
         ...
       [first, ..., last] = array
@@ -1040,7 +1040,7 @@ Read: _@rgument @rray_
 ### variable interpolation `"#x"`
 Variables can be interpolated brace-free.
 
-    $ coco -bpe '"(#id)"'
+    $ coco -bce '"(#id)"'
     "(" + id + ")";
 
 
@@ -1049,13 +1049,13 @@ Variables can be interpolated brace-free.
 ### automatic comma insertion `[0 1]`
 Commas after non-callable literals can be omitted when spaced.
 
-    $ coco -bpe '[null true 1 "2" [3] ->]'
+    $ coco -bce '[null true 1 "2" [3] ->]'
     [null, true, 1, "2", [3], function(){}];
 
 ### automatic dot insertion `@0\!` <a name="ADI" href="#ADI">_</a>
 Dots before {number,string,identifier}s can be omitted unless spaced.
 
-    $ coco -bpe '@1"!"l'
+    $ coco -bce '@1"!"l'
     this[1]["!"].l;
 
 Similarly:
