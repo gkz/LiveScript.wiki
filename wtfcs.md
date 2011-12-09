@@ -35,7 +35,7 @@ cf.
 ## <del>fuzzy matching of parentheses</del>
 _[Hunted by me](https://github.com/jashkenas/coffee-script/issues/1299) at 1.1.3._
 
-    $ coffee -bpe '([{)]}'
+    $ coffee -bce '([{)]}'
     [{}];
 
 
@@ -64,16 +64,16 @@ http://brehaut.net/blog/2011/coffeescript_comprehensions
 
 ## object literal quirks
 
-    $ coffee -ne '{"#{k}": v}'
+    $ coffee -e '{"#{k}": v}'
     Error: Parse error on line 1: Unexpected '('
 
-    $ coffee -ne 'f a: b, 2 * c'
+    $ coffee -e 'f a: b, 2 * c'
     Error: Parse error on line 1: Unexpected 'MATH'
 
-    $ coffee -ne 'a: f b: c'
+    $ coffee -e 'a: f b: c'
     Error: Parse error on line 1: Unexpected ':'
 
-    $ coffee -bsp
+    $ coffee -bcs
       a: b: c
       d: e
 
@@ -84,7 +84,7 @@ http://brehaut.net/blog/2011/coffeescript_comprehensions
       }
     });
 
-    $ coffee -bsp
+    $ coffee -bcs
       f a: b
       c: d
 
