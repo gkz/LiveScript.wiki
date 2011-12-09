@@ -1,6 +1,11 @@
     $ coffee -v
     CoffeeScript version 1.1.3
 
+## leaky Ruby emulations
+
+- https://github.com/jashkenas/coffee-script/issues/712
+- https://github.com/jashkenas/coffee-script/issues/1606 and other `super` issues
+
 ## unmatched unindentations
 
     $ coffee -se
