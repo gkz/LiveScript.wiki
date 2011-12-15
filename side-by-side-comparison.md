@@ -76,17 +76,19 @@ exports.Cat = class Cat extends Animal
   constructor: (@name) ->
     super
     @meowed = 0
+  @interval: 5000
   meow: => ++@meowed
+  play: -> setInterval @meow, @constructor.interval
   bark: -> throw Error 'unimplemented'
-  play: -> setInterval @meow, 5000
 </pre></td><td><pre>
 class exports.Cat extends Animal
   (@name) ->
     super ...
     @meowed = 0
     @meow   = ~> ++@meowed
+  @interval = 5000ms
+  play: -> setInterval @meow, ..interval
   bark: -> ...
-  play: -> setInterval @meow, 5000ms
 </pre></td></tr><tr><td><pre>
 switch day
   when "Fri", "Sat"
