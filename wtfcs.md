@@ -1,5 +1,5 @@
     $ coffee -v
-    CoffeeScript version 1.1.3
+    CoffeeScript version 1.2.0
 
 ## leaky Ruby emulations
 
@@ -73,32 +73,16 @@ http://brehaut.net/blog/2011/coffeescript_comprehensions
     $ coffee -e 'a: f b: c'
     Error: Parse error on line 1: Unexpected ':'
 
-    $ coffee -bcs
-      a: b: c
-      d: e
-
-    ({
-      a: {
-        b: c,
-        d: e
-      }
-    });
-
-    $ coffee -bcs
-      f a: b
-      c: d
-
-    f({
-      a: b,
-      c: d
-    });
-
     $ coffee -e '@k: v'
 
     .:3
         this.k: v
             ^
     SyntaxError: Unexpected token .
+    ...
+
+    $ coffee -ce 'a: b if c, d: e'
+    Error: Parse error on line 1: Unexpected ','
 
 
 ## regex literal quirks
