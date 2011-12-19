@@ -79,7 +79,6 @@ http://brehaut.net/blog/2011/coffeescript_comprehensions
         this.k: v
             ^
     SyntaxError: Unexpected token .
-    ...
 
     $ coffee -ce 'a: b if c, d: e'
     Error: Parse error on line 1: Unexpected ','
@@ -89,7 +88,6 @@ http://brehaut.net/blog/2011/coffeescript_comprehensions
 
     $ coffee -e 'spaces = / +/'
     Error: Parse error on line 1: Unexpected 'MATH'
-    ...
 
     $ coffee -bce 'invalid = /+/'
     var invalid;
