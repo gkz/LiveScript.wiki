@@ -19,7 +19,7 @@ $ \.account .slice 1, -1
 </pre></td></tr><tr><td><pre>
 pythagorases = []
 for a in [9..1]
-  for b in [a...99]
+  for b in [a...99] by 1
     h = Math.sqrt a*a + b*b
     pythagorases.push [a, b, h] unless h % 1
 </pre></td><td><pre>
