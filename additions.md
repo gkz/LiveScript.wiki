@@ -107,13 +107,17 @@ Numbers, strings, parentheses, brackets and [braces](#object_slice).
 Therefore we don't technically have the bracket notation for property access in {Java,Coffee}Script sense. [`o[x]` is just short for `o.[x]`](#ADI).
 
 ### accessignment `.=` `.+=`
-Compound assignments for dot operators.
+Compound assignments for `.`.
 
     $ coco -bce 'location.href.=replace /^http:/, \https:'
     location.href = location.href.replace(/^http:/, 'https:');
 
     $ coco -bce 'a.+=0'
     a += a[0];
+
+    $ coco -bce '[b, c].=reverse()'
+    var b, c, _ref;
+    _ref = [b, c].reverse(), b = _ref[0], c = _ref[1];
 
 - Is at same precedence as `.`.
 - Consumes all dot/call chains to the right.
@@ -344,6 +348,26 @@ Sugar for flattening nested callbacks.
 - `<-` for plain, `<~` for bound.
 - `...` can be used to specify the callback position when there are other arguments after it.
 
+### hushing auto-return `!->` `<-! f`
+`!` on a function literal or the callee of a backcall suppresses the implicit `return`.
+
+    $ coco -bcs
+      setTimeout !->
+        !function say
+          console.log it
+        <-! setTimeout
+        say \yes
+
+    setTimeout(function(){
+      function say(it){
+        console.log(it);
+      }
+      setTimeout(function(){
+        say('yes');
+      });
+    });
+      
+
 ### paren-free method chains `o.f x, y .g z`
 Implicit calls don't cross spaced dots, allowing you to chain methods without parentheses.
 
@@ -401,30 +425,28 @@ Our `class` defines the constructor as a bare function and properties (prototype
         /* any code */
         $private = 42
         @static = -> $private
-        ::<<< mixin
 
       Bound = class
         (@name) ~>
 
     var C, Bound;
-    exports.C = C = (function(_super){
+    exports.C = C = (function(superclass){
       /* constructor */
       C.displayName = 'C';
-      var $private, prototype = __extends(C, _super).prototype, constructor = C;
+      var $private, prototype = __extend(C, superclass).prototype, constructor = C;
       function C(){
-        C.superclass.apply(this, arguments);
+        superclass.apply(this, arguments);
       }
       /* properties */
       prototype.member = 'U';
       prototype.method = function(){
-        return C.superclass.prototype.method.call(this, this.member, B['static']());
+        return superclass.prototype.method.call(this, this.member, B['static']());
       };
       /* any code */;
       $private = 42;
       C['static'] = function(){
         return $private;
       };
-      __import(prototype, mixin);
       return C;
     }(P));
     Bound = (function(){
@@ -438,21 +460,17 @@ Our `class` defines the constructor as a bare function and properties (prototype
       }
       return Bound;
     }());
-    function __extends(sub, sup){
-      function ctor(){} ctor.prototype = (sub.superclass = sup).prototype;
-      (sub.prototype = new ctor).constructor = sub;
+    function __extend(sub, sup){
+      function fun(){} fun.prototype = (sub.superclass = sup).prototype;
+      (sub.prototype = new fun).constructor = sub;
       if (typeof sup.extended == 'function') sup.extended(sub);
       return sub;
     }
-    function __import(obj, src){
-      var own = {}.hasOwnProperty;
-      for (var key in src) if (own.call(src, key)) obj[key] = src[key];
-      return obj;
-    }
+
 
 In short,
 
-    class C
+    class C extends P
       -> /* constructor */
       {'property'}
       ...
@@ -460,9 +478,10 @@ In short,
 desugars roughly to
 
     C = do ->
-      function C -> /* constructor */
+      function C
+        /* constructor */
       C.displayName = 'C'
-      with {prototype} = constructor = C
+      with {prototype} = constructor = C extends superclass = P
         prototype import {'property'}
         ...
       C
