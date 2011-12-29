@@ -83,6 +83,31 @@ http://brehaut.net/blog/2011/coffeescript_comprehensions
     $ coffee -ce 'a: b if c, d: e'
     Error: Parse error on line 1: Unexpected ','
 
+    $ coffee -bsc
+      a: b if c
+      d: e
+      _
+      d: e
+      a: b if c
+
+    if (c) {
+      ({
+        a: b
+      });
+    }
+
+    ({
+      d: e
+    });
+
+    _;
+
+
+    ({
+      d: e,
+      a: c ? b : void 0
+    });
+
 
 ## regex literal quirks
 
