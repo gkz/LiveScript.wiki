@@ -743,8 +743,8 @@ Unary `^` creates a prototypal child of the operand.
     var child;
     child = __clone(parent);
     function __clone(it){
-      function fn(){ if (this.__proto__ !== it) this.__proto__ = it }
-      return fn.prototype = it, new fn;
+      function fun(){} fun.prototype = it;
+      return new fun;
     }
 
 ### any-instanceof `instanceof []`
