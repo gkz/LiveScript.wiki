@@ -523,7 +523,7 @@ A generic way to loop within certain numeric ranges.
 
 __scoped__
 
-IIFE sugars (such as `let`, `with`) within loop body act like `[].map`, capturing loop variables by implicitly injecting them into arguments and parameters.
+IIFE sugars (`let`/`with`/`new`) within `for` body automatically capture the loop variables.
 
     $ coco -s
       fs = for i til 3
