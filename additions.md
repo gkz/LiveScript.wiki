@@ -348,8 +348,8 @@ Sugar for flattening nested callbacks.
 - `<-` for plain, `<~` for bound.
 - `...` can be used to specify the callback position when there are other arguments after it.
 
-### hushing auto-return `!->` `<-! f`
-`!` on a function literal or the callee of a backcall suppresses the implicit `return`.
+### hushing auto-return `!(a) ->` `a <-! f`
+Negating a function literal or the callee of a backcall suppresses the implicit `return`.
 
     $ coco -bcs
       setTimeout !->
