@@ -1,6 +1,6 @@
 ## Editor Support
 - [vim-ls](https://github.com/gkz/vim-ls) - LiveScript support for Vim
-- [LiveScript.tmbundle](https://github.com/paulmillr/LiveScript.tmbundle) - A TextMate, Chocolat and Sublime Text bundle for LiveScript 
+- [LiveScript.tmbundle](https://github.com/paulmillr/LiveScript.tmbundle) - A TextMate, Chocolat, and Sublime Text bundle for LiveScript 
 
 ## Other
 - [LiveScript-brunch](https://github.com/brunch/LiveScript-brunch) - Adds LiveScript support to [brunch](http://brunch.io/)
