@@ -1,5 +1,6 @@
 - [jscex-jquery](https://github.com/audreyt/jscex-jquery) - Async/Await support for jQuery 1.5+
 - [q-jscex](https://github.com/audreyt/q-jscex) - Async/Await syntax support for Q promises 
+- [node-cluster-server](https://github.com/audreyt/node-cluster-server) - Simple multi-CPU cluster server manager for Node 0.6+
 - [ethercalc](https://github.com/audreyt/ethercalc/tree/livescript) - Node.js port of Multi-user SocialCalc (LiveScript port branch)
 - [prelude.ls](https://github.com/gkz/prelude-ls) - recommended base library for LiveScript
 
