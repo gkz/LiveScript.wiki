@@ -5,5 +5,6 @@
 ## Other
 - [LiveScript-brunch](https://github.com/brunch/LiveScript-brunch) - Adds LiveScript support to [brunch](http://brunch.io/)
 - [readymade](https://github.com/poulejapon/readymade)
+- [ruby-livescript](https://github.com/audreyt/ruby-livescript) - Ruby LiveScript is a bridge to the official LiveScript compiler
 
 **Add your own to the list!**
