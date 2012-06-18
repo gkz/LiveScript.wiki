@@ -3,5 +3,6 @@
 - [node-cluster-server](https://github.com/audreyt/node-cluster-server) - Simple multi-CPU cluster server manager for Node 0.6+
 - [ethercalc](https://github.com/audreyt/ethercalc/tree/livescript) - Node.js port of Multi-user SocialCalc (LiveScript port branch)
 - [prelude.ls](https://github.com/gkz/prelude-ls) - recommended base library for LiveScript
+- [Gusto](https://github.com/quarterto/Gusto) - Tasty MVC for Node.js (see also [Gusto-Blank](https://github.com/quarterto/Gusto-Blank))
 
 **Add your own to the list!**
