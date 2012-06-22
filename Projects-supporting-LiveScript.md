@@ -6,5 +6,6 @@
 - [LiveScript-brunch](https://github.com/brunch/LiveScript-brunch) - Adds LiveScript support to [brunch](http://brunch.io/)
 - [readymade](https://github.com/poulejapon/readymade)
 - [ruby-livescript](https://github.com/audreyt/ruby-livescript) - Ruby LiveScript is a bridge to the official LiveScript compiler
+- [ss-LiveScript](https://github.com/madscoaducom/ss-LiveScript) - LiveScript (JS) wrapper for SocketStream 0.3
 
 **Add your own to the list!**
