@@ -5,5 +5,6 @@
 - [letris-solver](http://audreyt.github.com/letris-solver) - Simple web-based solver for Letris (and Draw Something)
 - [prelude.ls](https://github.com/gkz/prelude-ls) - recommended base library for LiveScript
 - [Gusto](https://github.com/quarterto/Gusto) - Tasty MVC for Node.js (see also [Gusto-Blank](https://github.com/quarterto/Gusto-Blank))
+- [okiba](https://github.com/nbqx/okiba) - LiveScript + express sample 
 
 **Add your own to the list!**
