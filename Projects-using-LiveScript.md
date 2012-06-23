@@ -7,5 +7,6 @@
 - [Gusto](https://github.com/quarterto/Gusto) - Tasty MVC for Node.js (see also [Gusto-Blank](https://github.com/quarterto/Gusto-Blank))
 - [okiba](https://github.com/nbqx/okiba) - LiveScript + express sample 
 - [moros](https://github.com/killdream/moros) - DOOM processing utilities using multiple-dispatcher functions. Plays nice with NodeLists too
+- [Slake Build Utilities](https://github.com/killdream/slake-build-utils) - Build utilities for Slakefiles
 
 **Add your own to the list!**
