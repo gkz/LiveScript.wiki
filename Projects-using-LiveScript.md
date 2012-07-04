@@ -2,7 +2,7 @@
 - [q-jscex](https://github.com/audreyt/q-jscex) - Async/Await syntax support for Q promises 
 - [node-cluster-server](https://github.com/audreyt/node-cluster-server) - Simple multi-CPU cluster server manager for Node 0.6+
 - [ethercalc](https://github.com/audreyt/ethercalc) - Node.js version of Multi-user SocialCalc spreadsheet
-- [letris-solver](http://audreyt.github.com/letris-solver) - Simple web-based solver for Letris (and Draw Something)
+- [letris-solver](http://github.com/audreyt/letris-solver) - Simple web-based solver for Letris (and Draw Something)
 - [prelude.ls](https://github.com/gkz/prelude-ls) - recommended base library for LiveScript
 - [Gusto](https://github.com/quarterto/Gusto) - Tasty MVC for Node.js (see also [Gusto-Blank](https://github.com/quarterto/Gusto-Blank))
 - [okiba](https://github.com/nbqx/okiba) - LiveScript + express sample 
