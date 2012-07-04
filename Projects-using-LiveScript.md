@@ -8,5 +8,7 @@
 - [okiba](https://github.com/nbqx/okiba) - LiveScript + express sample 
 - [moros](https://github.com/killdream/moros) - DOOM processing utilities using multiple-dispatcher functions. Plays nice with NodeLists too
 - [Slake Build Utilities](https://github.com/killdream/slake-build-utils) - Build utilities for Slakefiles
+- [jsk-togglable](https://github.com/killdream/jsk-togglable) - Basic behaviours for togglable elements in a WebPage. 
+- [jsk-tabs](https://github.com/killdream/jsk-tabs) - Basic behaviours for Tabbed components in a webpage.
 
 **Add your own to the list!**
