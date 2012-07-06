@@ -10,5 +10,6 @@
 - [Slake Build Utilities](https://github.com/killdream/slake-build-utils) - Build utilities for Slakefiles
 - [jsk-togglable](https://github.com/killdream/jsk-togglable) - Basic behaviours for togglable elements in a WebPage. 
 - [jsk-tabs](https://github.com/killdream/jsk-tabs) - Basic behaviours for Tabbed components in a webpage.
+- [brunch](https://github.com/brunch/brunch/tree/topics/livescript/src) - LiveScript branch - HTML5 applications made easy.
 
 **Add your own to the list!**
