@@ -11,5 +11,6 @@
 - [jsk-togglable](https://github.com/killdream/jsk-togglable) - Basic behaviours for togglable elements in a WebPage. 
 - [jsk-tabs](https://github.com/killdream/jsk-tabs) - Basic behaviours for Tabbed components in a webpage.
 - [brunch](https://github.com/brunch/brunch/tree/topics/livescript/src) - LiveScript branch - HTML5 applications made easy.
+- [express-livescript-assets](https://github.com/mizchi/express-livescript-assets) - a LiveScript, express, connect-assets sample
 
 **Add your own to the list!**
