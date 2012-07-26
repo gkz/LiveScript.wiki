@@ -12,5 +12,6 @@
 - [jsk-tabs](https://github.com/killdream/jsk-tabs) - Basic behaviours for Tabbed components in a webpage.
 - [brunch](https://github.com/brunch/brunch/tree/topics/livescript/src) - LiveScript branch - HTML5 applications made easy.
 - [express-livescript-assets](https://github.com/mizchi/express-livescript-assets) - a LiveScript, express, connect-assets sample
+- [LiveShell](https://github.com/quarterto/LiveShell) - Experimental shell written in LiveScript
 
 **Add your own to the list!**
