@@ -6,7 +6,7 @@
 - [prelude.ls](https://github.com/gkz/prelude-ls) - recommended base library for LiveScript
 - [Gusto](https://github.com/quarterto/Gusto) - Tasty MVC for Node.js (see also [Gusto-Blank](https://github.com/quarterto/Gusto-Blank))
 - [okiba](https://github.com/nbqx/okiba) - LiveScript + express sample 
-- [moros](https://github.com/killdream/moros) - DOOM processing utilities using multiple-dispatcher functions. Plays nice with NodeLists too
+- [moros](https://github.com/killdream/moros) - DOM processing utilities using multiple-dispatcher functions. Plays nice with NodeLists too
 - [Slake Build Utilities](https://github.com/killdream/slake-build-utils) - Build utilities for Slakefiles
 - [jsk-togglable](https://github.com/killdream/jsk-togglable) - Basic behaviours for togglable elements in a WebPage. 
 - [jsk-tabs](https://github.com/killdream/jsk-tabs) - Basic behaviours for Tabbed components in a webpage.
