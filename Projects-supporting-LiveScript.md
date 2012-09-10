@@ -10,5 +10,6 @@
 - [ss-LiveScript](https://github.com/madscoaducom/ss-LiveScript) - LiveScript (JS) wrapper for SocketStream 0.3
 - [Slake Build Utilities](https://github.com/killdream/slake-build-utils) - Build utilities for Slakefiles
 - [jspackage](https://github.com/superjoe30/jspackage) - build tool to provide import syntax for client-side code
+- [livescript-rails](https://github.com/Roonin-mx/livescript-rails) - LiveScript asset pipeline for Rails > 3.1
 
 **Add your own to the list!**
