@@ -15,5 +15,6 @@
 - [LiveShell](https://github.com/quarterto/LiveShell) - Experimental shell written in LiveScript
 - [cwbtw](https://github.com/clkao/cwbtw) - Parse Taiwan weather data from cwb.gov.tw
 - [opencwb](http://opencwb.tw/) - Visualize Taiwan weather data and Typhoon information
+- [Damas-Hindley-Milner type inference algorithm in LS](https://gist.github.com/3130749)
 
 **Add your own to the list!**
