@@ -2,6 +2,7 @@
 - [vim-ls](https://github.com/gkz/vim-ls) - LiveScript support for Vim
 - [LiveScript.tmbundle](https://github.com/paulmillr/LiveScript.tmbundle) - A TextMate, Chocolat, and Sublime Text bundle for LiveScript 
 - [livescript-mode](https://github.com/tensai-cirno/livescript-mode) - Emacs - basic LiveScript support
+- [kate-livescript](https://github.com/dividedmind/kate-livescript) - Kate
 
 ## Other
 - [LiveScript-brunch](https://github.com/brunch/LiveScript-brunch) - Adds LiveScript support to [brunch](http://brunch.io/)
