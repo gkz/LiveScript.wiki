@@ -5,6 +5,7 @@
 - [kate-livescript](https://github.com/dividedmind/kate-livescript) - Kate
 
 ## Other
+- [livescript-browserify](https://github.com/feisty/livescript-browserify) - Adds LiveScript support to [browserify](http://github.com/substack/browserify)
 - [LiveScript-brunch](https://github.com/brunch/LiveScript-brunch) - Adds LiveScript support to [brunch](http://brunch.io/)
 - [readymade](https://github.com/poulejapon/readymade)
 - [ruby-livescript](https://github.com/audreyt/ruby-livescript) - Ruby LiveScript is a bridge to the official LiveScript compiler
