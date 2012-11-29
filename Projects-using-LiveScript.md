@@ -1,3 +1,4 @@
+- [dave](https://github.com/lessandro/dave) - 2D platformer written in LiveScript
 - [jscex-jquery](https://github.com/audreyt/jscex-jquery) - Async/Await support for jQuery 1.5+
 - [q-jscex](https://github.com/audreyt/q-jscex) - Async/Await syntax support for Q promises 
 - [node-cluster-server](https://github.com/audreyt/node-cluster-server) - Simple multi-CPU cluster server manager for Node 0.6+
