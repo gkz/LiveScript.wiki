@@ -4,4 +4,4 @@ We use LiveScript extensively for our front-end UI, totalling over 12000 lines o
 
 ## Add your own to the list!
 
-Also see [[Projects using LiveScript].
+Also see [[Projects using LiveScript]].
