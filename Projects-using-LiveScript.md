@@ -5,6 +5,7 @@
 - [ethercalc](https://github.com/audreyt/ethercalc) - Node.js version of Multi-user SocialCalc spreadsheet
 - [letris-solver](http://github.com/audreyt/letris-solver) - Simple web-based solver for Letris (and Draw Something)
 - [prelude.ls](https://github.com/gkz/prelude-ls) - recommended base library for LiveScript
+- [sugar.ls](https://github.com/nami-doc/sugar.ls) - Sugar.js written in LiveScript
 - [Gusto](https://github.com/quarterto/Gusto) - Tasty MVC for Node.js (see also [Gusto-Blank](https://github.com/quarterto/Gusto-Blank))
 - [okiba](https://github.com/nbqx/okiba) - LiveScript + express sample 
 - [moros](https://github.com/killdream/moros) - DOM processing utilities using multiple-dispatcher functions. Plays nice with NodeLists too
