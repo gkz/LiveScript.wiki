@@ -1,6 +1,6 @@
 ## ![Socialtext](http://www.socialtext.com/images/logo.png)
 
-We use LiveScript extensively for our front-end UI, totaling over 12,000 lines of code. They were converted from JS and Coffee by the inimitable @gkz.
+We use LiveScript extensively for our front-end UI, totaling over 12,000 lines of code, converted from JS and Coffee by the inimitable @gkz.
 
 ## ![WeedMaps](http://s.legalmarijuanadispensary.com/templates/hathway/images/logo_weedmaps.png)
 
