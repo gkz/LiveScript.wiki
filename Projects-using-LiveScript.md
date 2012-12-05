@@ -19,3 +19,5 @@
 - [Damas-Hindley-Milner type inference algorithm in LS](https://gist.github.com/3130749)
 
 **Add your own to the list!**
+
+Also see [[Companies using LiveScript]].
