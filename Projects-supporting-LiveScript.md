@@ -4,6 +4,7 @@
 - [livescript-mode](https://github.com/tensai-cirno/livescript-mode) - Emacs - basic LiveScript support (author: tensai-cirno)
 - [livescript-mode](https://github.com/YHisamatsu/livescript-mode) - Emacs - LiveScript support (author: YHisamatsu)
 - [kate-livescript](https://github.com/dividedmind/kate-livescript) - Kate
+- [BBEdit](https://github.com/tumble/bbedit-livescript)
 
 ## Other
 - [livescript-browserify](https://github.com/feisty/livescript-browserify) - Adds LiveScript support to [browserify](http://github.com/substack/browserify)
