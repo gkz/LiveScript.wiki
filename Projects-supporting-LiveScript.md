@@ -15,5 +15,6 @@
 - [Slake Build Utilities](https://github.com/killdream/slake-build-utils) - Build utilities for Slakefiles
 - [jspackage](https://github.com/superjoe30/jspackage) - build tool to provide import syntax for client-side code
 - [livescript-rails](https://github.com/Roonin-mx/livescript-rails) - LiveScript asset pipeline for Rails > 3.1
+- [require-ls](https://github.com/quarterto/require-ls) - Adds LiveScript support to [RequireJS](https://github.com/jrburke/requirejs)
 
 **Add your own to the list!**
