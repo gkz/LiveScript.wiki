@@ -10,11 +10,12 @@
 - [livescript-browserify](https://github.com/feisty/livescript-browserify) - Adds LiveScript support to [browserify](http://github.com/substack/browserify)
 - [LiveScript-brunch](https://github.com/brunch/LiveScript-brunch) - Adds LiveScript support to [brunch](http://brunch.io/)
 - [readymade](https://github.com/poulejapon/readymade)
-- [ruby-livescript](https://github.com/audreyt/ruby-livescript) - Ruby LiveScript is a bridge to the official LiveScript compiler
 - [ss-LiveScript](https://github.com/madscoaducom/ss-LiveScript) - LiveScript (JS) wrapper for SocketStream 0.3
 - [Slake Build Utilities](https://github.com/killdream/slake-build-utils) - Build utilities for Slakefiles
 - [jspackage](https://github.com/superjoe30/jspackage) - build tool to provide import syntax for client-side code
-- [livescript-rails](https://github.com/Roonin-mx/livescript-rails) - LiveScript asset pipeline for Rails > 3.1
 - [require-ls](https://github.com/quarterto/require-ls) - Adds LiveScript support to [RequireJS](https://github.com/jrburke/requirejs)
+- [livescript-rails](https://github.com/Roonin-mx/livescript-rails) - LiveScript asset pipeline for Rails > 3.1
+- [ruby-livescript](https://github.com/audreyt/ruby-livescript) - Ruby LiveScript is a bridge to the official LiveScript compiler
+- [livescript-source](https://github.com/Roonin-mx/livescript-source) - LiveScript compiler for Ruby
 
 **Add your own to the list!**
