@@ -15,7 +15,7 @@ LiveScript is used on both the server and client in all of our new development. 
 ## import•io
 ![import•io](https://s3.amazonaws.com/importio/style/test/images/logo-dark.png)
 
-All 5600 lines of our frontend server and client are LiveScript, with nary a line of JavaScript to be seen.
+All 13000 lines of our frontend server and client are LiveScript, with nary a line of JavaScript to be seen.
 
 [import.io](http://import.io)
 
