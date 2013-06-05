@@ -7,7 +7,8 @@
 - [BBEdit](https://github.com/tumble/bbedit-livescript)
 
 ## Other
-- [livescript-browserify](https://github.com/feisty/livescript-browserify) - Adds LiveScript support to [browserify](http://github.com/substack/browserify)
+- [livescript-browserify](https://github.com/feisty/livescript-browserify) - Adds LiveScript support to [browserify 1](http://github.com/substack/browserify)
+- [liveify](https://github.com/quarterto/liveify) - LiveScript transformer for [browserify 2.0](http://github.com/substack/browserify)
 - [LiveScript-brunch](https://github.com/brunch/LiveScript-brunch) - Adds LiveScript support to [brunch](http://brunch.io/)
 - [readymade](https://github.com/poulejapon/readymade)
 - [ss-LiveScript](https://github.com/madscoaducom/ss-LiveScript) - LiveScript (JS) wrapper for SocketStream 0.3
