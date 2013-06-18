@@ -5,6 +5,7 @@
 - [livescript-mode](https://github.com/YHisamatsu/livescript-mode) - Emacs - LiveScript support (author: YHisamatsu)
 - [kate-livescript](https://github.com/dividedmind/kate-livescript) - Kate
 - [BBEdit](https://github.com/tumble/bbedit-livescript)
+- [LiveScriptIdea](http://plugins.jetbrains.com/plugin/7266) - IntelliJ IDEA, RubyMine, WebStorm, PhpStorm, PyCharm, AppCode, Android Studio
 
 ## Other
 - [livescript-browserify](https://github.com/feisty/livescript-browserify) - Adds LiveScript support to [browserify 1](http://github.com/substack/browserify)
