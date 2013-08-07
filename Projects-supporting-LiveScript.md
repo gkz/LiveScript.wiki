@@ -3,6 +3,7 @@
 - [LiveScript.tmbundle](https://github.com/paulmillr/LiveScript.tmbundle) - A TextMate, Chocolat, and Sublime Text bundle for LiveScript 
 - [livescript-mode](https://github.com/tensai-cirno/livescript-mode) - Emacs - basic LiveScript support (author: tensai-cirno)
 - [livescript-mode](https://github.com/YHisamatsu/livescript-mode) - Emacs - LiveScript support (author: YHisamatsu)
+- [livescript-mode](https://github.com/bdowning/livescript-mode) - Emacs - LiveScript major mode (author: bdowning. Fork of [cofee-mode](https://github.com/defunkt/coffee-mode))
 - [kate-livescript](https://github.com/dividedmind/kate-livescript) - Kate
 - [BBEdit](https://github.com/tumble/bbedit-livescript)
 - [LiveScriptIdea](http://plugins.jetbrains.com/plugin/7266) - IntelliJ IDEA, RubyMine, WebStorm, PhpStorm, PyCharm, AppCode, Android Studio
