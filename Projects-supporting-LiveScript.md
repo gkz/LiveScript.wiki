@@ -20,5 +20,6 @@
 - [livescript-rails](https://github.com/Roonin-mx/livescript-rails) - LiveScript asset pipeline for Rails > 3.1
 - [ruby-livescript](https://github.com/audreyt/ruby-livescript) - Ruby LiveScript is a bridge to the official LiveScript compiler
 - [livescript-source](https://github.com/Roonin-mx/livescript-source) - LiveScript compiler for Ruby
+- [chem](https://github.com/superjoe30/chem/) - 2D canvas-based game engine and toolchain optimized for rapid development. Supports LiveScript out of the box.
 
 **Add your own to the list!**
