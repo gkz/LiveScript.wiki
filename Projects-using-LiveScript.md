@@ -19,6 +19,7 @@
 - [opencwb](http://opencwb.tw/) - Visualize Taiwan weather data and Typhoon information
 - [Damas-Hindley-Milner type inference algorithm in LS](https://gist.github.com/3130749)
 - [procjs](https://github.com/vzaccaria/procjs) - provides some command-line utilities for inspecting processes' status on a server
+- [WhoDoTheyServe.com](https://github.com/dizzib/WhoDoTheyServe.com) - Visualisation of the world's political, financial and corporate power structure.
 
 **Add your own to the list!**
 
