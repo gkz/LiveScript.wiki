@@ -1,10 +1,16 @@
+On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=livescript)
+
+- [grasp](http://graspjs.com) - JavaScript structural search and replace
+- [prelude.ls](https://github.com/gkz/prelude-ls) - recommended base library for LiveScript
+- [type-check](https://github.com/gkz/type-check) - JavaScript type checking at runtime library with Haskell like type syntax
+- [optionator](https://github.com/gkz/optionator) - https://github.com/gkz/optionator
+- [levn](https://github.com/gkz/levn) - Light ECMAScript (JavaScript) Value Notation - human written, concise, typed, flexible
 - [dave](https://github.com/lessandro/dave) - 2D platformer written in LiveScript
 - [jscex-jquery](https://github.com/audreyt/jscex-jquery) - Async/Await support for jQuery 1.5+
 - [q-jscex](https://github.com/audreyt/q-jscex) - Async/Await syntax support for Q promises 
 - [node-cluster-server](https://github.com/audreyt/node-cluster-server) - Simple multi-CPU cluster server manager for Node 0.6+
 - [ethercalc](https://github.com/audreyt/ethercalc) - Node.js version of Multi-user SocialCalc spreadsheet
 - [letris-solver](http://github.com/audreyt/letris-solver) - Simple web-based solver for Letris (and Draw Something)
-- [prelude.ls](https://github.com/gkz/prelude-ls) - recommended base library for LiveScript
 - [Ruby.ls](https://github.com/nami-doc/sugar.ls) - Ruby's STL written in LiveScript
 - [Gusto](https://github.com/quarterto/Gusto) - Tasty MVC for Node.js (see also [Gusto-Blank](https://github.com/quarterto/Gusto-Blank))
 - [okiba](https://github.com/nbqx/okiba) - LiveScript + express sample 
