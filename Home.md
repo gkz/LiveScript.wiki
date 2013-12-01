@@ -1,7 +1,7 @@
 # LiveScript
 ## Links
 - Visit the site: **[livescript.net](http://livescript.net)**
-- prelude.ls: [gkz.github.com/prelude-ls](http://gkz.github.com/prelude-ls/)
+- prelude.ls: [preludels.com](http://preludels.com)
 - LiveScript style guide: [github.com/gkz/LiveScript-style-guide](https://github.com/gkz/LiveScript-style-guide)
 
 ## Wiki Pages
