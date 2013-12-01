@@ -3,7 +3,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [grasp](http://graspjs.com) - JavaScript structural search and replace
 - [prelude.ls](https://github.com/gkz/prelude-ls) - recommended base library for LiveScript
 - [type-check](https://github.com/gkz/type-check) - JavaScript type checking at runtime library with Haskell like type syntax
-- [optionator](https://github.com/gkz/optionator) - https://github.com/gkz/optionator
+- [optionator](https://github.com/gkz/optionator) - option parsing and help generation library
 - [levn](https://github.com/gkz/levn) - Light ECMAScript (JavaScript) Value Notation - human written, concise, typed, flexible
 - [dave](https://github.com/lessandro/dave) - 2D platformer written in LiveScript
 - [jscex-jquery](https://github.com/audreyt/jscex-jquery) - Async/Await support for jQuery 1.5+
