@@ -6,6 +6,7 @@
 - [livescript-mode](https://github.com/bdowning/livescript-mode) - Emacs - LiveScript major mode (author: bdowning. Fork of [cofee-mode](https://github.com/defunkt/coffee-mode))
 - [kate-livescript](https://github.com/dividedmind/kate-livescript) - Kate
 - [BBEdit](https://github.com/tumble/bbedit-livescript)
+- [Coda](https://github.com/yuri0/LiveScript.mode)
 - [LiveScriptIdea](http://plugins.jetbrains.com/plugin/7266) - IntelliJ IDEA, RubyMine, WebStorm, PhpStorm, PyCharm, AppCode, Android Studio
 
 ## Other
