@@ -9,6 +9,7 @@
 - [LiveScriptIdea](http://plugins.jetbrains.com/plugin/7266) - IntelliJ IDEA, RubyMine, WebStorm, PhpStorm, PyCharm, AppCode, Android Studio
 
 ## Other
+- [livescript-middleware](https://github.com/yuri0/livescript-middleware) - Connect middleware for LiveScript
 - [livescript-browserify](https://github.com/feisty/livescript-browserify) - Adds LiveScript support to [browserify 1](http://github.com/substack/browserify)
 - [liveify](https://github.com/quarterto/liveify) - LiveScript transformer for [browserify 2.0](http://github.com/substack/browserify)
 - [LiveScript-brunch](https://github.com/brunch/LiveScript-brunch) - Adds LiveScript support to [brunch](http://brunch.io/)
