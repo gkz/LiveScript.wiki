@@ -12,6 +12,7 @@
 ## Other
 - [livescript-middleware](https://github.com/yuri0/livescript-middleware) - Connect middleware for LiveScript
 - [livescript-browserify](https://github.com/feisty/livescript-browserify) - Adds LiveScript support to [browserify 1](http://github.com/substack/browserify)
+- [component-livescript](https://github.com/wryk/component-livescript) - Adds LiveScript support to [component(1)](http://github.com/component/component)
 - [liveify](https://github.com/quarterto/liveify) - LiveScript transformer for [browserify 2.0](http://github.com/substack/browserify)
 - [LiveScript-brunch](https://github.com/brunch/LiveScript-brunch) - Adds LiveScript support to [brunch](http://brunch.io/)
 - [readymade](https://github.com/poulejapon/readymade)
