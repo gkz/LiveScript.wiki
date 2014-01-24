@@ -25,4 +25,5 @@
 - [livescript-source](https://github.com/Roonin-mx/livescript-source) - LiveScript compiler for Ruby
 - [chem](https://github.com/superjoe30/chem/) - 2D canvas-based game engine and toolchain optimized for rapid development. Supports LiveScript out of the box.
 - [gulp-livescript](https://github.com/tomchentw/gulp-livescript) - LiveScript plugin for [gulp](http://gulpjs.com/)
+- [make-livescript](https://github.com/quarterto/make-livescript) - LiveScript includes for GNU Make
 **Add your own to the list!**
