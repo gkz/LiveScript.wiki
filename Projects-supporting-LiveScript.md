@@ -15,6 +15,7 @@
 - [component-livescript](https://github.com/wryk/component-livescript) - Adds LiveScript support to [component(1)](http://github.com/component/component)
 - [liveify](https://github.com/quarterto/liveify) - LiveScript transformer for [browserify 2.0](http://github.com/substack/browserify)
 - [LiveScript-brunch](https://github.com/brunch/LiveScript-brunch) - Adds LiveScript support to [brunch](http://brunch.io/)
+- [Mimosa-LiveScript](https://github.com/dbashford/mimosa-livescript) - Adds LiveScript support to [Mimosa](http://mimosa.io/)
 - [readymade](https://github.com/poulejapon/readymade)
 - [ss-LiveScript](https://github.com/madscoaducom/ss-LiveScript) - LiveScript (JS) wrapper for SocketStream 0.3
 - [Slake Build Utilities](https://github.com/killdream/slake-build-utils) - Build utilities for Slakefiles
