@@ -30,4 +30,5 @@
 - [make-livescript](https://github.com/quarterto/make-livescript) - LiveScript includes for GNU Make
 - [livescript-livereload](https://github.com/br-im/livereload-plugins/tree/livescript) - LiveScript compiler plugin for LiveReload
 - [plunker](http://plnkr.co) - You can add script.ls to a plunk, it'll be available as script.js
+- [skewer-livescript](https://github.com/11111000000/skewer-livescript-mode) - LiveScript eval support for EMACS Skewer
 **Add your own to the list!**
