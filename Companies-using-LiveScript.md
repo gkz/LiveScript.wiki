@@ -17,7 +17,7 @@ All 13000 lines of our frontend server and client are LiveScript, with nary a li
 
 GiftPixel is a (currently stealth) startup that's building its product on the MEAN stack.  Our frontend and backend code is mostly LiveScript.  Two of our engineers had never used LiveScript (or Coffeescript) before but were able to quickly switch over from standard JS.
 
-[giftpixel.io](http://giftpixel.com)
+[giftpixel.com](http://giftpixel.com)
 ## Add your own to the list!
 
 Also see [[Projects using LiveScript]].
