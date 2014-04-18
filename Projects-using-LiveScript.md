@@ -28,7 +28,9 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [procjs](https://github.com/vzaccaria/procjs) - provides some command-line utilities for inspecting processes' status on a server
 - [WhoDoTheyServe.com](https://github.com/dizzib/WhoDoTheyServe.com) - Visualisation of the world's political, financial and corporate power structure.
 - [ojbtojson](http://lewisou.github.io/objtojson) - A nodejs lib to stringify object to json.
-- [nar](https://github.com/h2non/nar) - node.js application archive.
+- [nar](https://github.com/h2non/nar) - node.js application archive
+- [croak](https://github.com/AdesisNetlife/croak) - Grunt made easy for large and distributed projects
+- [oml](https://github.com/h2non/oml) - Markup template engine based on Oli language
 
 **Add your own to the list!**
 
