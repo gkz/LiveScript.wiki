@@ -11,7 +11,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [node-cluster-server](https://github.com/audreyt/node-cluster-server) - Simple multi-CPU cluster server manager for Node 0.6+
 - [ethercalc](https://github.com/audreyt/ethercalc) - Node.js version of Multi-user SocialCalc spreadsheet
 - [letris-solver](http://github.com/audreyt/letris-solver) - Simple web-based solver for Letris (and Draw Something)
-- [Ruby.ls](https://github.com/nami-doc/sugar.ls) - Ruby's STL written in LiveScript
+- [Ruby.ls](https://github.com/Nami-Doc/Ruby.ls) - Ruby's STL written in LiveScript
 - [Gusto](https://github.com/quarterto/Gusto) - Tasty MVC for Node.js (see also [Gusto-Blank](https://github.com/quarterto/Gusto-Blank))
 - [okiba](https://github.com/nbqx/okiba) - LiveScript + express sample 
 - [moros](https://github.com/killdream/moros) - DOM processing utilities using multiple-dispatcher functions. Plays nice with NodeLists too
