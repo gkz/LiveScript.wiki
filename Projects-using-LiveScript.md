@@ -27,6 +27,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [Damas-Hindley-Milner type inference algorithm in LS](https://gist.github.com/3130749)
 - [procjs](https://github.com/vzaccaria/procjs) - provides some command-line utilities for inspecting processes' status on a server
 - [WhoDoTheyServe.com](https://github.com/dizzib/WhoDoTheyServe.com) - Visualisation of the world's political, financial and corporate power structure.
+- [Web Essentials 2013](http://vswebessentials.com/) - LiveScript editor and compiler for Visual Studio 2013
 - [ojbtojson](http://lewisou.github.io/objtojson) - A nodejs lib to stringify object to json.
 - [nar](https://github.com/h2non/nar) - node.js application archive
 - [croak](https://github.com/AdesisNetlife/croak) - Grunt made easy for large and distributed projects
