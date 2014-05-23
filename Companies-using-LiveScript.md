@@ -6,9 +6,9 @@ We use LiveScript extensively for our front-end UI, totaling over 12,000 lines o
 [socialtext.com](http://socialtext.com)
 
 ## GiftPixel
-![GiftPixel](http://giftpixel.com/images/gplogo.png)
+![GiftPixel](http://giftpixel.com/static/img/logo.png)
 
-GiftPixel is a (currently stealth) startup that's building its product on the MEAN stack.  Our frontend and backend code is mostly LiveScript.  Two of our engineers had never used LiveScript (or Coffeescript) before but were able to quickly switch over from standard JS.
+GiftPixel's e-commerce solutions are built mostly on the MEAN stack.  Our frontend and backend code started as vanilla Javascript, but we quickly switched to LiveScript.  This switch was done without any migration period -- we just started using LiveScript where we liked, intermixing freely with current Javascript.  Now most of our code is LiveScript -- this includes our configuration JSON files and even our gulp scripts.
 
 [giftpixel.com](http://giftpixel.com)
 ## Add your own to the list!
