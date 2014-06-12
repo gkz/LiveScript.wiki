@@ -1,6 +1,6 @@
 ## Editor Support
 - [vim-ls](https://github.com/gkz/vim-ls) - LiveScript support for Vim
-- [Komodo Edit](https://github.com/ozra/komodo-edit-livescript-language) - LiveScript for Komodo Edit
+- [komodo-edit-livescript-language](https://github.com/ozra/komodo-edit-livescript-language) - LiveScript for Komodo Edit
 - [LiveScript.tmbundle](https://github.com/paulmillr/LiveScript.tmbundle) - A TextMate, Chocolat, and Sublime Text bundle for LiveScript 
 - [livescript-mode](https://github.com/tensai-cirno/livescript-mode) - Emacs - basic LiveScript support (author: tensai-cirno)
 - [livescript-mode](https://github.com/YHisamatsu/livescript-mode) - Emacs - LiveScript support (author: YHisamatsu)
