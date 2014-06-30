@@ -1,5 +1,5 @@
 On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=livescript)
-
+- [cardsaround](http://cardsaround.com) - Social network of useful contacts
 - [grasp](http://graspjs.com) - JavaScript structural search and replace
 - [prelude.ls](https://github.com/gkz/prelude-ls) - recommended base library for LiveScript
 - [type-check](https://github.com/gkz/type-check) - JavaScript type checking at runtime library with Haskell like type syntax
