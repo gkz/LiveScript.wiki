@@ -12,6 +12,7 @@
 - [live_script.lang](https://github.com/dippi/gedit-livescript) - Gedit and gtksourceview compatible editors
 - [brackets-livescript](https://github.com/devinceble/brackets-livescript) - Syntax highlighting LiveScript in Adobe Edge Code/Brackets
 - [Web Essentials 2013](http://github.com/madskristensen/webEssentials2013/) - A Visual Studio 2013 extension which provides LiveScript's syntax highlighting, compiled source preview pane, registers `.ls`/`.lsc`/`.livescript` extension with OS and applies official icon to those files.
+- [language-livescript](https://atom.io/packages/language-livescript) - LiveScript language support in Atom
 
 ## Other
 - [livescript-middleware](https://github.com/yuri0/livescript-middleware) - Connect middleware for LiveScript
