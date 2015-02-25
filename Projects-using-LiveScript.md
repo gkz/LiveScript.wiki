@@ -32,7 +32,8 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [nar](https://github.com/h2non/nar) - node.js application archive
 - [croak](https://github.com/AdesisNetlife/croak) - Grunt made easy for large and distributed projects
 - [oml](https://github.com/h2non/oml) - Markup template engine based on Oli language
-- [whatxml](https://github.com/anko/whatxml) - a library for generating/templating XML/HTML with LiveScript's [cascade](http://livescript.net/#cascades) syntax  
+- [whatxml](https://github.com/anko/whatxml) - a library for generating/templating XML/HTML with LiveScript's [cascade](http://livescript.net/#cascades) syntax
+- [livescript-cli-boilerplate](https://github.com/raine/livescript-cli-boilerplate/) - a template project for livescript CLI applications
 
 **Add your own to the list!**
 
