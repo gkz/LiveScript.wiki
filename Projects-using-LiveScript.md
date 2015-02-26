@@ -34,6 +34,8 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [oml](https://github.com/h2non/oml) - Markup template engine based on Oli language
 - [whatxml](https://github.com/anko/whatxml) - a library for generating/templating XML/HTML with LiveScript's [cascade](http://livescript.net/#cascades) syntax
 - [livescript-cli-boilerplate](https://github.com/raine/livescript-cli-boilerplate/) - a template project for livescript CLI applications
+- [rkeys](https://github.com/dizzib/rkeys) - create tablet/HTML5 apps to send keystrokes to remote X11
+
 
 **Add your own to the list!**
 
