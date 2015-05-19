@@ -38,6 +38,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [ez-jenkins](https://github.com/raine/ez-jenkins/) - CLI tool for Jenkins CI
 - [tunnit](https://github.com/raine/tunnit) - calculates number of hours for a text file
 - [arch](https://github.com/redbadger/arch) - Web application framework for React 
+- [ramda-cli](https://github.com/raine/ramda-cli) - CLI tool for processing JSON with functional pipelines
 
 **Add your own to the list!**
 
