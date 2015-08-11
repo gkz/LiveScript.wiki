@@ -8,7 +8,7 @@
 - [kate-livescript](https://github.com/dividedmind/kate-livescript) - Kate
 - [BBEdit](https://github.com/tumble/bbedit-livescript)
 - [Coda](https://github.com/yuri0/LiveScript.mode)
-- [LiveScriptIdea](http://plugins.jetbrains.com/plugin/7266) - IntelliJ IDEA, RubyMine, WebStorm, PhpStorm, PyCharm, AppCode, Android Studio
+- [LiveScriptIdea](http://plugins.jetbrains.com/plugin/7266) - outdated and broken, even in its better days it didn't support autocompletion or refactoring, sadly not usable for real projects. Plugin should run in IntelliJ IDEA, RubyMine, WebStorm, PhpStorm, PyCharm, AppCode, Android Studio.
 - [live_script.lang](https://github.com/dippi/gedit-livescript) - Gedit and gtksourceview compatible editors
 - [brackets-livescript](https://github.com/devinceble/brackets-livescript) - Syntax highlighting LiveScript in Adobe Edge Code/Brackets
 - [Web Essentials 2013](http://github.com/madskristensen/webEssentials2013/) - A Visual Studio 2013 extension which provides LiveScript's syntax highlighting, compiled source preview pane, registers `.ls`/`.lsc`/`.livescript` extension with OS and applies official icon to those files.
