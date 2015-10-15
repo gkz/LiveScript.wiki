@@ -40,7 +40,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [arch](https://github.com/redbadger/arch) - Web application framework for React 
 - [ramda-cli](https://github.com/raine/ramda-cli) - CLI tool for processing JSON with functional pipelines
 - [react-selectize](https://github.com/furqanZafar/react-selectize) - A flexible and stateless Select component for React with MultiSelect support
-- [pamatcher] (https://github.com/pmros/pamatcher) - A pattern matching library.
+- [pamatcher] (http://pmros.github.io/pamatcher) - A pattern matching library.
 
 **Add your own to the list!**
 
