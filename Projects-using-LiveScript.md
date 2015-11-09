@@ -41,6 +41,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [ramda-cli](https://github.com/raine/ramda-cli) - CLI tool for processing JSON with functional pipelines
 - [react-selectize](https://github.com/furqanZafar/react-selectize) - A flexible and stateless Select component for React with MultiSelect support
 - [pamatcher] (http://pmros.github.io/pamatcher) - A pattern matching library.
+- [aktos-scada](https://github.com/ceremcem/aktos-website) - Realtime web based SCADA system for home/industrial automation and telemetry applications
 
 **Add your own to the list!**
 
