@@ -37,5 +37,6 @@
 - [plunker](http://plnkr.co) - You can add script.ls to a plunk, it'll be available as script.js
 - [skewer-livescript-mode](https://github.com/11111000000/skewer-livescript-mode) - LiveScript eval support for EMACS Skewer
 - [Mancy](http://www.mancy-re.pl/) - Electron based NodeJS REPL with support for LiveScript.
+- [Webpack livescript loader](https://github.com/appedemic/livescript-loader) - Loader for Webpack
 
 **Add your own to the list!**
