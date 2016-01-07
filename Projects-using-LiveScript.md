@@ -1,4 +1,5 @@
 On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=livescript)
+- [nixar](http://nixar.work) - Joyable equivalents for existent linux/mac/windows commands 
 - [cardsaround](http://cardsaround.com) - Social network of useful contacts
 - [grasp](http://graspjs.com) - JavaScript structural search and replace
 - [prelude.ls](https://github.com/gkz/prelude-ls) - recommended base library for LiveScript
