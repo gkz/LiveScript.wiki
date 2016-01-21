@@ -1,1 +1,1 @@
- * Livescript AngularJS/NodeJS developer WANTED!
+ * Livescript AngularJS/NodeJS developer WANTED! (skype: "kucher.")
