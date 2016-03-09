@@ -38,5 +38,6 @@
 - [skewer-livescript-mode](https://github.com/11111000000/skewer-livescript-mode) - LiveScript eval support for EMACS Skewer
 - [Mancy](http://www.mancy-re.pl/) - Electron based NodeJS REPL with support for LiveScript.
 - [Webpack livescript loader](https://github.com/appedemic/livescript-loader) - Loader for Webpack
+- [highlight.js](https://highlightjs.org/) - Highlights snippets of code by generating proper HTML markup. It supports [many languages, including LiveScript](http://highlightjs.readthedocs.org/en/latest/css-classes-reference.html#language-names-and-aliases).
 
 **Add your own to the list!**
