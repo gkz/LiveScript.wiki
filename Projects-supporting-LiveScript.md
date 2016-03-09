@@ -38,6 +38,7 @@
 - [skewer-livescript-mode](https://github.com/11111000000/skewer-livescript-mode) - LiveScript eval support for EMACS Skewer
 - [Mancy](http://www.mancy-re.pl/) - Electron based NodeJS REPL with support for LiveScript.
 - [Webpack livescript loader](https://github.com/appedemic/livescript-loader) - Loader for Webpack
-- [highlight.js](https://highlightjs.org/) - Highlights snippets of code by generating proper HTML markup. It supports [many languages, including LiveScript](http://highlightjs.readthedocs.org/en/latest/css-classes-reference.html#language-names-and-aliases).
+- [highlight.js](https://highlightjs.org/) - JavaScript library to highlight snippets of code by generating proper HTML markup. It supports [many languages, including LiveScript](http://highlightjs.readthedocs.org/en/latest/css-classes-reference.html#language-names-and-aliases).
+- [Pygments](http://pygments.org/) - Python library to highlight snippets of code by generating proper HTML markup. It supports many languages, including LiveScript (even though the [main list of languages](http://pygments.org/languages/) doesn't include LiveScript, these [PR](https://bitbucket.org/birkenfeld/pygments-main/pull-requests/84/add-livescript-support-update-coffeescript/diff) and [issue](https://github.com/gkz/LiveScript/issues/39) show support was added, so as the [detailed documentation of Pygments](http://pygments.org/docs/lexers/#pygments.lexers.javascript.LiveScriptLexer) does).
 
 **Add your own to the list!**
