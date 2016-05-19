@@ -44,7 +44,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [pamatcher] (http://pamatcher.js.org) - A pattern matching library for JavaScript iterators.
 - [aktos-scada](https://github.com/ceremcem/aktos-website) - Realtime web based SCADA system for home/industrial automation and telemetry applications
 - [Nodulator](https://github.com/Champii/Nodulator) - Complete NodeJS Framework for RESTful APIs ([http://nodulator.champii.io/](http://nodulator.champii.io/))
-- [CleverStyle CMS](https://github.com/nazar-pc/CleverStyle-CMS) - Simple, scalable, and fast content management framework (CMF)
+- [CleverStyle Framework](https://github.com/nazar-pc/CleverStyle-Framework) -  Simple, scalable, fast and secure full-stack PHP framework
 
 **Add your own to the list!**
 
