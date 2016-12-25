@@ -46,6 +46,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [Nodulator](https://github.com/Champii/Nodulator) - Complete NodeJS Framework for RESTful APIs ([http://nodulator.champii.io/](http://nodulator.champii.io/))
 - [CleverStyle Framework](https://github.com/nazar-pc/CleverStyle-Framework) -  Simple, scalable, fast and secure full-stack PHP framework
 - [Gloria](https://github.com/BlackGlory/Gloria) - A programmable website notifications aggregator in Chrome
+- [HabitLab](https://github.com/habitlab/habitlab-chrome) - A Chrome extension with various interventions to improve online browsing habits
 
 **Add your own to the list!**
 
