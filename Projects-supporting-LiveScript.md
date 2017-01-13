@@ -16,6 +16,7 @@
 - [build-lsc](https://atom.io/packages/build-lsc) - build provider for `lsc` in Atom
 - [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=pselibas.livescript) - LiveScript language support for Visual Studio Code
 - [SourceLair](https://www.sourcelair.com/blog/articles/129/livescript) - Built-in LiveScript language support for SourceLair
+- [LiveScriptConsole](https://github.com/gkovacs/LiveScriptConsole) - Adds a LiveScript console to the Chrome Web Developer tools
 
 ## Other
 - [livescript-middleware](https://github.com/yuri0/livescript-middleware) - Connect middleware for LiveScript
@@ -43,5 +44,7 @@
 - [Webpack livescript loader](https://github.com/appedemic/livescript-loader) - Loader for Webpack
 - [highlight.js](https://highlightjs.org/) - JavaScript library to highlight snippets of code by generating proper HTML markup. It supports [many languages, including LiveScript](http://highlightjs.readthedocs.org/en/latest/css-classes-reference.html#language-names-and-aliases).
 - [Pygments](http://pygments.org/) - Python library to highlight snippets of code by generating proper HTML markup. It supports many languages, including LiveScript (even though the [main list of languages](http://pygments.org/languages/) doesn't include LiveScript, these [PR](https://bitbucket.org/birkenfeld/pygments-main/pull-requests/84/add-livescript-support-update-coffeescript/diff) and [issue](https://github.com/gkz/LiveScript/issues/39) show support was added, so as the [detailed documentation of Pygments](http://pygments.org/docs/lexers/#pygments.lexers.javascript.LiveScriptLexer) does).
+- [LiveScriptConsole](https://github.com/gkovacs/LiveScriptConsole) - Adds a LiveScript console to the Chrome Web Developer tools
+
 
 **Add your own to the list!**
