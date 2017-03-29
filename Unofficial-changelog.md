@@ -18,16 +18,16 @@ This is a community-edited staging ground for changes associated with each relea
 
 ## Fixes
 
-* [#584](/gkz/LiveScript/issues/584) (grouping of logical expressions in match cases)
-* [#634](/gkz/LiveScript/issues/634) (bound binary operators)
-* [#749](/gkz/LiveScript/issues/749) (yield inside for-let)
-* [#823](/gkz/LiveScript/issues/823) (yield is callable)
-* [#830](/gkz/LiveScript/issues/830) (error evaluating `.ls` files with source maps on)
-* [#835](/gkz/LiveScript/issues/835) (windows path bug)
-* [#841](/gkz/LiveScript/issues/841) (loop edge cases you are very unlikely to encounter)
-* [#844](/gkz/LiveScript/issues/844) (heregexes)
-* [#847](/gkz/LiveScript/issues/847) (autovivification with slices)
-* [#854](/gkz/LiveScript/issues/854) (parsing error with nested comprehensions)
-* [#857](/gkz/LiveScript/issues/857) (performance improvement for splat args)
+* Grouping of logical expressions in match cases ([#584](/gkz/LiveScript/issues/584))
+* Bound binary operators ([#634](/gkz/LiveScript/issues/634))
+* Yield inside for-let ([#749](/gkz/LiveScript/issues/749))
+* Yield is callable ([#823](/gkz/LiveScript/issues/823))
+* Error evaluating `.ls` files with source maps on ([#830](/gkz/LiveScript/issues/830))
+* Windows path bug ([#835](/gkz/LiveScript/issues/835))
+* Loop edge cases you are very unlikely to encounter ([#841](/gkz/LiveScript/issues/841))
+* Heregexes ([#844](/gkz/LiveScript/issues/844))
+* Autovivification with slices ([#847](/gkz/LiveScript/issues/847))
+* Parsing error with nested comprehensions ([#854](/gkz/LiveScript/issues/854))
+* Performance improvement for splat args ([#857](/gkz/LiveScript/issues/857))
 
 # Post-1.5.0
