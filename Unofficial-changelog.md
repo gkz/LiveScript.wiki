@@ -31,3 +31,6 @@ This is a community-edited staging ground for changes associated with each relea
 * Performance improvement for splat args ([#857](/gkz/LiveScript/issues/857))
 
 # Post-1.5.0
+
+(Up to date as of 47ad4eb)
+#743, #751, #899, #900, #923, #926, #928, #929, #930, #946, #953, #957
