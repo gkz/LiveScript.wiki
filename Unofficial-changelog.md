@@ -32,5 +32,16 @@ This is a community-edited staging ground for changes associated with each relea
 
 # Post-1.5.0
 
-(Up to date as of 47ad4eb)
-#743, #751, #899, #900, #923, #926, #928, #929, #930, #946, #953, #957
+(Up to date as of 03c6e6a)
+
+## Fixes
+
+* Anaphorization bugs ([#743](/gkz/LiveScript/issues/743), [#957](/gkz/LiveScript/issues/957))
+* Report error for labelled and curried functions ([#751](/gkz/LiveScript/issues/751))
+* Implicit `it` parameter not defined when used in object shorthand ([#899](/gkz/LiveScript/issues/899))
+* Forking bug ([#916](/gkz/LiveScript/issues/916))
+* `for in` lexing bug ([#923](/gkz/LiveScript/issues/923))
+* `match` bug ([#926](/gkz/LiveScript/issues/926))
+* REPL bugs ([#928](/gkz/LiveScript/issues/928), [#929](/gkz/LiveScript/issues/929))
+* Binding access and object slices ([#930](/gkz/LiveScript/issues/930))
+* Reporting source file line numbers ([#953](/gkz/LiveScript/issues/953))
