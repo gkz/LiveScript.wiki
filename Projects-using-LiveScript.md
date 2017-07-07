@@ -41,12 +41,14 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [arch](https://github.com/redbadger/arch) - Web application framework for React 
 - [ramda-cli](https://github.com/raine/ramda-cli) - CLI tool for processing JSON with functional pipelines
 - [react-selectize](https://github.com/furqanZafar/react-selectize) - A flexible and stateless Select component for React with MultiSelect support
-- [pamatcher] (http://pamatcher.js.org) - A pattern matching library for JavaScript iterators.
+- [pamatcher](http://pamatcher.js.org) - A pattern matching library for JavaScript iterators.
 - [aktos-scada](https://github.com/ceremcem/aktos-website) - Realtime web based SCADA system for home/industrial automation and telemetry applications
 - [Nodulator](https://github.com/Champii/Nodulator) - Complete NodeJS Framework for RESTful APIs ([http://nodulator.champii.io/](http://nodulator.champii.io/))
 - [CleverStyle Framework](https://github.com/nazar-pc/CleverStyle-Framework) -  Simple, scalable, fast and secure full-stack PHP framework
 - [Gloria](https://github.com/BlackGlory/Gloria) - A programmable website notifications aggregator in Chrome
 - [HabitLab](https://github.com/habitlab/habitlab-chrome) - Chrome extension with various interventions to improve online habits
+- [WebTorrent DHT](https://github.com/nazar-pc/webtorrent-dht) - This is an example implementation of something that might become WebTorrent DHT
+- [supercop.wasm](https://github.com/nazar-pc/supercop.wasm) - orlp/ed25519 compiled to WebAssembly using Emscripten
 
 **Add your own to the list!**
 
