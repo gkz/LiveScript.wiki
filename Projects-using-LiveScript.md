@@ -49,6 +49,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [HabitLab](https://github.com/habitlab/habitlab-chrome) - Chrome extension with various interventions to improve online habits
 - [WebTorrent DHT](https://github.com/nazar-pc/webtorrent-dht) - This is an example implementation of something that might become WebTorrent DHT
 - [supercop.wasm](https://github.com/nazar-pc/supercop.wasm) - orlp/ed25519 compiled to WebAssembly using Emscripten
+- [scada.js](https://github.com/aktos-io/scada.js) - Industrial distributed SCADA library for web, desktop and mobile
 
 **Add your own to the list!**
 
