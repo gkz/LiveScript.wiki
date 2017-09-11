@@ -50,6 +50,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [WebTorrent DHT](https://github.com/nazar-pc/webtorrent-dht) - This is an example implementation of something that might become WebTorrent DHT
 - [supercop.wasm](https://github.com/nazar-pc/supercop.wasm) - orlp/ed25519 compiled to WebAssembly using Emscripten
 - [scada.js](https://github.com/aktos-io/scada.js) - Industrial distributed SCADA library for web, desktop and mobile
+- [noise-c.wasm](https://github.com/nazar-pc/noise-c.wasm) - rweather/noise-c compiled to WebAssembly using Emscripten and optimized for small size
 
 **Add your own to the list!**
 
