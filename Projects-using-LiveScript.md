@@ -51,6 +51,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [supercop.wasm](https://github.com/nazar-pc/supercop.wasm) - orlp/ed25519 compiled to WebAssembly using Emscripten
 - [scada.js](https://github.com/aktos-io/scada.js) - Industrial distributed SCADA library for web, desktop and mobile
 - [noise-c.wasm](https://github.com/nazar-pc/noise-c.wasm) - rweather/noise-c compiled to WebAssembly using Emscripten and optimized for small size
+- [async-eventer](https://github.com/nazar-pc/async-eventer) - A tiny library with asynchronous Promise-based implementation of events dispatching and handling
 
 **Add your own to the list!**
 
