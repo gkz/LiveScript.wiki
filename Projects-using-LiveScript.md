@@ -52,6 +52,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [scada.js](https://github.com/aktos-io/scada.js) - Industrial distributed SCADA library for web, desktop and mobile
 - [noise-c.wasm](https://github.com/nazar-pc/noise-c.wasm) - rweather/noise-c compiled to WebAssembly using Emscripten and optimized for small size
 - [async-eventer](https://github.com/nazar-pc/async-eventer) - A tiny library with asynchronous Promise-based implementation of events dispatching and handling
+- [Ronion](https://github.com/nazar-pc/ronion) - Generic anonymous routing protocol framework agnostic to encryption algorithm and transport layer
 
 **Add your own to the list!**
 
