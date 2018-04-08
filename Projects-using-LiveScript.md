@@ -54,6 +54,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [async-eventer](https://github.com/nazar-pc/async-eventer) - A tiny library with asynchronous Promise-based implementation of events dispatching and handling
 - [Ronion](https://github.com/nazar-pc/ronion) - Generic anonymous routing protocol framework agnostic to encryption algorithm and transport layer
 - [Detox](https://github.com/Detox) - Distributed P2P communications entirely in the browser
+- [RSPB](https://github.com/rikyperdana/rspb) - Indonesian Hospital Information System
 
 **Add your own to the list!**
 
