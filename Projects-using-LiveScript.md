@@ -55,6 +55,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [Ronion](https://github.com/nazar-pc/ronion) - Generic anonymous routing protocol framework agnostic to encryption algorithm and transport layer
 - [Detox](https://github.com/Detox) - Distributed P2P communications entirely in the browser
 - [RSPB](https://github.com/rikyperdana/rspb) - Indonesian Hospital Information System
+- [Web Izmerenie](https://github.com/web-izmerenie/wi-site/tree/master/bitrix/templates/main/scripts) - A company's website
 
 **Add your own to the list!**
 
