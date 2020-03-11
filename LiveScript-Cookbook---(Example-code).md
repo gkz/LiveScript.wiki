@@ -51,7 +51,7 @@ You want to create class and instance methods.
     
 ### Problem
 
-You wan to import a package into global context.
+You wan to import a package into global namespace.
 
 ### Solution
 
