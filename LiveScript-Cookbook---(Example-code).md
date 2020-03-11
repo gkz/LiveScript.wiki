@@ -30,7 +30,7 @@ You want to create class and instance methods.
     
 
 
-###Instance Method    
+### Instance Method    
 
     class Songs
       _titles: 0    # Although it's directly accessible, the leading _ defines it by convention as private property.
@@ -49,3 +49,18 @@ You want to create class and instance methods.
     #console.log Songs.get_count()
     # => TypeError: Object function Songs(artist, title) ... has no method 'get_count'
     
+### Problem
+
+You wan to import a package into global context.
+
+### Solution
+
+Use `global <<<`:
+
+```livescript
+global <<< require 'ramda'
+
+map (add 1), [2, 3, 4]  # [3, 4, 5]
+
+```
+All you required modules will have it too.
