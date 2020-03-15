@@ -15,16 +15,14 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [Ruby.ls](https://github.com/Nami-Doc/Ruby.ls) - Ruby's STL written in LiveScript
 - [Gusto](https://github.com/quarterto/Gusto) - Tasty MVC for Node.js (see also [Gusto-Blank](https://github.com/quarterto/Gusto-Blank))
 - [okiba](https://github.com/nbqx/okiba) - LiveScript + express sample 
-- [moros](https://github.com/killdream/moros) - DOM processing utilities using multiple-dispatcher functions. Plays nice with NodeLists too
+- [domina](https://github.com/killdream/domina) - DOM processing utilities using multiple-dispatcher functions. Plays nice with NodeLists too
 - [Slake Build Utilities](https://github.com/killdream/slake-build-utils) - Build utilities for Slakefiles
 - [jsk-togglable](https://github.com/killdream/jsk-togglable) - Basic behaviours for togglable elements in a WebPage. 
 - [jsk-tabs](https://github.com/killdream/jsk-tabs) - Basic behaviours for Tabbed components in a webpage.
-- [brunch](https://github.com/brunch/brunch/tree/topics/livescript/src) - LiveScript branch - HTML5 applications made easy.
 - [yeoman generator-angular-ls](https://github.com/gmp26/generator-angular-ls) A variant of the usual angular generator for HTML5 apps that supports sources in LiveScript, bootstrap, font-awesome.
 - [express-livescript-assets](https://github.com/mizchi/express-livescript-assets) - a LiveScript, express, connect-assets sample
 - [LiveShell](https://github.com/quarterto/LiveShell) - Experimental shell written in LiveScript
 - [cwbtw](https://github.com/clkao/cwbtw) - Parse Taiwan weather data from cwb.gov.tw
-- [opencwb](http://opencwb.tw/) - Visualize Taiwan weather data and Typhoon information
 - [Damas-Hindley-Milner type inference algorithm in LS](https://gist.github.com/3130749)
 - [procjs](https://github.com/vzaccaria/procjs) - provides some command-line utilities for inspecting processes' status on a server
 - [WhoDoTheyServe.com](https://github.com/dizzib/WhoDoTheyServe.com) - Visualisation of the world's political, financial and corporate power structure.
