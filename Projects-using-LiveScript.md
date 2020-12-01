@@ -58,6 +58,7 @@ On GitHub, see [Trending LiveScript repositories](https://github.com/trending?l=
 - [20ful](https://github.com/punund/20ful) - Static site generator supporting Markdown, Pug, Sass, Stylus, and LiveScript
 - [valleydate](https://github.com/sourcevault/valleydate) - Functional type/schema validator for JavaScript / LiveScript, written in LS.
 - [hoplon](https://github.com/sourcevault/hoplon) - Erlang style function pattern matching but for JS / LS.
+
 **Add your own to the list!**
 
 Also see [[Companies using LiveScript]].
