@@ -1,4 +1,5 @@
 ## Editor Support
+- [livescript-vscode](/sharktide/livescript-vscode) - LiveScript for VSCode and grammar used by GitHub Linguist for syntax highlighting on GitHub
 - [vim-ls](/gkz/vim-ls) - LiveScript support for Vim
 - [komodo-edit-livescript-language](/ozra/komodo-edit-livescript-language) - LiveScript for Komodo Edit
 - [livescript-mode](/tensai-cirno/livescript-mode) - Emacs - basic LiveScript support (author: tensai-cirno)
