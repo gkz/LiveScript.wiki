@@ -1,7 +1,6 @@
 ## Editor Support
 - [vim-ls](/gkz/vim-ls) - LiveScript support for Vim
 - [komodo-edit-livescript-language](/ozra/komodo-edit-livescript-language) - LiveScript for Komodo Edit
-- [LiveScript.tmbundle](/paulmillr/LiveScript.tmbundle) - A TextMate, Chocolat, and Sublime Text bundle for LiveScript 
 - [livescript-mode](/tensai-cirno/livescript-mode) - Emacs - basic LiveScript support (author: tensai-cirno)
 - [livescript-mode](/YHisamatsu/livescript-mode) - Emacs - LiveScript support (author: YHisamatsu)
 - [livescript-mode](/bdowning/livescript-mode) - Emacs - LiveScript major mode (author: bdowning. Fork of [cofee-mode](https://github.com/defunkt/coffee-mode))
